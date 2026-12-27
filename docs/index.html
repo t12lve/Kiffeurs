@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KiFFEURS — Vernis, 29 Bijoux 3D &amp; App Compagnon pour Lucia (GTA VI)</title>
+  <meta name="description" content="20 vernis d'orteils, 29 bijoux 3D originaux sculptés dans Blender, 34 manucures, 13 looks signatures, caméra Boudoir et app compagnon 4K DLSS 5 pour Lucia dans GTA VI.">
+  <meta property="og:title" content="KiFFEURS — Suite Pédicure, 29 Bijoux 3D &amp; App Compagnon (GTA VI)">
+  <meta property="og:description" content="29 bijoux 3D originaux, 20 vernis, 34 manucures, caméra Boudoir au ras du sol et pont photo 4K ShutterSix DLSS 5. Zéro trace dans vos sauvegardes.">
+  <meta property="og:image" content="assets/flash-boudoir-16x9.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="top-nav">
+    <div class="top-nav__inner">
+      <a class="nav-brand-pill" href="#top" aria-label="KiFFEURS">
+        <img src="assets/logo.png" alt="KiFFEURS" width="769" height="340">
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#bijoux" data-i18n="navJewels">Bijoux 3D</a>
+        <a href="#collection" data-i18n="navCollection">Collection</a>
+        <a href="#studio" data-i18n="navStudio">Studio 4K</a>
+        <a href="#installer" data-i18n="navInstall">Installer</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-pill" role="group" aria-label="Langue">
+          <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="pill pill--dark pill--sm nav-cta-desktop" href="https://github.com/t12lve/Kiffeurs/releases/latest" data-i18n="navDownload">Télécharger</a>
+        <button type="button" class="circle-btn nav-menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#bijoux" data-i18n="navJewels">Bijoux 3D</a>
+      <a href="#collection" data-i18n="navCollection">Collection</a>
+      <a href="#studio" data-i18n="navStudio">Studio 4K</a>
+      <a href="#installer" data-i18n="navInstall">Installer</a>
+      <a href="https://github.com/t12lve/Kiffeurs/releases/latest" data-i18n="navDownload">Télécharger</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hyer Aviation Atmospheric Hero + Floating Uncropped 3D Blender Crown -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__top">
+          <h1 class="hero__wordmark">Kiffeurs<sup>v1</sup></h1>
+          <p class="hero__headline" data-i18n="heroHeadline">Au-delà<br>du détail.</p>
+        </div>
+
+        <div class="hero__stage">
+          <div class="hero__object">
+            <div class="hero-3d-stage" id="hero3dStage" aria-label="Visionneuse 3D interactive des bijoux KiFFEURS">
+              <img class="hero-3d-fallback" src="assets/jewel-couronne.png" alt="Bague d'orteil Couronne en or et rubis sculptée en 3D dans Blender pour Lucia" width="926" height="424">
+            </div>
+            <div class="hero-3d-pills" role="group" aria-label="Choisir un bijou 3D">
+              <button type="button" class="model-chip" data-hero-model="couronne" aria-pressed="true">Couronne</button>
+              <button type="button" class="model-chip" data-hero-model="serpent" aria-pressed="false">Serpent</button>
+              <button type="button" class="model-chip" data-hero-model="coeur" aria-pressed="false">Cœur Battant</button>
+              <button type="button" class="model-chip" data-hero-model="chaine_coeur" aria-pressed="false">Chaîne au Cœur</button>
+              <button type="button" class="model-chip" data-hero-model="payal" aria-pressed="false">Payal</button>
+              <button type="button" class="model-chip" data-hero-model="manchette" aria-pressed="false">Manchette</button>
+            </div>
+            <span class="hero__object-caption" id="hero3dCaption" data-i18n="heroObjectCap">3D TEMPS RÉEL · COURONNE (GROS ORTEIL) · GLISSER POUR TOURNER</span>
+          </div>
+
+          <div class="hero__copy">
+            <p class="hero__tag" data-i18n="heroTag">ON SE SAIT · ZÉRO JUGEMENT · 100 % ARTISANAT</p>
+            <p class="hero__lead" data-i18n="heroLead">Vernis d'orteils, 29 bijoux 3D façonnés dans Blender, 34 manucures, caméra Boudoir au ras du sol et app compagnon 4K DLSS 5 pour Lucia dans GTA VI — zéro trace dans vos sauvegardes.</p>
+            <div class="hero__actions">
+              <a class="pill pill--dark" href="https://github.com/t12lve/Kiffeurs/releases/latest" data-i18n="heroCta1">Télécharger v1.0.0</a>
+              <a class="pill pill--ghost-dark" href="#collection" data-i18n="heroCta2">Explorer les 110 pièces</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- White Canvas: Full Uncropped 16:9 In-Game Frame + Hyer Right-Aligned 2x2 Feature Grid -->
+    <section class="band band--white">
+      <div class="container">
+        <figure class="full-plate">
+          <img src="assets/flash-boudoir-16x9.jpg" alt="Look Boudoir — 35mm direct flash, vernis Rouge Adoration, bague Cœur Battant et chaîne au Cœur" width="1344" height="756">
+          <figcaption>
+            <span data-i18n="plateHeroLeft">BOUDOIR · 35MM DIRECT FLASH · CŒUR BATTANT &amp; CHAÎNE AU CŒUR (16:9 INTÉGRAL)</span>
+            <span>GTA VI 1.0.2.1 · VISE 1.0.1+</span>
+          </figcaption>
+        </figure>
+
+        <div class="right-gravity">
+          <div class="right-gravity__aside">
+            <strong>kif·feur</strong>
+            <span data-i18n="dictAside">n. m. (argot français) — celui qui savoure sans complexe. En anglais : Enjoyer, Connoisseur.</span>
+          </div>
+
+          <div>
+            <h2 class="section-heading" data-i18n="overviewHeading">Entre gens de goût.<br>Traité avec rigueur.</h2>
+            <p class="section-sub" data-i18n="overviewSub">Plutôt que des menus qui plantent sur « No known kit » ou altèrent vos sauvegardes, Kiffeurs applique une vraie ingénierie de studio au plaisir assumé du détail.</p>
+
+            <div class="feature-grid">
+              <article class="feature-block">
+                <h3 class="feature-block__title" data-i18n="f1Title">20 vernis d'orteils</h3>
+                <p class="feature-block__text" data-i18n="f1Text">De Nu au réveil et Blanc Draps Froissés à Rouge Adoration, Or Fétiche, Fuchsia Interdit et Noir Latex — chacun avec sa réplique bilingue.</p>
+              </article>
+
+              <article class="feature-block">
+                <h3 class="feature-block__title" data-i18n="f2Title">29 bijoux 3D originaux</h3>
+                <p class="feature-block__text" data-i18n="f2Text">23 bagues d'orteil et 6 chaînes ou manchettes sculptées dans Blender, attachées aux os de Lucia pour suivre chaque pas.</p>
+              </article>
+
+              <article class="feature-block">
+                <h3 class="feature-block__title" data-i18n="f3Title">34 manucures &amp; 13 looks</h3>
+                <p class="feature-block__text" data-i18n="f3Text">Assortissez mains et orteils en un clic : Dentelle, Stiletto Rouge, French Tigre, Chrome Noir, plus 8 emplacements pour vos propres looks.</p>
+              </article>
+
+              <article class="feature-block">
+                <h3 class="feature-block__title" data-i18n="f4Title">Zéro trace (.sav)</h3>
+                <p class="feature-block__text" data-i18n="f4Text">Aucune écriture mémoire ni modification de sauvegarde. Respecte le bracelet électronique du scénario et s'efface proprement à la désinstallation.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- White Canvas: Hyer Solution Cards (ONE Featured Crimson Velvet Card + Standard White Card) -->
+    <section class="band band--white" style="padding-top: 0;">
+      <div class="container">
+        <div class="solutions-grid">
+          <article class="card-featured">
+            <div>
+              <p class="card-featured__kicker" data-i18n="card1Kicker">PIÈCE MAÎTRESSE · BLENDER → RAGE</p>
+              <h2 class="card-featured__title" data-i18n="card1Title">29 bijoux 3D.<br>Sculptés sur mesure.</h2>
+              <p class="card-featured__body" data-i18n="card1Body">Aucune texture empruntée : chaque anneau, serpent, couronne, cœur battant, rang de perles, payal à 22 grelots et manchette cloutée est un vrai modèle .zdr/.ztyp épinglé aux phalanges et à la cheville de Lucia.</p>
+            </div>
+            <div>
+              <a class="pill pill--ghost-white" href="#bijoux" data-i18n="card1Cta">Voir les 29 modèles</a>
+            </div>
+          </article>
+
+          <article class="card-standard">
+            <div>
+              <p class="card-standard__kicker" data-i18n="card2Kicker">EN JEU &amp; SECOND ÉCRAN</p>
+              <h2 class="card-standard__title" data-i18n="card2Title">Tiroir F11.<br>Caméra Boudoir.</h2>
+              <p class="card-standard__body" data-i18n="card2Body">Huit angles de vue (6 au ras du sol pour les pieds, 2 pour les mains), zoom optique ×1 / ×1,5 / ×2 recadré sur un seul pied, lampe douce chaude, logique pieds nus automatique et application compagnon Tauri 2.</p>
+            </div>
+            <div>
+              <a class="pill pill--dark" href="#studio" data-i18n="card2Cta">Découvrir le studio</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dark Midnight Band (#16181B): Full Uncropped 29 Blender Jewels Sheet + Uncropped 16:9 Macro Duo -->
+    <section class="band band--midnight" id="bijoux">
+      <div class="container">
+        <div class="dark-head">
+          <p class="dark-head__label" data-i18n="jewelLabel">ORFÈVRERIE 3D · ATTACHEMENT SKEL_L_TOE10 / TOE20 / CALF</p>
+          <div class="dark-head__content">
+            <h2 class="section-heading" data-i18n="jewelHeading">23 bagues d'orteil.<br>6 chaînes &amp; manchettes.</h2>
+            <p class="section-sub" data-i18n="jewelSub">Faites tourner librement les 29 vrais modèles Blender en 3D temps réel, puis découvrez la planche intégrale et les captures en jeu sans aucun recadrage.</p>
+          </div>
+        </div>
+
+        <!-- Interactive 29-Jewel Three.js PBR Vault -->
+        <div class="vault-3d">
+          <div class="vault-3d__viewport">
+            <div class="vault-3d__stage" id="vault3dStage" aria-label="Vitrine 3D interactive des 29 bijoux"></div>
+            <div class="vault-3d__hud">
+              <span class="vault-3d__hint" data-i18n="vaultHint">GLISSER POUR ORBITER · MOLETTE POUR ZOOMER</span>
+              <div class="vault-3d__controls">
+                <button type="button" class="pill pill--ghost-white pill--xs" id="vaultSpinBtn" aria-pressed="true" data-i18n="vaultSpin">Rotation</button>
+                <button type="button" class="pill pill--ghost-white pill--xs" id="vaultResetBtn" data-i18n="vaultReset">Recentrer</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="vault-3d__panel">
+            <p class="vault-3d__kicker" data-i18n="vaultKicker">VITRINE 3D INTERACTIVE · 29 MODÈLES .GLB</p>
+            <h3 class="vault-3d__title" id="vaultTitle">Serpent</h3>
+            <p class="vault-3d__quote" id="vaultQuote">« Il a trouvé mieux qu'une pomme. »</p>
+            <div class="vault-3d__specs" id="vaultSpecs"></div>
+            <div class="vault-3d__list" id="vaultList" role="group" aria-label="Sélectionner un des 29 bijoux 3D"></div>
+          </div>
+        </div>
+
+        <figure class="full-plate" style="margin-top: 40px;">
+          <img src="assets/blender-sheet.jpg" alt="Planche complète des 29 bijoux 3D originaux sculptés dans Blender pour Kiffeurs" width="1800" height="1540" loading="lazy">
+          <figcaption>
+            <span data-i18n="sheetCap">PLANCHE INTÉGRALE DES 29 BIJOUX 3D BLENDER (SANS RECADRAGE)</span>
+            <span>23 BAGUES · 6 CHEVILLES</span>
+          </figcaption>
+        </figure>
+
+        <div class="flash-duo">
+          <figure class="full-plate">
+            <img src="assets/flash-captive.jpg" alt="Look La Captive — 35mm direct flash, vernis Noir Latex, bague La Cage et manchette cloutée" width="1024" height="1024" loading="lazy">
+            <figcaption>
+              <span data-i18n="trip2Cap">LA CAPTIVE · 35MM DIRECT FLASH · LA CAGE &amp; MANCHETTE CLOUTÉE</span>
+              <span>1:1</span>
+            </figcaption>
+          </figure>
+
+          <figure class="full-plate">
+            <img src="assets/flash-clochettes.jpg" alt="Look Clochettes — 35mm direct flash, vernis Or Fétiche, bague Grelots et Payal à 22 grelots" width="1024" height="1024" loading="lazy">
+            <figcaption>
+              <span data-i18n="trip3Cap">CLOCHETTES · 35MM DIRECT FLASH · GRELOTS &amp; PAYAL 22 GRELOTS</span>
+              <span>1:1</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <figure class="full-plate" style="margin-top: 28px;">
+          <img src="assets/flash-reine-16x9.jpg" alt="Look Reine des Glaces — 35mm direct flash, vernis blanc, triple anneau argent et chaîne de cheville dorée" width="1344" height="756" loading="lazy">
+          <figcaption>
+            <span data-i18n="tripReineCap">REINE DES GLACES · 35MM DIRECT FLASH · TRIPLE ANNEAU &amp; CHAÎNE DORÉE</span>
+            <span>16:9</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- White Canvas: Interactive Catalogue of all 110 Real Pieces (1:1 Uncropped Photos + Swatches) -->
+    <section class="band band--white" id="collection">
+      <div class="container">
+        <div class="catalog-top">
+          <div>
+            <h2 class="section-heading" data-i18n="catHeading">110 pièces.<br>Zéro compromis.</h2>
+            <p class="section-sub" data-i18n="catSub">Alimenté directement par donnees/catalogue.json. Chaque vignette affiche la photographie 1:1 intégrale prise en jeu.</p>
+          </div>
+
+          <button type="button" class="pill pill--ghost-dark pill--sm" id="surpriseBtn" data-i18n="surpriseBtn">Surprenez-moi</button>
+        </div>
+
+        <div class="catalog-pills" role="tablist" aria-label="Rubriques du catalogue">
+          <button type="button" class="cat-pill" role="tab" data-cat="looks" aria-selected="true">
+            <span data-i18n="tabLooks">Looks signatures</span>
+            <span class="cat-pill__count">13</span>
+          </button>
+          <button type="button" class="cat-pill" role="tab" data-cat="vernis" aria-selected="false">
+            <span data-i18n="tabPolishes">Vernis d'orteils</span>
+            <span class="cat-pill__count">20</span>
+          </button>
+          <button type="button" class="cat-pill" role="tab" data-cat="bagues" aria-selected="false">
+            <span data-i18n="tabRings">Bagues d'orteil</span>
+            <span class="cat-pill__count">31</span>
+          </button>
+          <button type="button" class="cat-pill" role="tab" data-cat="bijoux" aria-selected="false">
+            <span data-i18n="tabAnklets">Chaînes &amp; Manchettes</span>
+            <span class="cat-pill__count">12</span>
+          </button>
+          <button type="button" class="cat-pill" role="tab" data-cat="mains" aria-selected="false">
+            <span data-i18n="tabHands">Manucures</span>
+            <span class="cat-pill__count">34</span>
+          </button>
+        </div>
+
+        <div class="catalog-workspace">
+          <aside class="inspector" aria-live="polite">
+            <img class="inspector__img" id="previewImg" src="assets/looks/look_mariee.jpg" alt="La Mariée Pieds Nus" width="480" height="480">
+            <p class="inspector__tag" id="previewTag">LOOK SIGNATURE · 03 / 13</p>
+            <h3 class="inspector__title" id="previewTitle">La Mariée Pieds Nus</h3>
+            <p class="inspector__quote" id="previewQuote">« Blanc, argent, et deux alliances. »</p>
+            <div class="inspector__meta" id="previewMeta"></div>
+          </aside>
+
+          <div class="catalog-grid" id="catalogGrid" role="region" aria-label="Pièces de la rubrique"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dark Charcoal Deck (#1E2126): App Compagnon, Boudoir Cam & ShutterSix 4K (100% Uncropped Switcher) -->
+    <section class="band band--deck" id="studio">
+      <div class="container">
+        <div class="studio-head">
+          <div>
+            <h2 class="section-heading" data-i18n="studioHeading">Second écran.<br>Studio 4K DLSS 5.</h2>
+          </div>
+          <p class="section-sub" data-i18n="studioSub">Pilotez tout depuis Kiffeurs.exe (Rust + Tauri 2) à côté du jeu, ajustez vos angles Boudoir au ras du sol et déclenchez vos clichés 4K via le pont ShutterSix.</p>
+        </div>
+
+        <div class="studio-pills" role="tablist" aria-label="Vues du studio">
+          <button type="button" class="pill pill--ghost-white pill--sm" data-studio="companion" aria-pressed="true" data-i18n="stCompanion">App Compagnon</button>
+          <button type="button" class="pill pill--ghost-white pill--sm" data-studio="drawer" aria-pressed="false" data-i18n="stDrawer">Tiroir F11 (en jeu)</button>
+          <button type="button" class="pill pill--ghost-white pill--sm" data-studio="reine" aria-pressed="false" data-i18n="stReine">Reine des Glaces</button>
+          <button type="button" class="pill pill--ghost-white pill--sm" data-studio="macro" aria-pressed="false" data-i18n="stMacro">Bagues au ras du sol</button>
+          <button type="button" class="pill pill--ghost-white pill--sm" data-studio="motel" aria-pressed="false" data-i18n="stMotel">Vice City (Lucia)</button>
+        </div>
+
+        <div class="studio-frame" aria-live="polite">
+          <img id="studioImg" src="assets/app-fr.jpg" alt="Application compagnon Kiffeurs sur second écran" width="1280" height="800">
+          <div class="studio-info">
+            <div>
+              <h3 class="studio-info__title" id="studioTitle">Application Compagnon Tauri 2</h3>
+              <p class="studio-info__tag" id="studioTag">KIFFEURS.EXE · RUST + TAURI 2 · 1280×800 INTÉGRAL</p>
+            </div>
+            <p class="studio-info__desc" id="studioDesc">Synchronisée en direct avec le jeu par accusé de réception (ack), vraies photographies pour chaque pièce, mode Toujours devant et préparation de vos looks même jeu fermé.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- White Canvas: Installation & Controls -->
+    <section class="band band--white" id="installer">
+      <div class="container">
+        <div class="install-grid">
+          <div>
+            <h2 class="section-heading" data-i18n="installHeading">Quatre gestes.<br>Aucune trace.</h2>
+            <p class="section-sub" data-i18n="installSub">Solo hors-ligne sur PC. Vos fichiers de sauvegarde restent 100 % intacts même après désinstallation.</p>
+
+            <ol class="step-list">
+              <li data-i18n="step1">Fermez GTA VI. Vérifiez que <span class="mono-chip">VISE 1.0.1+</span> est actif dans <span class="mono-chip">Tequila 0.7.1</span>.</li>
+              <li data-i18n="step2">Lancez <span class="mono-chip">Kiffeurs-Setup.exe</span> (ou extrayez <span class="mono-chip">Kiffeurs.zip</span> et ouvrez <span class="mono-chip">Installer.cmd</span>).</li>
+              <li data-i18n="step3">Démarrez le jeu par le bouton JOUER du lanceur pour charger les 29 modèles 3D <span class="mono-chip">.zdr</span>.</li>
+              <li data-i18n="step4">Appuyez sur <span class="mono-chip">F11</span> avec Lucia à pied — ou lancez <span class="mono-chip">Kiffeurs.exe</span> sur un second écran.</li>
+            </ol>
+
+            <div class="install-cta">
+              <a class="pill pill--dark" href="https://github.com/t12lve/Kiffeurs/releases/latest" data-i18n="dlBtn">Télécharger v1.0.0</a>
+              <a class="pill pill--ghost-dark" href="https://github.com/t12lve/Kiffeurs" data-i18n="srcBtn">Code source GitHub</a>
+            </div>
+
+            <div class="req-note" data-i18n="reqNote">
+              PRÉREQUIS : GTA VI 1.0.2.1 (PC) · TEQUILA 0.7.1 · VISE 1.0.1+<br>
+              OPTIONNEL : SHUTTERSIX POUR PHOTO 4K DLSS 5 NEURAL RENDERING<br>
+              DÉSINSTALLATION : UNINSTALL.CMD / RETIRER.CMD · SAUVEGARDES 100 % INTACTES
+            </div>
+          </div>
+
+          <div>
+            <h2 class="section-heading" data-i18n="ctrlHeading">Clavier.<br>Manette XInput.</h2>
+            <p class="section-sub" data-i18n="ctrlSub">La touche du tiroir est modifiable dans Réglages (<span class="mono-chip">F11</span>, <span class="mono-chip">K</span>, <span class="mono-chip">J</span> ou <span class="mono-chip">Fin</span>).</p>
+
+            <table class="controls-table">
+              <thead>
+                <tr>
+                  <th data-i18n="thAction">ACTION</th>
+                  <th data-i18n="thKey">CLAVIER</th>
+                  <th data-i18n="thPad">MANETTE</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-i18n="cOpen">Ouvrir / Fermer le tiroir</td>
+                  <td><span class="keycap">F11</span></td>
+                  <td><span class="keycap">LB + Bas</span></td>
+                </tr>
+                <tr>
+                  <td data-i18n="cMove">Se déplacer dans la grille</td>
+                  <td><span class="keycap">Flèches</span></td>
+                  <td><span class="keycap">Croix</span></td>
+                </tr>
+                <tr>
+                  <td data-i18n="cApply">Poser vernis, bijou ou look</td>
+                  <td><span class="keycap">Entrée</span></td>
+                  <td><span class="keycap">A</span></td>
+                </tr>
+                <tr>
+                  <td data-i18n="cTab">Changer de rubrique (7 onglets)</td>
+                  <td><span class="keycap">Q / E</span></td>
+                  <td><span class="keycap">LB / RB</span></td>
+                </tr>
+                <tr>
+                  <td data-i18n="cCam">Tourner l'angle Boudoir</td>
+                  <td><span class="keycap">Espace</span></td>
+                  <td><span class="keycap">X</span></td>
+                </tr>
+                <tr>
+                  <td data-i18n="cFav">Coup de cœur</td>
+                  <td><span class="keycap">F</span></td>
+                  <td><span class="keycap">Y</span></td>
+                </tr>
+                <tr>
+                  <td data-i18n="cClose">Fermer le tiroir</td>
+                  <td><span class="keycap">Retour</span></td>
+                  <td><span class="keycap">B</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Terminal Footer (#0C090E Obsidian Velvet · Official logo.png + Connoisseur Seal) -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <img class="footer__logo" src="assets/logo.png" alt="KiFFEURS" width="769" height="340" loading="lazy">
+        <img class="footer__seal" src="assets/seal.png" alt="Sceau KiFFEURS Connoisseur Edition" width="96" height="96" loading="lazy">
+      </div>
+
+      <div class="footer__cols">
+        <p class="footer__about" data-i18n="footerAbout">Suite pédicure, 29 bijoux de pied 3D originaux sculptés dans Blender, manucures et application compagnon second écran pour Lucia dans GTA VI solo hors-ligne.</p>
+
+        <div class="footer__col">
+          <h3 data-i18n="fColProj">PROJET</h3>
+          <ul>
+            <li><a href="https://github.com/t12lve/Kiffeurs/releases/latest" data-i18n="fReleases">Téléchargements</a></li>
+            <li><a href="https://github.com/t12lve/Kiffeurs" data-i18n="fRepo">Dépôt GitHub</a></li>
+            <li><a href="https://github.com/t12lve/Kiffeurs/blob/main/docs/specs/kiffeurs.md" data-i18n="fSpec">Spécification</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h3 data-i18n="fColEco">ÉCOSYSTÈME</h3>
+          <ul>
+            <li><a href="https://github.com/t12lve/ShutterSix">ShutterSix</a></li>
+            <li><a href="https://github.com/letilav0/VISE">VISE (MIT)</a></li>
+            <li><a href="https://streamlabs.com/t12lve/tip" data-i18n="fTip">Soutenir</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h3 data-i18n="fColNav">INDEX</h3>
+          <ul>
+            <li><a href="#bijoux" data-i18n="navJewels">Bijoux 3D</a></li>
+            <li><a href="#collection" data-i18n="navCollection">Collection</a></li>
+            <li><a href="#studio" data-i18n="navStudio">Studio 4K</a></li>
+            <li><a href="#installer" data-i18n="navInstall">Installer</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span data-i18n="fLicense">KIFFEURS v1.0.0 · GPL-3.0-OR-LATER · ON SE SAIT · PAR T12LVE</span>
+        <span data-i18n="fDisclaimer">MOD SOLO HORS-LIGNE NON OFFICIEL POUR GTA VI PC</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/catalogue-data.js"></script>
+  <script src="assets/models/manifest.js"></script>
+  <script src="site.js"></script>
+  <script type="module" src="jewel-3d.js"></script>
+</body>
+</html>

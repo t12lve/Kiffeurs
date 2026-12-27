@@ -1,0 +1,171 @@
+<div align="center">
+
+# KiFFEURS
+
+**The connoisseur's pedicure, manicure & foot-jewelry suite for Lucia in GTA VI.**  
+20 toe polishes, 29 original Blender-sculpted jewels (23 toe rings & 6 ankle chains), 34 manicures, 13 signature looks, floor-level boudoir cameras, and a second-screen desktop app with 4K ShutterSix DLSS 5 capture — built for offline single-player PC.
+
+[Français](README.md) · **English** · [Technical Specification](docs/specs/kiffeurs.en.md) · [Mod Host Upload Kit](docs/UPLOAD_GTA6MODS.md) · [Social & Reddit Pitches](docs/MOD_PITCH.md) · [Promo & Auto-Watermark Guide](promo/README.md)
+
+`v1.0.0` · `GPL-3.0-or-later` · `GTA VI 1.0.2.1` · `Tequila 0.7.1 + VISE 1.0.1+` · `Tauri 2 Companion App` · `ShutterSix DLSS 5 Ready` · `Zero Save Pollution` · `Zero Judgment`
+
+<p align="center">
+  <img src="promo/miniatures_flash/flash_01_boudoir_16x9.jpg" alt="KiFFEURS — 29 Blender Jewels, 20 Polishes, 13 Looks. For Those Who Know." width="860">
+</p>
+
+</div>
+
+---
+
+## Wait — what's a *"Kiffeur"*?
+
+In French street slang, ***kiffer*** means to genuinely savor, relish, and obsess over something without apology.  
+A ***kiffeur***? That's literally an **Enjoyer** — a connoisseur of the finer details. *If you know, you know.* 😉
+
+Look: someone was going to build a proper pedicure and foot-jewelry mod for Lucia eventually. Earlier attempts either hit `"No known kit"` errors, struggled with borrowed outfit pieces disappearing mid-session, or risked corrupting story-mode saves. We decided **fellow enjoyers deserved real engineering** — zero memory patching, zero save-file pollution, 29 custom-sculpted 3D jewels pinned straight to Lucia's toe and ankle bones, a silky `F11` in-game drawer, and a desktop companion app on your second monitor.
+
+**Zero judgment. Zero telemetry. Pure craftsmanship.**
+
+---
+
+## Everything Kiffeurs Does
+
+### 1. The Complete Wardrobe (`110` Curated Entries + `29` Custom 3D Models)
+Driven by a single bilingual source of truth ([`donnees/catalogue.json`](donnees/catalogue.json)), every single item comes with its own cheeky French & English flavour line:
+
+| Category | Count | Highlights |
+| :--- | :---: | :--- |
+| **Toe Polishes** (`Orteils`) | **20** | *Bare Morning*, *Worship Red*, *Burning Brick*, *Fetish Gold*, *Warm Sand*, *Crumpled Sheets*, *Latex Black*, *Midnight*, *Ice Cube*, *Candy Pink*, *Crushed Raspberry*, *Cherry on Toe*, *Forbidden Fuchsia*, *Ember Orange*, *Pink Confession*… |
+| **Toe Rings** (`Bagues`) | **31** | 8 multi-toe arrangements (*The Promise*, *The Vow*, *The Whim*, *The Sovereign*, *The Crowns*, *The Duet*, *The Trio*, *The Hoard* — up to 6 rings at once) + **23 original Blender-sculpted rings** fitted to Lucia's 1st, 2nd, and 3rd toes: *Solitaire*, *Beating Heart*, *Two Beads*, *Thin Band*, *Spiral*, *Eternity*, *Blossom*, *Endless*, *Little Bells*, *Laurel*, *Wide Band*, *Braid*, *Three Rubies*, *Constellation*, *Serpent*, *Crown*, *The Cage*, *Studs*, *Rope*, *Prayer Beads*, *Moon*, *Wave*, *Chevron*. |
+| **Ankle Chains & Cuffs** (`Cheville`) | **12** | 6 borrowed Rockstar outfit anklets (*Light Leash*, *Heart at the Ankle*, *Twice Around*, *Night Chain*, *Secret Chain*, *Studded Cuffs*) + **6 original Blender-sculpted anklets** (*Fine Chain*, *Heart Chain*, *String of Pearls*, *Charms*, *22-Bell Payal*, *Studded Ankle Cuff*). |
+| **Manicures** (`Mains`) | **34** | *Gold Star*, *Carmine*, *Red Stiletto*, *Feline Roses*, *Black Rose*, *Panther*, *Tiger French*, *Gothic Letters*, *Lace*, *Black Chrome*, *Pearl Croc*, *Blood Orange*, *Python*, *French Kiss*, *Silver Threads* — because matching hands and toes matters. |
+| **Signature & Saved Looks** (`Looks`) | **13 + ∞** | 13 curated 1-click combinations (*Foot Cult*, *Lady of the House*, *The Barefoot Bride*, *Vice Beach*, *Candy Shop*, *Fuchsia Neon*, *Almost Good*, *Wildcat*, *Ice Queen*, *Crushed Berries*, *The Captive*, *Boudoir*, *Jingle*), a **`Surprise Me`** button, **Favourites** (`F`), and **`Save This Look`** to store your own presets. |
+
+> **Barefoot Smart Logic:** Toe rings float awkwardly inside high heels — so picking a ring automatically slips Lucia's shoes off, while picking an ankle chain leaves her current footwear untouched. Want her shoes back? One click on **"All as before"** restores every original piece down to the exact hash.
+
+| **Harsh Flash Triptych — *Boudoir*, *The Captive* & *Jingle*** | ***Boudoir* Direct Flash — *Worship Red*, *Heart Chain* & *Beating Heart*** |
+| :---: | :---: |
+| ![Harsh Flash Triptych of 3 Blender looks](promo/miniatures_flash/flash_02_triptych_16x9.jpg) | ![Boudoir Harsh Flash watermarked](promo/screenshots/11_harsh_flash_boudoir_both.jpg) |
+| ***The Captive* — *Latex Black*, *Studded Cuff* & *The Cage*** | ***Jingle* — *Fetish Gold*, *22-Bell Payal* & *Little Bells*** |
+| ![The Captive Harsh Flash](promo/screenshots/12_harsh_flash_captive_both.jpg) | ![Jingle Harsh Flash](promo/screenshots/13_harsh_flash_clochettes_both.jpg) |
+| ***Ice Queen* Direct Flash — Trio Rings & Gold Double Chain** | **In-Game `F11` Drawer (`Rings` Tab with 3D Previews)** |
+| ![Ice Queen Harsh Flash](promo/screenshots/14_harsh_flash_reine_both.jpg) | ![In-game drawer on Toe Rings tab](promo/screenshots/02_drawer_rings_ingame.jpg) |
+| **29 Original Jewels Sculpted in Blender** | **Custom Gold & Pearl Ankle Chains in Motion (Raw In-Game)** |
+| ![29 Blender jewels sheet](promo/screenshots/09_29_blender_jewels_sheet.jpg) | ![Custom ankle chains on Lucia](promo/screenshots/07_custom_ankle_chains.jpg) |
+
+---
+
+### 2. The Boudoir Camera, Soft Lamp & Foot Tap
+You didn't put a *Beating Heart* ring on her second toe just to squint at it from six feet up. Open the **`Boudoir`** tab in-game (or use the bottom bar of the desktop app):
+- **8 Inspection Angles:** `Game View`, plus **6 floor-level foot angles** (`Close`, `From Above`, `Left Profile`, `Right Profile`, `Ground Level`, `Heels`) and **2 hand angles** (`Right Hand`, `Left Hand`). Press `Space` anytime inside the drawer to cycle angles live.
+- **Smart Optical Zoom (`×1` · `×1.5` · `×2`):** Above `×1`, the camera automatically shifts target from the midpoint between both feet to a single foot so the toes never slip out of frame.
+- **Soft Lamp (`Lampe douce`):** Spawns a warm, flattering fill light right at ground level so dark shadows never ruin golden-hour or nighttime close-ups.
+- **Barefoot Toggle & Foot Tap (`Taper du pied`):** Slip shoes off/on at will, and trigger a subtle rhythmic `Foot`-bone tap animation.
+
+---
+
+### 3. Second-Screen Desktop Companion App & ShutterSix DLSS 5 Bridge
+![Kiffeurs Desktop Companion App](docs/app.png)
+
+**`Kiffeurs.exe`** (built with Rust & Tauri 2) runs alongside GTA VI on a second monitor — or in windowed/borderless mode — with live two-way sync (`ack`-verified commands, 4-second heartbeat + instant state push):
+- **Full Wardrobe & Live Preview Illustration:** Interactive foot/hand SVG preview reflects polish colours, dual-tone manicures, rings, and anklets in real time — even while the game is closed.
+- **1-Click 4K Photography:**
+  - **With [ShutterSix](https://github.com/t12lve/ShutterSix) installed:** connects directly over ShutterSix's local pipe to snap full-resolution **3840×2160 stills with optional DLSS 5 Neural Rendering**, saved straight to your ShutterSix folder.
+  - **Without ShutterSix:** falls back seamlessly to a clean, lossless window capture in `Pictures\Kiffeurs`.
+- **Instant Bilingual Toggle (`Français` / `English`)** & **Always-on-Top** mode.
+
+---
+
+### 4. Save-Safe & Story-Safe by Design
+1. **Zero Save-File Modification:** Kiffeurs never writes to GTA VI save files. It stores your preferences separately in `scripts\.data\kiffeurs.json` and reapplies them cleanly (`~0.8 s`) when loading a game, changing outfits, or respawning at the hospital. Uninstall Kiffeurs anytime — your saves load 100% vanilla.
+2. **Zero Raw Memory Patching:** Uses sanctioned VISE ABI 1.1 natives and bone attachments (`SKEL_L_Toe10`, `SKEL_L_Toe20`, `SKEL_L_Calf` + right-foot mirrors).
+3. **Respects the Story Ankle Monitor:** Never replaces or strips Lucia's court-mandated electronic ankle monitor (`71FA0D78`, `843B3916`).
+4. **Context-Aware Patience:** Waits quietly while you play as Jason, drive a vehicle, swim, fall, or sit through screen fades — and applies Lucia's look as soon as she's back on her feet.
+
+---
+
+## Controls (Keyboard & XInput Controller)
+
+| Action | Keyboard | Controller (XInput) |
+| :--- | :--- | :--- |
+| **Open / Close Kiffeurs Drawer** | **`F11`** *(rebindable in Settings; clears `F5–F10` used by Tequila)* | **`LB + D-pad Down`** |
+| Navigate tiles | `Arrow Keys` | `D-pad` |
+| Apply polish / jewel / look | `Enter` | `A` |
+| Previous / Next section (`7` tabs) | `Q` / `E` | `LB` / `RB` |
+| Cycle inspection camera angle | `Space` | `X` |
+| Toggle Favourite (`Coup de cœur`) | `F` | `Y` |
+| Close drawer | `Backspace` | `B` |
+
+*To switch the in-game drawer to English: **`Réglages` > `Langue` > `English`**. In the desktop app: click **`English`** in the top-right corner.*
+
+---
+
+## Installation
+
+1. **Close GTA VI.** Make sure **VISE (`v1.0.1` or newer)** is installed in your **Tequila (`v0.7.1` Native)** launcher.
+2. Extract the release archive and double-click **`Installer.cmd`**.
+3. Start GTA VI using the launcher's **PLAY** (`JOUER`) button so precompiled shaders load properly. *(Note: because the 29 custom jewels are streamed `.zdr`/`.ztyp` 3D models, the game loads them on startup.)*
+4. Press **`F11`** (or **`LB + D-pad Down`**) as Lucia — or launch **`Kiffeurs.exe`** from your desktop.
+
+**To uninstall:** Close the game and double-click **`Uninstall.cmd`** (`Retirer.cmd`). One folder removed, zero trace left behind.
+
+---
+
+## Repository Layout & Building from Source
+
+| Folder | Content |
+| :--- | :--- |
+| `mod\kiffeurs\` | The VISE mod (Luau) and its offline unit tests |
+| `companion\` | Desktop app: `app\` (Rust, Tauri 2), `ui\` (frontend), `tests\` (Playwright smoke suite) |
+| `donnees\catalogue.json` | Single source of truth for the 20 polishes, 12 chains, 31 rings, 34 manicures, and 13 looks |
+| `outils\` | Catalogue codegen, UI icons, Blender jewel generator, automatic screenshot watermarker (`watermark.py`), packaging |
+| `paquet\` | Windows installer/uninstaller scripts and end-user `README.txt` / `LISEZMOI.txt` |
+| `promo\` | Promotional key-art thumbnails and watermarked `< 2 MB` mod-host screenshots |
+| `marque\` | Official brand assets (`logo.png`, `pied.png`, `mot.png`, `badge_nano.png`, SVG hand generator, Archivo OFL font) |
+| `essai\` | Isolated profile testing harness (`essai\data\` holds a local profile copy — never publish) |
+| `JOURNAL.md`, `PLAN.md` | Engineering logbook and roadmap (working notes in French) |
+
+### Build & Test Pipeline
+```powershell
+# 1. Regenerate Luau + JS catalogues from donnees/catalogue.json
+python outils\catalogue.py
+
+# 2. Run offline Luau mod unit tests
+sh outils/tester.sh
+
+# 3. Build the Tauri 2 companion executable
+cargo build --release --manifest-path companion\Cargo.toml
+
+# 4. Run the 15-check bilingual UI & accessibility smoke test
+node companion\tests\ui.smoke.mjs
+
+# 5. Assemble dist\Kiffeurs and dist\Kiffeurs.zip
+python outils\empaqueter.py
+```
+
+### Auto-Watermark Screenshots for Mod Hosts (`< 2 MB`)
+```powershell
+# Single capture (styles: signature | seal | both)
+python outils\watermark.py shot.png promo\screenshots\shot.jpg --style both --tagline "FOR THOSE WHO KNOW"
+
+# Watch Pictures\Kiffeurs live while shooting in-game
+python outils\watermark.py "$env:USERPROFILE\Pictures\Kiffeurs" promo\screenshots --style both --watch
+```
+
+### Rebuild the 29 Custom Jewels (Blender Python Module)
+Requires Blender as a Python module and two donor files extracted from your own GTA VI copy via OpenRAGE (never stored in git):
+```powershell
+python outils\bijoux.py
+python outils\bijoux_jeu.py "_ref/donneur/Prop_Am_Camera_Action_01a.#dr" "_ref/donneur/am_electronics.#typ" mod/kiffeurs/stream
+```
+
+---
+
+## Project Rules & Licences
+
+- **Lucia only** (offline single-player). NPC support may come later.
+- **Isolated save safety:** Always test on the copied profile (`garde.ps1` verifies 0 byte diff across all real save files before and after every session). Never copy saves across different launchers.
+- **Coexistence with ShutterSix:** Respects `D:\_gta6_verrou` (30 min max lock during automated test runs).
+- **Clean-room implementation:** Zero code copied from ExtendedShops (PolyForm Strict) or Leonida Outfitters (All Rights Reserved).
+- **Game assets:** `mod\kiffeurs\stream` embeds material donor data from the user's game copy — kept out of git (`.gitignore`); review before redistributing raw `.zdr`/`.ztyp` bundles publicly.
+- **Licences:** Companion App & Mod scripts under **GPL-3.0-or-later** (shares companion architecture with [ShutterSix](https://github.com/t12lve/ShutterSix), same author). **Archivo** typeface under **SIL OFL 1.1**. Powered by **[VISE](https://github.com/letilav0/VISE)** (MIT).

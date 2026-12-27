@@ -1,0 +1,588 @@
+(function () {
+  'use strict';
+
+  const I18N = {
+    fr: {
+      navJewels: 'Bijoux 3D',
+      navCollection: 'Collection',
+      navStudio: 'Studio 4K',
+      navInstall: 'Installer',
+      navDownload: 'Télécharger',
+      heroHeadline: 'Au-delà<br>du détail.',
+      heroObjectCap: '3D TEMPS RÉEL · COURONNE (GROS ORTEIL) · GLISSER POUR TOURNER',
+      vaultHint: 'GLISSER POUR ORBITER · MOLETTE POUR ZOOMER',
+      vaultSpin: 'Rotation',
+      vaultReset: 'Recentrer',
+      vaultKicker: 'VITRINE 3D INTERACTIVE · 29 MODÈLES .GLB',
+      inspect3dBtn: 'Inspecter en 3D →',
+      heroTag: 'ON SE SAIT · ZÉRO JUGEMENT · 100 % ARTISANAT',
+      heroLead: "Vernis d'orteils, 29 bijoux 3D façonnés dans Blender, 34 manucures, caméra Boudoir au ras du sol et app compagnon 4K DLSS 5 pour Lucia dans GTA VI — zéro trace dans vos sauvegardes.",
+      heroCta1: 'Télécharger v1.0.0',
+      heroCta2: 'Explorer les 110 pièces',
+      plateHeroLeft: 'BOUDOIR · 35MM DIRECT FLASH · CŒUR BATTANT &amp; CHAÎNE AU CŒUR (16:9 INTÉGRAL)',
+      dictAside: 'n. m. (argot français) — celui qui savoure sans complexe. En anglais : Enjoyer, Connoisseur.',
+      overviewHeading: 'Entre gens de goût.<br>Traité avec rigueur.',
+      overviewSub: "Plutôt que des menus qui plantent sur « No known kit » ou altèrent vos sauvegardes, Kiffeurs applique une vraie ingénierie de studio au plaisir assumé du détail.",
+      f1Title: "20 vernis d'orteils",
+      f1Text: "De Nu au réveil et Blanc Draps Froissés à Rouge Adoration, Or Fétiche, Fuchsia Interdit et Noir Latex — chacun avec sa réplique bilingue.",
+      f2Title: '29 bijoux 3D originaux',
+      f2Text: "23 bagues d'orteil et 6 chaînes ou manchettes sculptées dans Blender, attachées aux os de Lucia pour suivre chaque pas.",
+      f3Title: '34 manucures &amp; 13 looks',
+      f3Text: 'Assortissez mains et orteils en un clic : Dentelle, Stiletto Rouge, French Tigre, Chrome Noir, plus 8 emplacements pour vos propres looks.',
+      f4Title: 'Zéro trace (.sav)',
+      f4Text: "Aucune écriture mémoire ni modification de sauvegarde. Respecte le bracelet électronique du scénario et s'efface proprement à la désinstallation.",
+      card1Kicker: 'PIÈCE MAÎTRESSE · BLENDER → RAGE',
+      card1Title: '29 bijoux 3D.<br>Sculptés sur mesure.',
+      card1Body: "Aucune texture empruntée : chaque anneau, serpent, couronne, cœur battant, rang de perles, payal à 22 grelots et manchette cloutée est un vrai modèle .zdr/.ztyp épinglé aux phalanges et à la cheville de Lucia.",
+      card1Cta: 'Voir les 29 modèles',
+      card2Kicker: 'EN JEU &amp; SECOND ÉCRAN',
+      card2Title: 'Tiroir F11.<br>Caméra Boudoir.',
+      card2Body: "Huit angles de vue (6 au ras du sol pour les pieds, 2 pour les mains), zoom optique ×1 / ×1,5 / ×2 recadré sur un seul pied, lampe douce chaude, logique pieds nus automatique et application compagnon Tauri 2.",
+      card2Cta: 'Découvrir le studio',
+      jewelLabel: 'ORFÈVRERIE 3D · ATTACHEMENT SKEL_L_TOE10 / TOE20 / CALF',
+      jewelHeading: "23 bagues d'orteil.<br>6 chaînes &amp; manchettes.",
+      jewelSub: "Faites tourner librement les 29 vrais modèles Blender en 3D temps réel, puis découvrez la planche intégrale et les captures en jeu sans aucun recadrage.",
+      sheetCap: 'PLANCHE INTÉGRALE DES 29 BIJOUX 3D BLENDER (SANS RECADRAGE)',
+      trip2Cap: 'LA CAPTIVE · 35MM DIRECT FLASH · LA CAGE &amp; MANCHETTE CLOUTÉE',
+      trip3Cap: 'CLOCHETTES · 35MM DIRECT FLASH · GRELOTS &amp; PAYAL 22 GRELOTS',
+      tripReineCap: 'REINE DES GLACES · 35MM DIRECT FLASH · TRIPLE ANNEAU &amp; CHAÎNE DORÉE',
+      catHeading: '110 pièces.<br>Zéro compromis.',
+      catSub: "Alimenté directement par donnees/catalogue.json. Chaque vignette affiche la photographie 1:1 intégrale prise en jeu.",
+      surpriseBtn: 'Surprenez-moi',
+      tabLooks: 'Looks signatures',
+      tabPolishes: "Vernis d'orteils",
+      tabRings: "Bagues d'orteil",
+      tabAnklets: 'Chaînes &amp; Manchettes',
+      tabHands: 'Manucures',
+      studioHeading: 'Second écran.<br>Studio 4K DLSS 5.',
+      studioSub: "Pilotez tout depuis Kiffeurs.exe (Rust + Tauri 2) à côté du jeu, ajustez vos angles Boudoir au ras du sol et déclenchez vos clichés 4K via le pont ShutterSix.",
+      stCompanion: 'App Compagnon',
+      stDrawer: 'Tiroir F11 (en jeu)',
+      stReine: 'Reine des Glaces',
+      stMacro: 'Bagues au ras du sol',
+      stMotel: 'Vice City (Lucia)',
+      installHeading: 'Quatre gestes.<br>Aucune trace.',
+      installSub: 'Solo hors-ligne sur PC. Vos fichiers de sauvegarde restent 100 % intacts même après désinstallation.',
+      step1: 'Fermez GTA VI. Vérifiez que <span class="mono-chip">VISE 1.0.1+</span> est actif dans <span class="mono-chip">Tequila 0.7.1</span>.',
+      step2: 'Lancez <span class="mono-chip">Kiffeurs-Setup.exe</span> (ou extrayez <span class="mono-chip">Kiffeurs.zip</span> et ouvrez <span class="mono-chip">Installer.cmd</span>).',
+      step3: 'Démarrez le jeu par le bouton JOUER du lanceur pour charger les 29 modèles 3D <span class="mono-chip">.zdr</span>.',
+      step4: 'Appuyez sur <span class="mono-chip">F11</span> avec Lucia à pied — ou lancez <span class="mono-chip">Kiffeurs.exe</span> sur un second écran.',
+      dlBtn: 'Télécharger v1.0.0',
+      srcBtn: 'Code source GitHub',
+      reqNote: 'PRÉREQUIS : GTA VI 1.0.2.1 (PC) · TEQUILA 0.7.1 · VISE 1.0.1+<br>OPTIONNEL : SHUTTERSIX POUR PHOTO 4K DLSS 5 NEURAL RENDERING<br>DÉSINSTALLATION : UNINSTALL.CMD / RETIRER.CMD · SAUVEGARDES 100 % INTACTES',
+      ctrlHeading: 'Clavier.<br>Manette XInput.',
+      ctrlSub: 'La touche du tiroir est modifiable dans Réglages (<span class="mono-chip">F11</span>, <span class="mono-chip">K</span>, <span class="mono-chip">J</span> ou <span class="mono-chip">Fin</span>).',
+      thAction: 'ACTION',
+      thKey: 'CLAVIER',
+      thPad: 'MANETTE',
+      cOpen: 'Ouvrir / Fermer le tiroir',
+      cMove: 'Se déplacer dans la grille',
+      cApply: 'Poser vernis, bijou ou look',
+      cTab: 'Changer de rubrique (7 onglets)',
+      cCam: "Tourner l'angle Boudoir",
+      cFav: 'Coup de cœur',
+      cClose: 'Fermer le tiroir',
+      footerAbout: 'Suite pédicure, 29 bijoux de pied 3D originaux sculptés dans Blender, manucures et application compagnon second écran pour Lucia dans GTA VI solo hors-ligne.',
+      fColProj: 'PROJET',
+      fReleases: 'Téléchargements',
+      fRepo: 'Dépôt GitHub',
+      fSpec: 'Spécification',
+      fColEco: 'ÉCOSYSTÈME',
+      fTip: 'Soutenir',
+      fColNav: 'INDEX',
+      fLicense: 'KIFFEURS v1.0.0 · GPL-3.0-OR-LATER · ON SE SAIT · PAR T12LVE',
+      fDisclaimer: 'MOD SOLO HORS-LIGNE NON OFFICIEL POUR GTA VI PC',
+      badgeBlender: 'MODÈLE 3D BLENDER',
+      badgeGame: 'PIÈCE DU JEU',
+      badgeLook: 'LOOK SIGNATURE',
+      badgePolish: "VERNIS D'ORTEIL",
+      badgeHand: 'MANUCURE',
+      metaToe: 'Orteils',
+      metaAnk: 'Cheville',
+      metaRing: 'Bagues',
+      metaHand: 'Mains',
+      metaNone: 'Aucune'
+    },
+    en: {
+      navJewels: '3D Jewels',
+      navCollection: 'Collection',
+      navStudio: '4K Studio',
+      navInstall: 'Install',
+      navDownload: 'Download',
+      heroHeadline: 'Beyond<br>the detail.',
+      heroObjectCap: 'LIVE 3D · CROWN (BIG TOE) · DRAG TO ROTATE',
+      vaultHint: 'DRAG TO ORBIT · SCROLL TO ZOOM',
+      vaultSpin: 'Auto-spin',
+      vaultReset: 'Reset view',
+      vaultKicker: 'INTERACTIVE 3D VAULT · 29 .GLB MODELS',
+      inspect3dBtn: 'Inspect in 3D →',
+      heroTag: 'FOR THOSE WHO KNOW · NO JUDGMENT · JUST CRAFTSMANSHIP',
+      heroLead: 'Toe polishes, 29 original Blender 3D jewels, 34 manicures, floor-level Boudoir camera and 4K DLSS 5 second-screen app for Lucia in GTA VI — zero save-file pollution.',
+      heroCta1: 'Download v1.0.0',
+      heroCta2: 'Explore all 110 pieces',
+      plateHeroLeft: 'BOUDOIR · 35MM DIRECT FLASH · BEATING HEART &amp; HEART CHAIN (UNCROPPED 16:9)',
+      dictAside: 'n. (French slang) — from kiffer, to savour without apology. Literally an Enjoyer or Connoisseur.',
+      overviewHeading: 'For those who know.<br>Built with discipline.',
+      overviewSub: 'Instead of menus throwing "No known kit" or touching your story saves, Kiffeurs brings studio-grade engineering to unapologetic detail.',
+      f1Title: '20 toe polishes',
+      f1Text: 'From Bare Morning and Crumpled Sheets to Worship Red, Fetish Gold, Forbidden Fuchsia and Latex Black — each with bilingual flavour copy.',
+      f2Title: '29 original 3D jewels',
+      f2Text: '23 toe rings and 6 ankle chains or cuffs sculpted in Blender, pinned to Lucia’s skeletal bones so they move cleanly with every stride.',
+      f3Title: '34 manicures &amp; 13 looks',
+      f3Text: 'Match hands and toes in one click: Lace, Red Stiletto, Tiger French, Black Chrome, plus 8 custom slots for your own looks.',
+      f4Title: 'Zero save pollution',
+      f4Text: 'No raw memory patching and zero writes to .sav files. Never replaces Lucia’s story ankle monitor and uninstalls without a trace.',
+      card1Kicker: 'SIGNATURE CRAFT · BLENDER → RAGE',
+      card1Title: '29 3D jewels.<br>Sculpted to measure.',
+      card1Body: 'Not recycled textures: every band, coiled serpent, crown, beating heart, string of pearls, 22-bell payal and studded cuff is an original .zdr/.ztyp mesh pinned to Lucia’s toes and ankle.',
+      card1Cta: 'View all 29 models',
+      card2Kicker: 'IN-GAME &amp; SECOND SCREEN',
+      card2Title: 'F11 Drawer.<br>Boudoir Camera.',
+      card2Body: 'Eight inspection angles (6 floor-level foot angles, 2 hand angles), smart ×1 / ×1.5 / ×2 single-foot optical zoom, warm Soft Lamp, smart barefoot logic and Tauri 2 desktop companion.',
+      card2Cta: 'Explore the studio',
+      jewelLabel: '3D GOLDSMITHING · SKEL_L_TOE10 / TOE20 / CALF ATTACHMENT',
+      jewelHeading: '23 toe rings.<br>6 chains &amp; cuffs.',
+      jewelSub: 'Spin all 29 original Blender 3D models live in WebGL, then browse the complete uncropped contact sheet and direct 16:9 in-game captures.',
+      sheetCap: 'COMPLETE 29 BLENDER 3D JEWELS CONTACT SHEET (UNCROPPED)',
+      trip2Cap: 'THE CAPTIVE · 35MM DIRECT FLASH · THE CAGE &amp; STUDDED CUFF',
+      trip3Cap: 'JINGLE · 35MM DIRECT FLASH · LITTLE BELLS &amp; 22-BELL PAYAL',
+      tripReineCap: 'ICE QUEEN · 35MM DIRECT FLASH · TRIPLE RINGS &amp; GOLD ANKLET',
+      catHeading: '110 pieces.<br>Zero compromise.',
+      catSub: 'Powered directly by donnees/catalogue.json. Every tile displays the full uncropped 1:1 in-game photograph.',
+      surpriseBtn: 'Surprise me',
+      tabLooks: 'Signature looks',
+      tabPolishes: 'Toe polishes',
+      tabRings: 'Toe rings',
+      tabAnklets: 'Chains &amp; Cuffs',
+      tabHands: 'Manicures',
+      studioHeading: 'Second screen.<br>4K DLSS 5 Studio.',
+      studioSub: 'Control everything from Kiffeurs.exe (Rust + Tauri 2) beside the game, frame floor-level Boudoir angles, and shoot 4K stills over the ShutterSix bridge.',
+      stCompanion: 'Companion App',
+      stDrawer: 'In-Game F11 Drawer',
+      stReine: 'Ice Queen (Daylight)',
+      stMacro: 'Floor-Level Rings',
+      stMotel: 'Vice City (Lucia)',
+      installHeading: 'Four steps.<br>Zero trace.',
+      installSub: 'Offline PC single-player. Your save files remain 100% vanilla even after uninstalling.',
+      step1: 'Close GTA VI. Confirm <span class="mono-chip">VISE 1.0.1+</span> is active inside <span class="mono-chip">Tequila 0.7.1</span>.',
+      step2: 'Run <span class="mono-chip">Kiffeurs-Setup.exe</span> (or extract <span class="mono-chip">Kiffeurs.zip</span> and run <span class="mono-chip">Installer.cmd</span>).',
+      step3: 'Start the game via your launcher PLAY button so the 29 custom <span class="mono-chip">.zdr</span> 3D models load.',
+      step4: 'Press <span class="mono-chip">F11</span> on foot as Lucia — or launch <span class="mono-chip">Kiffeurs.exe</span> on your second monitor.',
+      dlBtn: 'Download v1.0.0',
+      srcBtn: 'GitHub source code',
+      reqNote: 'REQUIRES: GTA VI 1.0.2.1 (PC) · TEQUILA 0.7.1 · VISE 1.0.1+<br>OPTIONAL: SHUTTERSIX FOR 4K DLSS 5 NEURAL RENDERING STILLS<br>UNINSTALL: UNINSTALL.CMD · STORY SAVES REMAIN 100% VANILLA',
+      ctrlHeading: 'Keyboard.<br>XInput Controller.',
+      ctrlSub: 'Rebind the drawer key anytime in Settings (<span class="mono-chip">F11</span>, <span class="mono-chip">K</span>, <span class="mono-chip">J</span> or <span class="mono-chip">End</span>).',
+      thAction: 'ACTION',
+      thKey: 'KEYBOARD',
+      thPad: 'CONTROLLER',
+      cOpen: 'Open / Close drawer',
+      cMove: 'Navigate the grid',
+      cApply: 'Apply polish, jewel or look',
+      cTab: 'Switch category (7 tabs)',
+      cCam: 'Cycle Boudoir camera angle',
+      cFav: 'Toggle favourite',
+      cClose: 'Close drawer',
+      footerAbout: 'Pedicure suite, 29 original Blender 3D foot jewels, manicures and second-screen desktop companion for Lucia in offline GTA VI single-player.',
+      fColProj: 'PROJECT',
+      fReleases: 'Downloads',
+      fRepo: 'GitHub Repository',
+      fSpec: 'Specification',
+      fColEco: 'ECOSYSTEM',
+      fTip: 'Support',
+      fColNav: 'INDEX',
+      fLicense: 'KIFFEURS v1.0.0 · GPL-3.0-OR-LATER · FOR THOSE WHO KNOW · BY T12LVE',
+      fDisclaimer: 'UNOFFICIAL OFFLINE SINGLE-PLAYER MOD FOR GTA VI PC',
+      badgeBlender: 'BLENDER 3D MODEL',
+      badgeGame: 'IN-GAME PIECE',
+      badgeLook: 'SIGNATURE LOOK',
+      badgePolish: 'TOE POLISH',
+      badgeHand: 'MANICURE',
+      metaToe: 'Toes',
+      metaAnk: 'Ankle',
+      metaRing: 'Rings',
+      metaHand: 'Hands',
+      metaNone: 'None'
+    }
+  };
+
+  const STUDIO = {
+    companion: {
+      imgFr: 'assets/app-fr.jpg',
+      imgEn: 'assets/app-en.jpg',
+      w: 1280,
+      h: 800,
+      fr: {
+        title: 'Application Compagnon Tauri 2',
+        tag: 'KIFFEURS.EXE · RUST + TAURI 2 · 1280×800 INTÉGRAL',
+        desc: "Synchronisée en direct avec le jeu par accusé de réception (ack), vraies photographies pour chaque pièce, mode Toujours devant et préparation de vos looks même jeu fermé."
+      },
+      en: {
+        title: 'Tauri 2 Second-Screen Companion',
+        tag: 'KIFFEURS.EXE · RUST + TAURI 2 · UNCROPPED 1280×800',
+        desc: 'Live ack-verified two-way sync with the game, real in-game photography for every item, Always on Top toggle, and offline look planning.'
+      }
+    },
+    drawer: {
+      imgFr: 'assets/tiroir-fr.jpg',
+      imgEn: 'assets/tiroir-en.jpg',
+      w: 1600,
+      h: 900,
+      fr: {
+        title: 'Le tiroir F11 directement en jeu',
+        tag: '7 ONGLETS · BILINGUE FR / EN · 16:9 INTÉGRAL',
+        desc: "Ouvrez le tiroir avec F11 (ou LB + Bas à la manette), parcourez les 20 vernis, 31 bagues, 12 chevilles, 34 manucures et 13 looks en direct à côté de Lucia, et appuyez sur Espace pour tourner la caméra Boudoir."
+      },
+      en: {
+        title: 'The F11 drawer right inside GTA VI',
+        tag: '7 TABS · BILINGUAL EN / FR · UNCROPPED 16:9',
+        desc: 'Open the drawer with F11 (or LB + D-pad Down), browse 20 polishes, 31 rings, 12 anklets, 34 manicures and 13 signature looks live beside Lucia, and tap Space to cycle Boudoir camera angles.'
+      }
+    },
+    reine: {
+      img: 'assets/flash-reine-16x9.jpg',
+      w: 1344,
+      h: 756,
+      fr: {
+        title: 'Reine des Glaces — 35mm Direct Flash',
+        tag: 'CAMÉRA BOUDOIR · TRIPLE ANNEAU &amp; CHAÎNE DORÉE · 16:9 INTÉGRAL',
+        desc: "Six angles de pieds au ras du sol et deux angles de mains, zoom optique ×1 / ×1,5 / ×2 recadré sur un seul pied et lampe douce chaude activable à la demande pour les prises de nuit."
+      },
+      en: {
+        title: 'Ice Queen — 35mm Direct Flash',
+        tag: 'BOUDOIR CAMERA · TRIPLE RINGS &amp; GOLD ANKLET · UNCROPPED 16:9',
+        desc: 'Six floor-level foot angles and two hand angles, smart ×1 / ×1.5 / ×2 single-foot optical zoom, and an on-demand warm Soft Lamp for night close-ups.'
+      }
+    },
+    macro: {
+      img: 'assets/feature-rings.jpg',
+      w: 1600,
+      h: 900,
+      fr: {
+        title: 'Bagues 3D au ras du sol &amp; Pont ShutterSix 4K',
+        tag: 'SHUTTERSIX 3840×2160 DLSS 5 · ATTACHEMENT OS · 16:9 INTÉGRAL',
+        desc: "Chaque modèle 3D est épinglé aux phalanges (SKEL_L_Toe10 / Toe20) et peut être photographié en 4K avec DLSS 5 Neural Rendering en un clic via le tube local de ShutterSix."
+      },
+      en: {
+        title: 'Floor-level 3D rings &amp; 4K ShutterSix bridge',
+        tag: 'SHUTTERSIX 3840×2160 DLSS 5 · BONE-PINNED · UNCROPPED 16:9',
+        desc: 'Every 3D model is pinned directly to Lucia’s toe bones (SKEL_L_Toe10 / Toe20) and ready for 1-click 4K DLSS 5 Neural Rendering captures over ShutterSix’s local pipe.'
+      }
+    },
+    motel: {
+      img: 'assets/hero-right.jpg',
+      w: 1600,
+      h: 900,
+      fr: {
+        title: 'Discret pendant l’histoire',
+        tag: 'SOLO HORS-LIGNE · REMISE AUTO ~0,8 S · 16:9 INTÉGRAL',
+        desc: "En voiture, en chute, pendant un fondu ou quand vous jouez Jason, Kiffeurs patiente sagement et réapplique votre look (~0,8 s) dès que Lucia retrouve la terre ferme."
+      },
+      en: {
+        title: 'Polite during story play',
+        tag: 'OFFLINE SINGLE-PLAYER · ~0.8 S AUTO-REAPPLY · UNCROPPED 16:9',
+        desc: 'In vehicles, during fades, or while playing as Jason, Kiffeurs waits quietly and reapplies your look (~0.8 s) the moment Lucia is back on foot.'
+      }
+    }
+  };
+
+  const CAT = window.KIFFEURS_CATALOGUE;
+  if (!CAT) return;
+
+  let lang = 'fr';
+  const params = new URLSearchParams(window.location.search);
+  const urlLang = params.get('lang');
+  const savedLang = (() => {
+    try { return localStorage.getItem('kiffeurs_lang'); } catch (_) { return null; }
+  })();
+  if (urlLang === 'en' || urlLang === 'fr') lang = urlLang;
+  else if (savedLang === 'en' || savedLang === 'fr') lang = savedLang;
+
+  let activeCat = 'looks';
+  let activeIndex = 2; // La Mariée Pieds Nus
+  let activeStudio = 'companion';
+
+  const els = {
+    langBtns: document.querySelectorAll('[data-lang]'),
+    menuToggle: document.getElementById('menuToggle'),
+    mobileDrawer: document.getElementById('mobileDrawer'),
+    catTabs: document.querySelectorAll('[data-cat]'),
+    grid: document.getElementById('catalogGrid'),
+    previewImg: document.getElementById('previewImg'),
+    previewTag: document.getElementById('previewTag'),
+    previewTitle: document.getElementById('previewTitle'),
+    previewQuote: document.getElementById('previewQuote'),
+    previewMeta: document.getElementById('previewMeta'),
+    surpriseBtn: document.getElementById('surpriseBtn'),
+    studioBtns: document.querySelectorAll('[data-studio]'),
+    studioImg: document.getElementById('studioImg'),
+    studioTitle: document.getElementById('studioTitle'),
+    studioTag: document.getElementById('studioTag'),
+    studioDesc: document.getElementById('studioDesc')
+  };
+
+  function t(key) {
+    return (I18N[lang] && I18N[lang][key]) || I18N.fr[key] || key;
+  }
+
+  function pad2(n) {
+    return String(n).padStart(2, '0');
+  }
+
+  function lookupName(listName, id) {
+    if (!id || id === 'none') return t('metaNone');
+    const item = CAT[listName].find((x) => x.id === id);
+    return item ? item[lang] : id;
+  }
+
+  function lookupColor(listName, id) {
+    const item = CAT[listName].find((x) => x.id === id);
+    return item ? item.c : null;
+  }
+
+  function renderPreview(catKey, idx) {
+    const list = CAT[catKey];
+    const item = list[idx] || list[0];
+    if (!item) return;
+
+    let badge = t('badgeLook');
+    if (catKey === 'vernis') badge = t('badgePolish');
+    else if (catKey === 'mains') badge = t('badgeHand');
+    else if (catKey === 'bagues' || catKey === 'bijoux') badge = item.blender ? t('badgeBlender') : t('badgeGame');
+
+    els.previewTag.textContent = `${badge} · ${pad2(idx + 1)} / ${pad2(list.length)}`;
+    els.previewTitle.textContent = item[lang];
+
+    const quote = catKey === 'looks'
+      ? (lang === 'fr' ? item.sfr : item.sen)
+      : (lang === 'fr' ? item.mfr : item.men);
+    els.previewQuote.textContent = lang === 'fr' ? `« ${quote} »` : `“${quote}”`;
+
+    if (item.img) {
+      els.previewImg.src = item.img;
+      els.previewImg.alt = item[lang];
+    }
+
+    els.previewMeta.innerHTML = '';
+
+    if (catKey === 'looks') {
+      const rows = [
+        { label: t('metaToe'), val: lookupName('vernis', item.toe), col: lookupColor('vernis', item.toe) },
+        { label: t('metaAnk'), val: lookupName('bijoux', item.ank) },
+        { label: t('metaRing'), val: lookupName('bagues', item.ring) },
+        { label: t('metaHand'), val: lookupName('mains', item.hand) }
+      ];
+      rows.forEach((r) => {
+        const div = document.createElement('div');
+        div.className = 'meta-row';
+        if (r.col) {
+          const dot = document.createElement('span');
+          dot.className = 'swatch-dot';
+          dot.style.backgroundColor = r.col;
+          div.appendChild(dot);
+        }
+        const txt = document.createElement('span');
+        txt.textContent = `${r.label}: ${r.val}`;
+        div.appendChild(txt);
+        els.previewMeta.appendChild(div);
+      });
+    } else {
+      if (item.c) {
+        const div = document.createElement('div');
+        div.className = 'meta-row';
+        const d1 = document.createElement('span');
+        d1.className = 'swatch-dot';
+        d1.style.backgroundColor = item.c;
+        div.appendChild(d1);
+        if (item.c2) {
+          const d2 = document.createElement('span');
+          d2.className = 'swatch-dot';
+          d2.style.backgroundColor = item.c2;
+          div.appendChild(d2);
+        }
+        const txt = document.createElement('span');
+        txt.textContent = item.c2 ? `${item.c} / ${item.c2}` : item.c;
+        div.appendChild(txt);
+        els.previewMeta.appendChild(div);
+      }
+      if (item.poses && item.poses.length) {
+        const div = document.createElement('div');
+        div.className = 'meta-row';
+        div.textContent = `POSES: ${item.poses.join(' · ')}`;
+        els.previewMeta.appendChild(div);
+      }
+      if (item.slug) {
+        const btn3d = document.createElement('button');
+        btn3d.type = 'button';
+        btn3d.className = 'pill pill--dark pill--xs inspector__3d-btn';
+        btn3d.textContent = t('inspect3dBtn');
+        btn3d.addEventListener('click', () => {
+          if (typeof window.openJewelInVault === 'function') {
+            window.openJewelInVault(item.slug);
+          }
+        });
+        els.previewMeta.appendChild(btn3d);
+      }
+    }
+  }
+
+  function renderCatalog() {
+    const list = CAT[activeCat];
+    const isSwatch = activeCat === 'vernis' || activeCat === 'mains';
+    els.grid.classList.toggle('catalog-grid--swatches', isSwatch);
+    els.grid.innerHTML = '';
+
+    list.forEach((item, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'item-tile';
+      btn.setAttribute('aria-pressed', idx === activeIndex ? 'true' : 'false');
+
+      if (isSwatch) {
+        const sw = document.createElement('div');
+        sw.className = 'item-tile__swatch';
+        sw.style.backgroundColor = item.c;
+        if (item.c2) {
+          const sp = document.createElement('div');
+          sp.className = 'item-tile__swatch-split';
+          sp.style.backgroundColor = item.c2;
+          sw.appendChild(sp);
+        }
+        btn.appendChild(sw);
+      } else if (item.img) {
+        const img = document.createElement('img');
+        img.className = 'item-tile__img';
+        img.src = item.img;
+        img.alt = item[lang];
+        img.width = 480;
+        img.height = 480;
+        img.loading = 'lazy';
+        btn.appendChild(img);
+      }
+
+      const name = document.createElement('span');
+      name.className = 'item-tile__name';
+      name.textContent = item[lang];
+      btn.appendChild(name);
+
+      const sub = document.createElement('span');
+      sub.className = 'item-tile__sub';
+      if (activeCat === 'bagues' || activeCat === 'bijoux') {
+        sub.textContent = item.blender ? 'BLENDER 3D' : 'GTA VI';
+      } else if (isSwatch) {
+        sub.textContent = item.c;
+      } else {
+        sub.textContent = pad2(idx + 1);
+      }
+      btn.appendChild(sub);
+
+      btn.addEventListener('click', () => {
+        activeIndex = idx;
+        els.grid.querySelectorAll('.item-tile').forEach((tile, i) => {
+          tile.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+        });
+        renderPreview(activeCat, activeIndex);
+      });
+
+      els.grid.appendChild(btn);
+    });
+
+    renderPreview(activeCat, activeIndex);
+  }
+
+  function renderStudio() {
+    const entry = STUDIO[activeStudio];
+    if (!entry) return;
+    const copy = entry[lang];
+    const src = (entry.imgFr && entry.imgEn)
+      ? (lang === 'fr' ? entry.imgFr : entry.imgEn)
+      : entry.img;
+    els.studioImg.src = src;
+    els.studioImg.width = entry.w;
+    els.studioImg.height = entry.h;
+    els.studioImg.alt = copy.title;
+    els.studioTitle.textContent = copy.title;
+    els.studioTag.textContent = copy.tag;
+    els.studioDesc.textContent = copy.desc;
+
+    els.studioBtns.forEach((b) => {
+      b.setAttribute('aria-pressed', b.dataset.studio === activeStudio ? 'true' : 'false');
+    });
+  }
+
+  function applyLanguage(nextLang) {
+    lang = nextLang;
+    document.documentElement.lang = lang;
+    try { localStorage.setItem('kiffeurs_lang', lang); } catch (_) {}
+
+    document.title = lang === 'fr'
+      ? "KiFFEURS — Vernis, 29 Bijoux 3D & App Compagnon pour Lucia (GTA VI)"
+      : 'KiFFEURS — Pedicure, 29 Original 3D Jewels & Companion App for Lucia (GTA VI)';
+
+    els.langBtns.forEach((b) => {
+      b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
+    });
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (I18N[lang][key]) el.innerHTML = I18N[lang][key];
+    });
+
+    renderCatalog();
+    renderStudio();
+    window.dispatchEvent(new CustomEvent('kiffeurs:lang', { detail: lang }));
+  }
+
+  els.langBtns.forEach((b) => {
+    b.addEventListener('click', () => {
+      if (b.dataset.lang !== lang) applyLanguage(b.dataset.lang);
+    });
+  });
+
+  if (els.menuToggle && els.mobileDrawer) {
+    els.menuToggle.addEventListener('click', () => {
+      const open = els.mobileDrawer.classList.toggle('is-open');
+      els.menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    els.mobileDrawer.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        els.mobileDrawer.classList.remove('is-open');
+        els.menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  els.catTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      activeCat = tab.dataset.cat;
+      activeIndex = activeCat === 'looks' ? 2 : 0;
+      els.catTabs.forEach((b) => {
+        b.setAttribute('aria-selected', b.dataset.cat === activeCat ? 'true' : 'false');
+      });
+      renderCatalog();
+    });
+  });
+
+  if (els.surpriseBtn) {
+    els.surpriseBtn.addEventListener('click', () => {
+      const list = CAT[activeCat];
+      if (!list || list.length < 2) return;
+      let next = activeIndex;
+      while (next === activeIndex) next = Math.floor(Math.random() * list.length);
+      activeIndex = next;
+      els.grid.querySelectorAll('.item-tile').forEach((tile, i) => {
+        tile.setAttribute('aria-pressed', i === activeIndex ? 'true' : 'false');
+      });
+      renderPreview(activeCat, activeIndex);
+    });
+  }
+
+  els.studioBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeStudio = btn.dataset.studio;
+      renderStudio();
+    });
+  });
+
+  applyLanguage(lang);
+})();

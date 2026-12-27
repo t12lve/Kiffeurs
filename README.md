@@ -1,58 +1,168 @@
-# Kiffeurs
+<div align="center">
 
-Vernis, bagues d'orteil, chaînes de cheville, mains et pieds nus pour Lucia, dans GTA VI. Solo hors ligne.
-Un tiroir dans le jeu (F11), et une app compagnon à côté. Français et anglais.
+# KiFFEURS
 
-![Le tiroir](docs/tiroir.jpg)
-![L'app](docs/app.png)
+**Vernis, bagues d'orteil, chaînes de cheville, manucures et pieds nus pour Lucia dans GTA VI.**  
+20 vernis d'orteils, 29 bijoux originaux sculptés dans Blender (23 bagues & 6 chaînes de cheville), 34 manucures, 13 looks signatures, caméras boudoir au ras du sol et appli compagnon second écran avec capture 4K ShutterSix DLSS 5 — pensé pour le solo hors-ligne sur PC.
 
-## Installer
-`dist\Kiffeurs\Installer.cmd`, jeu fermé. `Retirer.cmd` enlève tout. Mode d'emploi : `paquet\LISEZMOI.txt`.
-Le jeu se lance toujours par le bouton JOUER du lanceur (shaders déjà préparés).
+**Français** · [English](README.en.md) · [Spécification technique](docs/specs/kiffeurs.md) · [Formulaire Hébergeurs (GTA6-Mods…)](docs/UPLOAD_GTA6MODS.md) · [Pitchs Reddit / Discord / X](docs/MOD_PITCH.md) · [Visuels Promo & Watermark Auto](promo/README.md)
 
-## Où trouver quoi
+`v1.0.0` · `GPL-3.0-or-later` · `GTA VI 1.0.2.1` · `Tequila 0.7.1 + VISE 1.0.1+` · `App Compagnon Tauri 2` · `Compatible ShutterSix DLSS 5` · `Zéro trace dans les sauvegardes` · `Zéro jugement`
+
+<p align="center">
+  <img src="promo/miniatures_flash/flash_01_boudoir_16x9.jpg" alt="KiFFEURS — 29 Blender Jewels, 20 Polishes, 13 Looks. For Those Who Know." width="860">
+</p>
+
+</div>
+
+---
+
+## Pourquoi Kiffeurs ? *(Entre gens de goût, on se sait)* 😉
+
+On ne va pas faire semblant : quelqu'un allait finir par faire un vrai mod pédicure et bijoux de pied pour Lucia dans GTA VI. Jusqu'ici, il fallait choisir entre des menus qui plantent sur `« No known kit »`, des pièces empruntées qui sautent au premier changement de tenue, ou des bidouilles qui abîment les sauvegardes.
+
+**Kiffeurs** prend le sujet au sérieux — avec humour, sensualité assumée et vraie rigueur d'ingénierie : zéro écriture en mémoire brute, **zéro pollution de vos fichiers de sauvegarde**, 29 bijoux 3D originaux façonnés sur mesure dans Blender et attachés aux phalanges et à la cheville de Lucia, un tiroir `F11` ultra fluide en jeu, et une application de bureau sur votre deuxième écran pour tout piloter et shooter en 4K.
+
+*(Et pour nos amis anglophones qui découvrent le mot : en français, un **kiffeur**, c'est littéralement un **Enjoyer** — quelqu'un qui savoure les belles choses sans s'excuser. Zéro jugement, 100 % artisanat.)*
+
+---
+
+## Tout ce que Kiffeurs apporte
+
+### 1. L'écrin complet (`110` pièces au catalogue + `29` modèles 3D originaux)
+Alimenté par une source unique bilingue ([`donnees/catalogue.json`](donnees/catalogue.json)), chaque vernis, bijou et look possède son propre petit mot complice en français et en anglais :
+
+| Rubrique | Nombre | Aperçu de la collection |
+| :--- | :---: | :--- |
+| **Vernis d'orteils** (`Orteils`) | **20** | *Nu au réveil*, *Rouge Adoration*, *Brique Brûlante*, *Or Fétiche*, *Sable Chaud*, *Blanc Draps Froissés*, *Noir Latex*, *Noir Minuit*, *Glaçon*, *Rose Bonbon*, *Framboise Écrasée*, *Cerise sur l'Orteil*, *Fuchsia Interdit*, *Orange Braise*, *Rose Aveu*… |
+| **Bagues d'orteil** (`Bagues`) | **31** | 8 compositions multi-orteils (*La Promesse*, *L'Alliance*, *Le Caprice*, *La Souveraine*, *Les Couronnes*, *Le Duo*, *Le Trio*, *Le Trésor* — jusqu'à 6 anneaux) + **23 bagues originales sculptées dans Blender** sur le gros, le 2e et le 3e orteil : *Solitaire*, *Cœur Battant*, *Deux Billes*, *Jonc Fin*, *Spirale*, *Éternité*, *Fleur*, *Sans Fin*, *Grelots*, *Laurier*, *Jonc Large*, *Tresse*, *Trois Rubis*, *Constellation*, *Serpent*, *Couronne*, *La Cage*, *Clous*, *Corde*, *Chapelet*, *Lune*, *Vague*, *Chevron*. |
+| **Chaînes & Manchettes** (`Cheville`) | **12** | 6 chevillères du jeu empruntées à la volée (*Laisse Légère*, *Cœur à la Cheville*, *Double Tour*, *Chaîne de Nuit*, *Chaîne Secrète*, *Bracelets Cloutés*) + **6 créations Blender originales** (*Chaîne Fine*, *Chaîne au Cœur*, *Rang de Perles*, *Breloques*, *Payal à 22 grelots*, *Manchette cloutée*). |
+| **Manucures** (`Mains`) | **34** | *Étoile d'Or*, *Rouge Carmin*, *Stiletto Rouge*, *Félin et Roses*, *Rose Noire*, *Panthère*, *French Tigre*, *Lettres Gothiques*, *Dentelle*, *Chrome Noir*, *Croco Nacré*, *Orange Sanguine*, *Python*, *French Baiser*, *Fils d'Argent* — parce qu'assortir les mains aux orteils, c'est la base. |
+| **Looks signatures & persos** (`Looks`) | **13 + ∞** | 13 looks prêts en un clic (*Culte du Pied*, *Maîtresse de Maison*, *La Mariée Pieds Nus*, *Vice Beach*, *Boutique de Bonbons*, *Néon Fuchsia*, *Presque Sage*, *Fauve*, *Reine des Glaces*, *Fraise Écrasée*, *La Captive*, *Boudoir*, *Clochettes*), un bouton **`Surprenez-moi`**, vos **Coups de cœur** (`F`) et **`Garder ce look`**. |
+
+> **Logique pieds nus intelligente :** avec des talons, une bague d'orteil flotterait dans le vide — choisir une bague retire donc automatiquement les chaussures de Lucia, tandis qu'une chaîne de cheville laisse ses chaussures tranquilles. Un clic sur **« Tout comme avant »** lui rend instantanément sa tenue d'origine exacte, pièce pour pièce.
+
+| **Triptyque Harsh Flash — *Boudoir*, *La Captive* & *Clochettes*** | ***Boudoir* au flash direct — *Rouge Adoration*, *Chaîne au Cœur* & *Cœur Battant*** |
+| :---: | :---: |
+| ![Triptyque Harsh Flash des 3 looks Blender](promo/miniatures_flash/flash_02_triptych_16x9.jpg) | ![Boudoir Harsh Flash watermarké](promo/screenshots/11_harsh_flash_boudoir_both.jpg) |
+| ***La Captive* — *Noir Latex*, *Manchette cloutée* & *La Cage*** | ***Clochettes* — *Or Fétiche*, *Payal 22 grelots* & *Bague Grelots*** |
+| ![La Captive Harsh Flash](promo/screenshots/12_harsh_flash_captive_both.jpg) | ![Clochettes Harsh Flash](promo/screenshots/13_harsh_flash_clochettes_both.jpg) |
+| ***Reine des Glaces* au flash direct — trio de bagues & chaîne or** | **Le tiroir `F11` en jeu (onglet `Bagues` avec aperçus 3D)** |
+| ![Reine des Glaces Harsh Flash](promo/screenshots/14_harsh_flash_reine_both.jpg) | ![Tiroir en jeu ouvert sur Bagues](promo/screenshots/02_drawer_rings_ingame.jpg) |
+| **Les 29 bijoux originaux façonnés dans Blender** | **Chaînes d'or, breloques et perles à la cheville (captures brutes)** |
+| ![Planche des 29 bijoux Blender](promo/screenshots/09_29_blender_jewels_sheet.jpg) | ![Chaînes de cheville en jeu](promo/screenshots/07_custom_ankle_chains.jpg) |
+
+---
+
+### 2. Caméras Boudoir, Lampe Douce & Taper du pied
+On ne pose pas un *Cœur Battant* au deuxième orteil pour le regarder depuis deux mètres de haut. Ouvrez l'onglet **`Boudoir`** dans le tiroir (ou la barre du bas dans l'application) :
+- **8 angles dédiés :** `Vue du jeu`, **6 angles de pieds au ras du sol** (`De près`, `D'en haut`, `Profil gauche`, `Profil droit`, `Au ras du sol`, `Talons`) et **2 angles de mains** (`Main droite`, `Main gauche`). Appuyez sur `Espace` à tout moment dans le tiroir pour tourner autour.
+- **Zoom optique malin (`×1` · `×1,5` · `×2`) :** au-delà de `×1`, la caméra vise automatiquement un seul pied au lieu du milieu des deux pour ne jamais couper les orteils.
+- **Lampe douce :** allume un éclairage d'appoint chaud et rasant qui débouche les ombres de nuit ou à contre-jour.
+- **Pieds nus & Taper du pied :** retirez ou remettez les chaussures en un clic, et faites battre la mesure à Lucia (animation sur l'os `Foot`).
+
+---
+
+### 3. Application Compagnon Second Écran & Pont Photo ShutterSix DLSS 5
+![Application compagnon Kiffeurs](docs/app.png)
+
+**`Kiffeurs.exe`** (Rust + Tauri 2) tourne à côté du jeu sur un second écran — ou en fenêtré sans bordure — synchronisée en direct (commandes avec accusé de réception `ack`, battement toutes les 4 s et mise à jour à chaque changement) :
+- **Aperçu illustré interactif :** le pied et la main réagissent en temps réel à vos couleurs de vernis, manucures bicolores, bagues et chevillères — même jeu fermé pour préparer vos looks.
+- **Studio Photo 4K en un clic (`Prendre la photo`) :**
+  - **Avec [ShutterSix](https://github.com/t12lve/ShutterSix) installé :** dialogue directement par tube nommé local avec ShutterSix pour déclencher une photo pleine qualité (**3840×2160**, avec **DLSS 5 Neural Rendering** activable à la demande), rangée dans votre dossier ShutterSix.
+  - **Sans ShutterSix :** capture proprement la fenêtre du jeu en pleine définition dans `Images\Kiffeurs`.
+- **Bilingue instantané (`Français` / `English`)** et mode **Toujours devant**.
+
+---
+
+### 4. Sûreté absolue pour vos sauvegardes et l'histoire
+1. **Zéro écriture dans les sauvegardes :** Kiffeurs n'écrit jamais dans les fichiers `.sav` de GTA VI. Il conserve votre choix à part (`scripts\.data\kiffeurs.json`) et le remet tout seul (`~0,8 s`) au chargement, après un changement de tenue ou à la sortie de l'hôpital. Désinstallez Kiffeurs : votre sauvegarde repart 100 % d'origine.
+2. **Zéro patch mémoire :** utilise exclusivement l'ABI 1.1 de VISE et l'attachement physique aux os (`SKEL_L_Toe10`, `SKEL_L_Toe20`, `SKEL_L_Calf` et symétrie pied droit).
+3. **Respect du bracelet électronique :** ne remplace jamais le bracelet judiciaire de Lucia (`71FA0D78`, `843B3916`).
+4. **Discret quand il le faut :** en voiture, en chute, pendant un fondu ou quand vous jouez Jason, Kiffeurs attend sagement le retour de Lucia à pied.
+
+---
+
+## Commandes (Clavier & Manette XInput)
+
+| Action | Clavier | Manette (XInput) |
+| :--- | :--- | :--- |
+| **Ouvrir / Fermer le tiroir Kiffeurs** | **`F11`** *(modifiable dans Réglages ; laisse `F5–F10` libres pour Tequila)* | **`LB + Flèche Bas`** |
+| Se déplacer dans la grille | `Flèches` | `Croix directionnelle` |
+| Poser le vernis / bijou / look | `Entrée` | `A` |
+| Changer de rubrique (`7` onglets) | `Q` et `E` | `LB` et `RB` |
+| Changer d'angle caméra Boudoir | `Espace` | `X` |
+| Ajouter / retirer un Coup de cœur | `F` | `Y` |
+| Fermer le tiroir | `Retour arrière` (`Backspace`) | `B` |
+
+---
+
+## Installation
+
+1. **Fermez GTA VI.** Assurez-vous que **VISE (`v1.0.1` ou plus récent)** est installé dans votre lanceur **Tequila (`v0.7.1` moteur natif)**.
+2. Décompressez l'archive et double-cliquez sur **`Installer.cmd`**.
+3. Lancez toujours le jeu par le bouton **JOUER** du lanceur (shaders déjà préparés). *(Les 29 bijoux étant des modèles 3D `.zdr`/`.ztyp`, le jeu les charge au démarrage.)*
+4. Appuyez sur **`F11`** (ou **`LB + Bas`**) avec Lucia — ou ouvrez **`Kiffeurs.exe`** sur le bureau.
+
+**Désinstaller :** fermez le jeu, double-cliquez sur **`Retirer.cmd`** (`Uninstall.cmd`). Un seul dossier retiré, aucune trace.
+
+---
+
+## Où trouver quoi & Construire depuis les sources
+
 | Dossier | Contenu |
-|---|---|
-| `mod\kiffeurs\` | Le mod VISE (Luau) et ses tests |
-| `companion\` | L'app : `app\` (Rust, Tauri 2), `ui\` (page), `tests\` |
-| `donnees\catalogue.json` | Source unique des 20 vernis, 6 bijoux, 8 bagues, 34 manucures et 10 looks |
-| `outils\` | Catalogue, images, bijoux Blender, tests, paquet |
-| `paquet\` | Installeur et mode d'emploi |
-| `essai\` | Lancement et essais sur la copie du profil. `essai\data\` contient une copie de sauvegarde : ne pas publier |
-| `marque\` | Logo |
-| `JOURNAL.md`, `PLAN.md` | Constats, puis ce qui reste |
+| :--- | :--- |
+| `mod\kiffeurs\` | Le mod VISE (Luau) et ses tests unitaires hors jeu |
+| `companion\` | L'application : `app\` (Rust, Tauri 2), `ui\` (interface), `tests\` (15 tests smoke Playwright FR/EN) |
+| `donnees\catalogue.json` | Source unique des 20 vernis, 12 chaînes, 31 bagues, 34 manucures et 13 looks |
+| `outils\` | Génération catalogue, icônes, bijoux Blender, watermark automatique (`watermark.py`), tests, paquet |
+| `paquet\` | Installeur PowerShell/CMD et modes d'emploi `LISEZMOI.txt` / `README.txt` |
+| `promo\` | Miniatures d'accroche et galerie de captures watermarkées `< 2 Mo` prêtes à poster |
+| `marque\` | Identité visuelle (`logo.png`, `pied.png`, `mot.png`, `badge_nano.png`, SVG main, police Archivo OFL) |
+| `essai\` | Lancement et essais sur copie isolée du profil (`essai\data\` contient une copie locale : ne pas publier) |
+| `JOURNAL.md`, `PLAN.md` | Journal d'essais en jeu et feuille de route |
 
-## Construire
+### Construire & Tester
 ```powershell
+# 1. Régénérer les catalogues Luau et JS depuis donnees/catalogue.json
 python outils\catalogue.py
-```
-```powershell
+
+# 2. Lancer les tests unitaires Luau hors jeu
 sh outils/tester.sh
-```
-```powershell
+
+# 3. Compiler l'application compagnon Tauri 2
 cargo build --release --manifest-path companion\Cargo.toml
-```
-```powershell
+
+# 4. Vérifier les 15 tests d'interface, clavier, contraste et bilinguisme
 node companion\tests\ui.smoke.mjs
-```
-```powershell
+
+# 5. Assembler dist\Kiffeurs et dist\Kiffeurs.zip
 python outils\empaqueter.py
 ```
 
-## Comment ça marche
-- App vers jeu : `%LOCALAPPDATA%\VISE\custom_menu_cmd.json`, une demande à la fois. L'app la renvoie jusqu'à recevoir son numéro (`ack`).
-- Jeu vers app : clé `state` de `scripts\.data\kiffeurs.json`, toutes les 4 s et à chaque changement.
-- Photos : tube nommé de ShutterSix s'il est là (DLSS 5 au choix), sinon image de la fenêtre.
-- Kiffeurs n'écrit pas dans les sauvegardes : il garde le choix à part et le remet.
+### Watermarker automatiquement les screenshots à poster (`< 2 Mo`)
+```powershell
+# Sur une capture (styles : signature | seal | both)
+python outils\watermark.py capture.png promo\screenshots\capture.jpg --style both --tagline "ON SE SAIT"
 
-## Règles du projet
-- Lucia seulement. Les PNJ viendront plus tard.
-- Essais sur la copie du profil. Ne jamais écraser une sauvegarde, ni en copier une d'un lanceur à l'autre. `garde.ps1` avant et après chaque lancement.
-- Ne pas empiéter sur ShutterSix : verrou `D:\_gta6_verrou`, 30 min au plus.
-- Ne jamais remplacer le bracelet électronique (71FA0D78, 843B3916).
-- ExtendedShops (PolyForm Strict) et Leonida Outfitters (tous droits réservés) : ne pas copier leur code.
-- Lire un modèle ou une texture dans les fichiers du jeu : seulement avec l'accord de l'utilisateur.
-- Ne pas lancer Blender s'il est déjà utilisé.
+# En surveillance automatique pendant une session photo en jeu
+python outils\watermark.py "$env:USERPROFILE\Pictures\Kiffeurs" promo\screenshots --style both --watch
+```
 
-## Licences
-App : GPL-3.0-or-later (reprend du code de ShutterSix Companion, même auteur). Police Archivo : OFL. VISE : MIT.
+### Refaire les 29 bijoux Blender
+Nécessite Blender en module Python et deux fichiers donneurs extraits de votre propre jeu avec OpenRAGE (absents du dépôt) :
+```powershell
+python outils\bijoux.py
+python outils\bijoux_jeu.py "_ref/donneur/Prop_Am_Camera_Action_01a.#dr" "_ref/donneur/am_electronics.#typ" mod/kiffeurs/stream
+```
+
+---
+
+## Règles du projet & Licences
+
+- **Lucia seulement** (solo hors ligne). Les PNJ viendront plus tard.
+- **Protection des sauvegardes :** essais exclusivement sur copie isolée du profil ; `garde.ps1` contrôle l'empreinte des vraies sauvegardes avant et après chaque lancement (0 différence). Ne jamais copier une sauvegarde d'un lanceur à un autre.
+- **Coexistence avec ShutterSix :** respect du verrou `D:\_gta6_verrou` (30 min au plus).
+- **Code propre :** aucune ligne copiée depuis ExtendedShops (PolyForm Strict) ni Leonida Outfitters (tous droits réservés).
+- **Données de matière :** `mod\kiffeurs\stream` contient des données de matière issues d'un objet donneur du jeu — gardées hors du dépôt Git (`.gitignore`) ; réfléchir avant toute redistribution publique brute.
+- **Licences :** Application & scripts sous **GPL-3.0-or-later** (reprend des briques de [ShutterSix](https://github.com/t12lve/ShutterSix) Companion, même auteur). Police **Archivo** sous **SIL OFL 1.1**. Propulsé par **[VISE](https://github.com/letilav0/VISE)** (MIT).
