@@ -76,7 +76,8 @@ local function draw_grid(page)
             local x, y = PAD + col * (TW + GAP), TOP.grid + (row - first) * (TH + GAP)
             local here = i == page.at
             rect(x, y, TW, TH, if here then ACTIVE else SURFACE, 1, 4)
-            if it.rings then ring_marks(x + TW / 2, y + 40, it.rings, it.rgb)
+            if it.model then image(it.model, x + TW / 2 - 28, y + 12, 56, 56)
+            elseif it.rings then ring_marks(x + TW / 2, y + 40, it.rings, it.rgb)
             elseif it.rgb then nail(x + TW / 2 - 17, y + 16, 34, 46, it.rgb, it.tip)
             else line(x + TW / 2 - 17, y + 16, 34, 46, INK3, 1, 16); rect(x + TW / 2 - 8, y + 38, 16, 2, INK3) end
             text(x + TW / 2, y + 76, fit(it.name, 12, TW - 12, 0), 12, if here then INK else INK2, 0, 1)

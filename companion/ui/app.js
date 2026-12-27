@@ -4,7 +4,7 @@ import C from "./data/catalogue.js";
 
 const $ = (id) => document.getElementById(id);
 const SLOTS = { toe: C.vernis, ank: C.bijoux, ring: C.bagues, hand: C.mains }, TABS = ["toe", "ank", "ring", "hand", "look"];
-const VIEWS = ["off", "close", "top", "left", "right", "floor", "back", "hand", "fingers"], ZOOMS = [10, 15, 20], SKIN = "#d8a898";
+const VIEWS = ["off", "close", "top", "left", "right", "floor", "back", "hand", "fingers"], ZOOMS = [10, 15, 20];
 const OWN = { toe: "own", ank: "own", ring: "own", hand: "own", shoe: "own" };
 let door, set, link = { live: false, installed: true }, tab = "toe", hover = null;
 let want = { ...OWN }, sending = 0; // what the player asked for, until the game has read it
@@ -31,65 +31,34 @@ function pick(change) {
   order(change); draw();
 }
 
-// the drawing: the layers of the logo, tinted -----------------------------------------------------------------------
-const images = {};
-const load = (n) => images[n] ??= new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = `img/${n}.png`; });
-let turn = 0;
-async function paint(look) {
-  const my = ++turn, hand = tab === "hand", art = hand ? "hand" : "foot", color = (slot) => find(slot, look[slot])?.couleur;
-  const layers = [[art], [art + "_nails", color(hand ? "hand" : "toe") ?? SKIN], [art + "_shine"]];
-  if (!hand) {
-    if (color("ank")) layers.push(["chain", color("ank")]);
-    for (const pose of find("ring", look.ring)?.poses ?? []) if (pose[0] === "L") layers.push(["ring" + pose[1]]);
-  }
-  const loaded = await Promise.all(layers.map(([n]) => load(n)));
-  if (my !== turn) return;
-  const c = $("art").getContext("2d"), one = new OffscreenCanvas(384, 384), o = one.getContext("2d");
-  c.clearRect(0, 0, 384, 384);
-  layers.forEach(([, tint], i) => {
-    if (!tint) return c.drawImage(loaded[i], 0, 0);
-    o.globalCompositeOperation = "copy"; o.drawImage(loaded[i], 0, 0);
-    o.globalCompositeOperation = "multiply"; o.fillStyle = tint; o.fillRect(0, 0, 384, 384);
-    o.globalCompositeOperation = "destination-in"; o.drawImage(loaded[i], 0, 0);
-    c.drawImage(one, 0, 0);
-  });
+// the pictures: photos taken in the game by essai/photos.py ----------------------------------------------------------
+// what shows a look: its own photo if it is one of ours, else one photo for each piece she wears
+const same = (a, b) => ["toe", "ank", "ring", "hand"].every((s) => (a[s] ?? "own") === (b[s] ?? "own"));
+const full = (l) => ({ toe: l.toe ?? "own", ank: l.ank ?? "own", ring: !l.ring || l.ring === "none" ? "own" : l.ring, hand: l.hand ?? "own" });
+function shots(look) {
+  const ours = C.looks.find((l) => same(full(l), look));
+  if (ours) return ["look_" + ours.id];
+  const worn = Object.keys(SLOTS).filter((s) => find(s, look[s])).map((s) => s + "_" + look[s]);
+  return worn.length ? worn : [(SLOTS[tab] ? tab : "toe") + "_own"];
 }
-
-function nail(item) {
-  const n = el("span", { className: item ? "nail" : "nail none" });
-  if (item) { n.style.setProperty("--c", item.couleur); if (item.couleur2) n.style.setProperty("--t", item.couleur2); }
-  return n;
-}
-// three toes of each foot that wears a ring, seen from in front of her
-function toes(item) {
-  const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), feet = [...new Set(item.poses.map((p) => p[0]))].sort().reverse(); // R, then L
-  svg.setAttribute("viewBox", `0 0 ${feet.length * 44} 46`); svg.setAttribute("class", "toes"); svg.ariaHidden = "true";
-  const rect = (x, y, wd, h, r, fill) => { const e = document.createElementNS(NS, "rect"); for (const [k, v] of Object.entries({ x, y, width: wd, height: h, rx: r, fill })) e.setAttribute(k, v); svg.append(e); };
-  feet.forEach((f, k) => [[0, 15, 42], [17, 10, 36], [29, 9, 31]].forEach(([d, wd, h], i) => {
-    const x = k * 44 + (f === "L" ? 3 + d : 41 - d - wd);
-    rect(x, 46 - h, wd, h, wd / 2, "#747b88"); if (item.poses.includes(f + (i + 1))) rect(x - 2, 25, wd + 4, 5, 2, "#e8eaef");
-  }));
-  return svg;
-}
+const album = (names) => el("span", { className: "album" }, ...names.map((n) => el("img", { src: `photos/${n}.jpg`, alt: "", loading: "lazy", draggable: false })));
 
 // the page ----------------------------------------------------------------------------------------------------------
 function entries() {
   if (tab !== "look") {
     const special = [tab === "ring" ? ["own", "bare"] : ["own", "own"], ...(tab === "ank" ? [["none", "none"]] : [])];
     const loved = (i) => link.loves?.[tab + ":" + i.id] === true, list = SLOTS[tab];
-    return [...special.map(([id, key]) => ({ id, name: w(key), say: w(key + "_say"), look: { [tab]: id }, face: nail() })),
-      ...[...list.filter(loved), ...list.filter((i) => !loved(i))].map((i) => ({ id: i.id, name: name(i), say: say(i), look: { [tab]: i.id }, face: i.poses ? toes(i) : nail(i), love: loved(i) }))];
+    return [...special.map(([id, key]) => ({ id, name: w(key), say: w(key + "_say"), look: { [tab]: id }, face: album([tab + "_own"]) })),
+      ...[...list.filter(loved), ...list.filter((i) => !loved(i))].map((i) => ({ id: i.id, name: name(i), say: say(i), look: { [tab]: i.id }, face: album([tab + "_" + i.id]), love: loved(i) }))];
   }
-  const face = (l) => el("span", { className: "swatches" }, ...["toe", "ank", "ring", "hand"].map((s) => find(s, l[s])).filter(Boolean).map(nail));
-  const full = (l) => ({ toe: l.toe ?? "own", ank: l.ank ?? "own", ring: !l.ring || l.ring === "none" ? "own" : l.ring, hand: l.hand ?? "own" });
   const mine = Array.isArray(link.looks) ? link.looks : [];
-  return [...mine.map((l, i) => ({ id: "mine" + i, name: `${w("mine")} ${i + 1}`, say: w("mine_say"), look: full(l), face: face(l) })),
-    ...C.looks.map((l) => ({ id: l.id, name: name(l), say: say(l), look: full(l), face: face(l) })),
-    ...(link.live && mine.length < 8 ? [{ id: "keep", name: w("keep"), say: w("keep_say"), look: {}, face: el("span", { className: "swatches plus", textContent: "+" }), act: () => order({ act: "keep" }) }] : [])];
+  return [...mine.map((l, i) => ({ id: "mine" + i, name: `${w("mine")} ${i + 1}`, say: w("mine_say"), look: full(l), face: album(shots(full(l))) })),
+    ...C.looks.map((l) => ({ id: l.id, name: name(l), say: say(l), look: full(l), face: album(["look_" + l.id]) })),
+    ...(link.live && mine.length < 8 ? [{ id: "keep", name: w("keep"), say: w("keep_say"), look: {}, face: el("span", { className: "album plus", textContent: "+" }), act: () => order({ act: "keep" }) }] : [])];
 }
 const wears = (look) => Object.keys(look).length > 0 && Object.entries(look).every(([slot, id]) => want[slot] === id);
 
-let key = "", list = [];
+let key = "", list = [], shown = "";
 function grid() {
   list = entries();
   const now = JSON.stringify([tab, set.lang, link.loves, link.looks, link.live]);
@@ -113,7 +82,9 @@ function stage() {
   const at = list.find((e) => e.id === hover) ?? list.find((e) => wears(e.look) && e.id !== "own");
   $("name").textContent = at?.name ?? w("hello"); $("line").textContent = at?.say ?? w("hello_say");
   $("art").ariaLabel = at?.name ?? w("hello");
-  paint({ ...want, ...at?.look });
+  // the piece under the pointer alone, else everything she wears
+  const names = hover && at && tab !== "look" ? [`${tab}_${at.id === "none" ? "own" : at.id}`] : shots({ ...want, ...at?.look });
+  if (names.join() !== shown) { shown = names.join(); $("art").replaceChildren(...album(names).children); }
 }
 
 function draw() {

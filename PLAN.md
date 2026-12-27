@@ -3,7 +3,7 @@
 Mis à jour le 2026-12-27. **Le mod et l'app sont faits** : voir `JOURNAL.md`, nuit du 27. Le tableau et les sections plus bas datent du 26 et restent comme historique.
 
 ## Reste à faire
-1. **Mettre les 29 bijoux Blender dans le jeu.** `outils\bijoux_jeu.py` est prêt. Il lui faut un objet « donneur » lu dans les fichiers du jeu (`Prop_Am_Camera_Action_01a.#dr` et `am_electronics.#typ`). Lecture bloquée par le mode auto : accord de l'utilisateur nécessaire. Puis réglage de chaque bague dans le jeu.
+1. ~~Mettre les 29 bijoux Blender dans le jeu.~~ **Fait le 2026-12-27.**
 2. Cinématique et mission, avec l'utilisateur.
 3. Nouvelles couleurs (ambre, irisé) : même besoin de lire une texture du jeu.
 4. Salon de beauté, PNJ.

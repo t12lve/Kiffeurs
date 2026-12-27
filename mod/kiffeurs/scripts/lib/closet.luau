@@ -29,6 +29,8 @@ end
 if not Catalog.find("ring", Closet.want.ring) then Closet.want.ring = "own" end
 Closet.worn.ring = "own"
 Closet.bare = false -- barefoot now: the rings only fit then
+Closet.ankle = false -- nothing of her outfit is on her ankles now: there is room for a chain of ours
+local chain = nil -- the chain that rings.luau holds on her ankle
 
 local dirty, fails = false, 0
 -- a borrowed piece she may still wear from before this load: ask for its outfit again, so that it stays loaded
@@ -46,10 +48,11 @@ local function ours(slot, pieces) return pieces == put[slot] or (pieces ~= "" an
 -- a piece that we did not put there is hers: that is what "as before" gives back
 local function learn(worn)
     local changed = false
-    Closet.bare = worn.shoe == ""
+    Closet.bare, Closet.ankle = worn.shoe == "", worn.ank == ""
     for _, slot in Dress.SLOTS do
         if not ours(slot, worn[slot]) and Closet.own[slot] ~= worn[slot] then Closet.own[slot] = worn[slot]; changed = true end
         local id = if ours(slot, worn[slot]) then (if worn[slot] == "" then "none" else Catalog.of_piece(slot, worn[slot])) else "own"
+        if slot == "ank" and chain and Closet.ankle then id = chain end
         if Closet.worn[slot] ~= id then Closet.worn[slot] = id; changed = true end
     end
     if changed then keep() end
@@ -66,6 +69,8 @@ local function plan(worn)
             target[slot] = ""
         elseif id == "own" then
             if ours(slot, worn[slot]) then target[slot] = Closet.own[slot] end
+        elseif Catalog.find(slot, id).model then
+            target[slot] = "" -- rings.luau puts it on the bare ankle
         else
             local item = Catalog.find(slot, id)
             target[slot] = Dress.piece(item.piece)
@@ -108,6 +113,15 @@ end
 function Closet.ringed(id)
     if id == "none" then id = "own" end
     if Closet.worn.ring ~= id then Closet.worn.ring = id; Closet.rev += 1 end
+end
+
+-- what rings.luau says she wears on her ankle
+function Closet.chained(id)
+    if id == "none" then id = nil end
+    if chain == id then return end
+    if id or Closet.worn.ank == chain then Closet.worn.ank = id or "none" end
+    chain = id
+    Closet.rev += 1
 end
 
 function Closet.set_auto(on) Closet.auto = on; keep() end

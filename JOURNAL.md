@@ -52,7 +52,7 @@ Jeu 1.0.2.1, Tequila 0.7.1, VISE 1.0.1 (le jeu signale VISE 1.1.0), moteur natif
 ### Fait
 - Mod VISE : tiroir à 7 rubriques, 6 angles de pieds et 2 de mains, zoom x1, x1,5, x2, lampe douce, pieds nus, taper du pied, surprise, retour à l'origine.
 - App compagnon Tauri, installeur, paquet.
-- 29 bijoux originaux faits dans Blender (`outils/bijoux.py`, planche `docs/bijoux_blender.png`). **Pas dans le jeu** : voir PLAN.
+- 29 bijoux originaux faits dans Blender (`outils/bijoux.py`, planche `docs/bijoux_blender.png`). Mis dans le jeu le matin : voir plus bas.
 
 ### Constaté
 - Bagues : objet `prop_am_ped_ring_01a` attaché aux os Toe10 et Toe20. Avec des talons elles flottent : montrées pieds nus seulement. Elles tiennent pendant la marche.
@@ -83,3 +83,31 @@ Jeu 1.0.2.1, Tequila 0.7.1, VISE 1.0.1 (le jeu signale VISE 1.1.0), moteur natif
 
 ### Non testé
 Cinématique et mission ; sauvegarde manuelle puis rechargement dans la même session ; manette ; autres lieux avec les 34 manucures ; second moteur (`tequila.exe` à la racine) ; installation sur le vrai lanceur ; app en jeu plein écran exclusif.
+
+## 2026-12-27, matin : les 29 bijoux dans le jeu, et les vraies photos dans l'app
+Même jeu et même copie du profil. Accord de l'utilisateur pour lire deux fichiers du jeu, et ces deux-là seulement : `Prop_Am_Camera_Action_01a.#dr` et `am_electronics.#typ`.
+
+### Fait
+- `outils/bijoux_jeu.py` convertit les 29 bijoux en objets du jeu, avec l'appareil photo du jeu comme donneur de matière. Le résultat va dans `mod/kiffeurs/stream`, hors de Git : il contient des données tirées du jeu.
+- Chaque bague est réglée sur les 1er, 2e et 3e orteils. Le 3e orteil a été recentré à la demande de l'utilisateur.
+- App : plus aucun dessin. Chaque article montre sa photo prise dans le jeu (`companion/ui/photos`, faites par `essai/photos.py`).
+- Documentation, installeur et retrait en français et en anglais.
+
+### Constaté
+- L'objet donneur a une seule géométrie opaque (matière 0). La matière 2 est du verre : l'or y paraît transparent. Donc une seule matière par bijou ; pour l'or, la palette de couleurs sert aussi de reflet.
+- Les fichiers de `stream` sont lus au démarrage du jeu seulement. Les scripts se rechargent à chaud.
+- `VISE::_CREATE_OBJECT` ne rend pas l'objet créé, et le jeu peut le créer longtemps après. Un bijou est resté au sol une fois. Corrigé : un objet arrivé trop tard est supprimé (test « a jewel that the game makes too late »).
+- Les chaînes du jeu sont à la cheville droite. Les six nôtres sont à la gauche.
+- Pour des photos identiques : heure et météo fixes (`essai/studio.py`), puis temps du jeu à 0 (`essai/figer.py`). Les ordres de tenue passent quand même.
+- Cinq manucures unies (Prune, Citron, Pêche, Orange, Pomme) ne sont en mémoire que si le jeu les a chargées pour des passants. Leur liste change d'une partie à l'autre. Elles étaient alors refusées, et avec elles les looks « Vice Beach » et « Presque Sage ». Corrigé : le catalogue leur donne une tenue d'où les emprunter, trouvée par `essai/sources.py`. « Pomme », absente au moment de l'essai, est posée en 2,1 s.
+- Les 29 autres manucures et les 12 premiers vernis étaient présents à chacune des mesures de `essai/presence.py`. Ils n'ont pas de source.
+
+### Essais en jeu
+| Situation | Résultat |
+|---|---|
+| Les 34 manucures et les 13 looks, à la suite, deux passages | premier : 46 sur 47 (« Pomme » absente) ; second, avec sa source : 47 sur 47 |
+| « Tout comme avant » avec bague, chaîne et vernis | tout part, ses mules et son vernis reviennent, rien au sol |
+| Fermer, relancer avec « Boudoir » | bague, chaîne, vernis et mains reviennent seuls |
+
+### Panne
+- 10:46 : le jeu s'est arrêté seul (assertion `0xc000001d`, `tequila.exe+0x20c5a02`). Juste avant : environ 500 tenues demandées en deux minutes par l'outil de recherche, coupé en route, puis le mod rechargé à chaud. Cause probable, pas prouvée. Pas de nouvelle panne dans la session suivante (20 minutes, deux passages complets, un rechargement à chaud).

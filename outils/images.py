@@ -47,7 +47,7 @@ for n, (cx, cy, l) in enumerate(((31, 66, 27), (81, 58, 14.5), (115, 66, 13)), 1
     for a in range(14, 168, 11): d.arc(boite(.8), a, a + 2, "#7C8088", round(5.6 * k))
     d.arc(boite(-.8), 60, 118, "#FFFFFF", round(1.4 * k)); c = c.resize((W, H), Image.LANCZOS)
     f = Image.new("RGBA", (384, 384)); f.paste(c, ((384 - W) // 2, (384 - H) // 2)); f.save(A / f"ring{n}.png")
-for n in ("ring1", "ring2", "ring3", "foot", "foot_nails", "foot_shine", "chain", "hand", "hand_nails", "hand_shine", "heart"): shutil.copy(A / (n + ".png"), U)
+shutil.copy(A / "heart.png", U) # le reste des images de l'app : les photos du jeu
 
 # icones : les orteils du logo sur fond nuit ; de pres pour les petites tailles
 def icone(n, large, haut, gauche):

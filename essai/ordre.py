@@ -11,9 +11,10 @@ def ordre(k, limite=15):
     for _ in range(40):
         try: os.replace(B + ".tmp", B); break
         except PermissionError: time.sleep(.02) # le relais lit au meme instant
-    t = time.time()
+    t = time.time(); encore = 2
     while time.time() - t < limite:
         s = etat()
+        if s and s["ack"] != n and time.time() - t > encore: open(B, "a").write(" "); encore += 2 # le jeu rate parfois un message : l'app aussi renvoie
         if s and s["ack"] == n and s["state"] != "working" and time.time() - t > .6 and s["state"] == "idle": return s
         time.sleep(.1)
     return etat() | {"delai": True}

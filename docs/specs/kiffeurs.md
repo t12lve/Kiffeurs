@@ -1,5 +1,7 @@
 # Kiffeurs : spécification
 
+Français | [English](kiffeurs.en.md)
+
 ## But
 
 Changer le vernis des orteils, le bijou de cheville et le vernis des mains de Lucia, en jeu, sans rien casser.
@@ -10,7 +12,9 @@ Le ton est joueur et sensuel. Il assume le goût des pieds. Il reste suggestif, 
 - Lucia seulement, en solo hors ligne. Les PNJ viendront plus tard.
 - Un paquet VISE `packages/kiffeurs` en Luau : le menu en jeu fonctionne seul.
 - Une app de bureau « Kiffeurs » (Tauri 2) : elle pilote le mod. Elle est facultative.
-- Bijoux d'orteil : modèles prêts dans Blender, pas encore dans le jeu (voir Risques).
+- 29 bijoux Kiffeurs : 23 bagues d'orteil et 6 chaînes de cheville, faits dans Blender, au pied gauche.
+- Les images de l'app sont des photos prises dans le jeu, une par article. Aucun dessin.
+- Interface et documentation en français et en anglais.
 
 ## Règles de sûreté
 
@@ -42,9 +46,11 @@ Le ton est joueur et sensuel. Il assume le goût des pieds. Il reste suggestif, 
 ## Hypothèses
 
 - Build 1.0.2.1, VISE 1.0.1 ou plus récent (paquets, ABI 1.1).
-- Les pièces existent déjà dans le jeu. Le mod les emprunte aux tenues d'autres modèles : aucun fichier du jeu n'est copié.
+- Les vernis, manucures et chaînes d'origine existent déjà dans le jeu. Le mod les emprunte aux tenues d'autres modèles.
+- Les 29 bijoux sont des objets ajoutés. Leur matière vient d'un objet du jeu, lu avec l'accord de l'utilisateur.
 - Touche d'ouverture : `F11`, modifiable (F5 à F10 sont pris par Tequila). Manette : `LB` + flèche bas.
 
 ## Risques
 
-- Les couleurs neuves et les bijoux neufs demandent une texture et un objet lus dans les archives du jeu. Cette lecture a été bloquée. Elle attend l'accord de l'utilisateur.
+- Les couleurs de vernis neuves demandent une texture lue dans les archives du jeu. Cette lecture attend l'accord de l'utilisateur.
+- Le dossier `stream` contient des données de matière tirées du jeu : à ne pas publier sans y réfléchir.

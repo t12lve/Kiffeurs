@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 
 const here = fileURLToPath(new URL("..", import.meta.url)), pictures = process.argv[2];
 const csp = JSON.parse(readFileSync(join(here, "app/tauri.conf.json"), "utf8")).app.security.csp;
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".woff2": "font/woff2", ".png": "image/png" };
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".woff2": "font/woff2", ".png": "image/png", ".jpg": "image/jpeg" };
 
 // The files, with the same security policy as the program.
 const server = createServer((req, res) => {
@@ -108,6 +108,19 @@ await test("a ring takes the shoes off", async () => {
   assert.deepEqual(await sent(), { ring: "trio" });
   assert.equal(await js(`return q("#acts").children[1].ariaPressed`), "true");
   await picture("bagues");
+});
+await test("an ankle chain leaves the shoes alone", async () => {
+  await click('[data-id="serpent"]'); await wait(300); assert.deepEqual(await sent(), { ring: "serpent" });
+  await click('[data-tab="ank"]'); await click('[data-id="chaine_coeur"]'); await wait(300);
+  assert.deepEqual(await sent(), { ank: "chaine_coeur" });
+});
+await test("every piece and every look shows a photo of the game, and nothing is drawn", async () => {
+  for (const [slot, n] of [["toe", 21], ["ank", 14], ["ring", 32], ["hand", 35], ["look", 14]]) {
+    await click(`[data-tab="${slot}"]`);
+    assert.equal(await js(`const i = all("#grid .album"); await Promise.all(all("#grid img, #art img").map((x) => { x.loading = "eager"; return x.decode(); })); return i.filter((a) => a.querySelector('img[src^="photos/"]')).length`), n);
+    await picture("photos_" + slot);
+  }
+  assert.equal(await js(`return all("canvas, svg").length`), 0);
 });
 await test("a look dresses everything at once, and hers comes back", async () => {
   await click('[data-tab="look"]'); await click('[data-id="culte"]'); await wait(300);

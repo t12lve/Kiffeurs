@@ -5,6 +5,8 @@ R = Path(__file__).resolve().parent.parent
 MOD, APP = R / "mod/kiffeurs/scripts/lib/catalog.luau", R / "companion/ui/data/catalogue.js"
 SLOT = {"vernis": "toe", "bijoux": "ank", "bagues": "ring", "mains": "hand"}
 
+photo = lambda slot, i: "--verifier" not in sys.argv or (R / "companion/ui/photos" / f"{slot}_{i}.jpg").exists() # la photo se prend apres
+
 def controle(c):
     ids = {}
     for cle, slot in SLOT.items():
@@ -14,14 +16,17 @@ def controle(c):
             assert i["id"] not in vus and i.get("piece", "") not in pieces, "double : " + i["id"]
             assert all(re.fullmatch(r"#[0-9A-F]{6}", i[k].upper()) for k in ("couleur", "couleur2") if k in i), i["id"]
             for t in ("fr", "en", "mot_fr", "mot_en"): assert i[t].strip(), i["id"] + " " + t
-            vus.add(i["id"])
-            if cle == "bagues": assert i["poses"] and all(re.fullmatch(r"[LR][123]", x) for x in i["poses"]), i["id"]; continue
+            vus.add(i["id"]); assert photo(slot, i["id"]), "photo a prendre avec essai/photos.py : " + slot + "_" + i["id"]
+            if "modele" in i: assert (R / "modeles/kiffeurs" / (i["modele"] + ".obj")).exists() and (R / "mod/kiffeurs/assets" / (i["modele"] + ".png")).exists(), i["modele"]
+            if cle == "bagues": assert i["poses"] and all(re.fullmatch(r"[LR][123]", x) for x in i["poses"]), i["id"]
+            if cle == "bagues" or "modele" in i: assert "piece" not in i, i["id"]; continue
             assert re.fullmatch(r"[0-9A-F]{8}", i["piece"]), i["id"]
             assert i["piece"] not in ("71FA0D78", "843B3916"), "bracelet electronique"
             assert i["source"] is None or (len(i["source"]) > 1 and all(re.fullmatch(r"[0-9A-F]{8}", o) for o in i["source"][1:])), i["id"]
             pieces.add(i["piece"])
         ids[slot] = vus
     for l in c["looks"]:
+        assert photo("look", l["id"]), "photo a prendre avec essai/photos.py : look_" + l["id"]
         for slot in ("toe", "ank", "ring", "hand"):
             assert l.get(slot, "own") in ids[slot] | {"own"} | ({"none"} if slot in ("ank", "ring") else set()), l["id"] + " " + slot
 
@@ -38,7 +43,7 @@ def mod(c):
         o.append(f"    {slot} = {{")
         for i in c[cle]:
             teintes = "".join(f", {n} = {{ " + ", ".join(f"{int(i[c][k:k + 2], 16) / 255:.3f}" for k in (1, 3, 5)) + " }" for n, c in (("rgb", "couleur"), ("tip", "couleur2")) if c in i)
-            o.append("        " + luau({"id": i["id"], "piece": i.get("piece"), "source": i.get("source"), "poses": i.get("poses"), "fr": i["fr"], "en": i["en"], "say_fr": i["mot_fr"], "say_en": i["mot_en"]})[:-2] + teintes + " },")
+            o.append("        " + luau({"id": i["id"], "piece": i.get("piece"), "source": i.get("source"), "model": i.get("modele"), "poses": i.get("poses"), "fr": i["fr"], "en": i["en"], "say_fr": i["mot_fr"], "say_en": i["mot_en"]})[:-2] + teintes + " },")
         o.append("    },")
     o += ["    shoe = {},", "}", "Catalog.looks = {"] + ["    " + luau(l) + "," for l in c["looks"]] + ["}", """
 local by_id, by_piece = {}, {}

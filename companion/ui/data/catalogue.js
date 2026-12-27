@@ -324,6 +324,60 @@ export default {
     "cs_monalisa",
     "31979DC0"
    ]
+  },
+  {
+   "id": "chaine_fine",
+   "modele": "kiffeurs_chaine_fine",
+   "couleur": "#D9A62E",
+   "fr": "Chaîne Fine",
+   "en": "Fine Chain",
+   "mot_fr": "Un fil d'or. On la suit partout.",
+   "mot_en": "A thread of gold. You follow it anywhere."
+  },
+  {
+   "id": "chaine_coeur",
+   "modele": "kiffeurs_chaine_coeur",
+   "couleur": "#C9CCD3",
+   "fr": "Chaîne au Cœur",
+   "en": "Heart Chain",
+   "mot_fr": "Un cœur rouge pend. Le vôtre, sans doute.",
+   "mot_en": "A red heart hangs there. Yours, no doubt."
+  },
+  {
+   "id": "rang_perles",
+   "modele": "kiffeurs_rang_perles",
+   "couleur": "#EFE9DF",
+   "fr": "Rang de Perles",
+   "en": "String of Pearls",
+   "mot_fr": "Très convenable. Trop, même.",
+   "mot_en": "Very proper. Too proper."
+  },
+  {
+   "id": "breloques",
+   "modele": "kiffeurs_breloques",
+   "couleur": "#D9A62E",
+   "fr": "Breloques",
+   "en": "Charms",
+   "mot_fr": "Sept souvenirs. Vous voulez être le huitième.",
+   "mot_en": "Seven keepsakes. You want to be the eighth."
+  },
+  {
+   "id": "payal",
+   "modele": "kiffeurs_payal",
+   "couleur": "#C9CCD3",
+   "fr": "Payal",
+   "en": "Payal",
+   "mot_fr": "Vingt-deux grelots. Aucun secret.",
+   "mot_en": "Twenty-two bells. No secrets."
+  },
+  {
+   "id": "manchette",
+   "modele": "kiffeurs_manchette",
+   "couleur": "#2A2A30",
+   "fr": "Manchette",
+   "en": "Ankle Cuff",
+   "mot_fr": "Noire, cloutée, fermée. La clé est chez elle.",
+   "mot_en": "Black, studded, closed. She has the key."
   }
  ],
  "bagues": [
@@ -424,6 +478,282 @@ export default {
    "en": "The Hoard",
    "mot_fr": "Six anneaux. Pas une seconde de regret.",
    "mot_en": "Six rings. Not one second of regret."
+  },
+  {
+   "id": "solitaire",
+   "modele": "kiffeurs_solitaire",
+   "poses": [
+    "L2"
+   ],
+   "couleur": "#C9CCD3",
+   "fr": "Solitaire",
+   "en": "Solitaire",
+   "mot_fr": "Une pierre froide. Un orteil brûlant.",
+   "mot_en": "A cold stone. A burning toe."
+  },
+  {
+   "id": "coeur_battant",
+   "modele": "kiffeurs_coeur",
+   "poses": [
+    "L2"
+   ],
+   "couleur": "#D9A62E",
+   "fr": "Cœur Battant",
+   "en": "Beating Heart",
+   "mot_fr": "Posez l'oreille. Plus bas.",
+   "mot_en": "Put your ear to it. Lower."
+  },
+  {
+   "id": "deux_billes",
+   "modele": "kiffeurs_deux_billes",
+   "poses": [
+    "L2"
+   ],
+   "couleur": "#C9CCD3",
+   "fr": "Deux Billes",
+   "en": "Two Beads",
+   "mot_fr": "Elles ne se touchent jamais. Vous non plus, pour l'instant.",
+   "mot_en": "They never touch. Neither do you, for now."
+  },
+  {
+   "id": "jonc_fin",
+   "modele": "kiffeurs_jonc_fin",
+   "poses": [
+    "L2"
+   ],
+   "couleur": "#D9A62E",
+   "fr": "Jonc Fin",
+   "en": "Thin Band",
+   "mot_fr": "Presque rien. Presque.",
+   "mot_en": "Almost nothing. Almost."
+  },
+  {
+   "id": "spirale",
+   "modele": "kiffeurs_spirale",
+   "poses": [
+    "L2"
+   ],
+   "couleur": "#C9CCD3",
+   "fr": "Spirale",
+   "en": "Spiral",
+   "mot_fr": "Elle s'enroule. Vous aussi.",
+   "mot_en": "It winds around. So do you."
+  },
+  {
+   "id": "eternite",
+   "modele": "kiffeurs_eternite",
+   "poses": [
+    "L2"
+   ],
+   "couleur": "#C9CCD3",
+   "fr": "Éternité",
+   "en": "Eternity",
+   "mot_fr": "Le temps qu'il faut pour embrasser dix orteils.",
+   "mot_en": "The time it takes to kiss ten toes."
+  },
+  {
+   "id": "fleur",
+   "modele": "kiffeurs_fleur",
+   "poses": [
+    "L2"
+   ],
+   "couleur": "#C9CCD3",
+   "fr": "Fleur",
+   "en": "Blossom",
+   "mot_fr": "À cueillir avec les lèvres.",
+   "mot_en": "To be picked with the lips."
+  },
+  {
+   "id": "sans_fin",
+   "modele": "kiffeurs_infini",
+   "poses": [
+    "L2"
+   ],
+   "couleur": "#D9A62E",
+   "fr": "Sans Fin",
+   "en": "Endless",
+   "mot_fr": "Encore. Et encore.",
+   "mot_en": "Again. And again."
+  },
+  {
+   "id": "grelots",
+   "modele": "kiffeurs_grelots",
+   "poses": [
+    "L2"
+   ],
+   "couleur": "#C9CCD3",
+   "fr": "Grelots",
+   "en": "Little Bells",
+   "mot_fr": "Vous l'entendrez approcher.",
+   "mot_en": "You will hear her coming."
+  },
+  {
+   "id": "laurier",
+   "modele": "kiffeurs_feuille",
+   "poses": [
+    "L2"
+   ],
+   "couleur": "#D9A62E",
+   "fr": "Laurier",
+   "en": "Laurel",
+   "mot_fr": "La victoire est à ses pieds. Vous aussi.",
+   "mot_en": "Victory is at her feet. So are you."
+  },
+  {
+   "id": "jonc_large",
+   "modele": "kiffeurs_jonc_large",
+   "poses": [
+    "L1"
+   ],
+   "couleur": "#C9CCD3",
+   "fr": "Jonc Large",
+   "en": "Wide Band",
+   "mot_fr": "Large, lisse, sûr de lui.",
+   "mot_en": "Wide, smooth, sure of itself."
+  },
+  {
+   "id": "tresse",
+   "modele": "kiffeurs_tresse",
+   "poses": [
+    "L1"
+   ],
+   "couleur": "#C9CCD3",
+   "fr": "Tresse",
+   "en": "Braid",
+   "mot_fr": "Trois brins serrés. Elle aime les nœuds.",
+   "mot_en": "Three tight strands. She likes knots."
+  },
+  {
+   "id": "trois_rubis",
+   "modele": "kiffeurs_trio",
+   "poses": [
+    "L1"
+   ],
+   "couleur": "#D9A62E",
+   "fr": "Trois Rubis",
+   "en": "Three Rubies",
+   "mot_fr": "Un pour chaque vœu. Dites s'il vous plaît.",
+   "mot_en": "One for each wish. Say please."
+  },
+  {
+   "id": "constellation",
+   "modele": "kiffeurs_etoile",
+   "poses": [
+    "L1"
+   ],
+   "couleur": "#D9A62E",
+   "fr": "Constellation",
+   "en": "Constellation",
+   "mot_fr": "Levez les yeux. Non, baissez-les.",
+   "mot_en": "Look up. No, look down."
+  },
+  {
+   "id": "serpent",
+   "modele": "kiffeurs_serpent",
+   "poses": [
+    "L1"
+   ],
+   "couleur": "#D9A62E",
+   "fr": "Serpent",
+   "en": "Serpent",
+   "mot_fr": "Il a trouvé mieux qu'une pomme.",
+   "mot_en": "He found better than an apple."
+  },
+  {
+   "id": "couronne",
+   "modele": "kiffeurs_couronne",
+   "poses": [
+    "L1"
+   ],
+   "couleur": "#D9A62E",
+   "fr": "Couronne",
+   "en": "Crown",
+   "mot_fr": "Sa Majesté le gros orteil.",
+   "mot_en": "His Majesty the big toe."
+  },
+  {
+   "id": "cage",
+   "modele": "kiffeurs_cage",
+   "poses": [
+    "L1"
+   ],
+   "couleur": "#2A2A30",
+   "fr": "La Cage",
+   "en": "The Cage",
+   "mot_fr": "Il est puni. Il adore ça.",
+   "mot_en": "It is being punished. It loves it."
+  },
+  {
+   "id": "clous",
+   "modele": "kiffeurs_clous",
+   "poses": [
+    "L1"
+   ],
+   "couleur": "#2A2A30",
+   "fr": "Clous",
+   "en": "Studs",
+   "mot_fr": "Doux dedans. Pas dehors.",
+   "mot_en": "Soft inside. Not outside."
+  },
+  {
+   "id": "corde",
+   "modele": "kiffeurs_corde",
+   "poses": [
+    "L3"
+   ],
+   "couleur": "#D9A62E",
+   "fr": "Corde",
+   "en": "Rope",
+   "mot_fr": "Attaché avec le sourire.",
+   "mot_en": "Tied up with a smile."
+  },
+  {
+   "id": "chapelet",
+   "modele": "kiffeurs_perles",
+   "poses": [
+    "L3"
+   ],
+   "couleur": "#D9A62E",
+   "fr": "Chapelet",
+   "en": "Prayer Beads",
+   "mot_fr": "Pour prier à genoux.",
+   "mot_en": "For praying on your knees."
+  },
+  {
+   "id": "lune",
+   "modele": "kiffeurs_lune",
+   "poses": [
+    "L3"
+   ],
+   "couleur": "#C9CCD3",
+   "fr": "Lune",
+   "en": "Moon",
+   "mot_fr": "Elle se lève au troisième orteil.",
+   "mot_en": "It rises on the third toe."
+  },
+  {
+   "id": "vague",
+   "modele": "kiffeurs_vague",
+   "poses": [
+    "L3"
+   ],
+   "couleur": "#D9A62E",
+   "fr": "Vague",
+   "en": "Wave",
+   "mot_fr": "Le bord de mer, sans le sable.",
+   "mot_en": "The seaside, without the sand."
+  },
+  {
+   "id": "chevron",
+   "modele": "kiffeurs_chevron",
+   "poses": [
+    "L3"
+   ],
+   "couleur": "#D9A62E",
+   "fr": "Chevron",
+   "en": "Chevron",
+   "mot_fr": "La flèche montre où regarder.",
+   "mot_en": "The arrow shows where to look."
   }
  ],
  "mains": [
@@ -520,7 +850,10 @@ export default {
    "en": "Matte Plum",
    "mot_fr": "Mûre à point.",
    "mot_en": "Perfectly ripe.",
-   "source": null
+   "source": [
+    "a_f_y_aa_raver_nightlife_mixed_mid_00",
+    "0340C39B"
+   ]
   },
   {
    "id": "gothique",
@@ -585,7 +918,12 @@ export default {
    "en": "Squeezed Lemon",
    "mot_fr": "Acide. On en redemande.",
    "mot_en": "Sour. You'll want more.",
-   "source": null
+   "source": [
+    "a_f_y_aa_raver_nightlife_mixed_mid_00",
+    "3F4D392B",
+    "DC7E739B",
+    "AB2E90FC"
+   ]
   },
   {
    "id": "peche",
@@ -595,7 +933,12 @@ export default {
    "en": "Peach",
    "mot_fr": "Douce, et un peu de duvet.",
    "mot_en": "Soft, with a little fuzz.",
-   "source": null
+   "source": [
+    "a_f_y_aa_raver_nightlife_mixed_mid_00",
+    "3F4D392B",
+    "DC7E739B",
+    "AB2E90FC"
+   ]
   },
   {
    "id": "eventail",
@@ -668,7 +1011,12 @@ export default {
    "en": "Blood Orange",
    "mot_fr": "Vif, juteux, dangereux.",
    "mot_en": "Bright, juicy, dangerous.",
-   "source": null
+   "source": [
+    "a_f_y_aa_raver_nightlife_mixed_mid_00",
+    "3F4D392B",
+    "DC7E739B",
+    "AB2E90FC"
+   ]
   },
   {
    "id": "python",
@@ -711,7 +1059,13 @@ export default {
    "en": "Forbidden Apple",
    "mot_fr": "Croquez.",
    "mot_en": "Bite.",
-   "source": null
+   "source": [
+    "a_f_y_aa_streetwear_casual_mixed_mid_00",
+    "3F4D392B",
+    "DC7E739B",
+    "AB2E90FC",
+    "67FB0A96"
+   ]
   },
   {
    "id": "ardoise",
@@ -899,6 +1253,39 @@ export default {
    "ank": "coeur",
    "hand": "baiser",
    "ring": "promesse"
+  },
+  {
+   "id": "captive",
+   "fr": "La Captive",
+   "en": "The Captive",
+   "say_fr": "Noir, clous, manchette. Qui tient qui ?",
+   "say_en": "Black, studs, cuff. Who holds whom?",
+   "toe": "latex",
+   "ank": "manchette",
+   "hand": "chrome",
+   "ring": "cage"
+  },
+  {
+   "id": "boudoir",
+   "fr": "Boudoir",
+   "en": "Boudoir",
+   "say_fr": "Un cœur à l'orteil, un cœur à la cheville.",
+   "say_en": "A heart on the toe, a heart at the ankle.",
+   "toe": "adoration",
+   "ank": "chaine_coeur",
+   "hand": "carmin",
+   "ring": "coeur_battant"
+  },
+  {
+   "id": "clochettes",
+   "fr": "Clochettes",
+   "en": "Jingle",
+   "say_fr": "Elle danse. Tout le quartier écoute.",
+   "say_en": "She dances. The whole street listens.",
+   "toe": "or",
+   "ank": "payal",
+   "hand": "lait",
+   "ring": "grelots"
   }
  ]
 };

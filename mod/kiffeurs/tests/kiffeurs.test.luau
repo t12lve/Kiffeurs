@@ -24,6 +24,31 @@ T.test("every ring has a toe, and the right foot mirrors the left", function()
     T.equal(Rings.spot("L9"), nil)
 end)
 
+T.test("jewels go on by themselves, come off one by one, and stay off when the model is missing", function()
+    for _, it in Catalog.items.ank do T.truthy((it.piece == nil) ~= (it.model == nil)) end
+    T.equal((Rings.spot("L0", true)), "SKEL_L_Calf"); T.equal(Rings.spot("L0"), nil)
+    local ring, chain, made = Catalog.find("ring", "serpent"), Catalog.find("ank", "payal"), "VISE::_CREATE_OBJECT"
+    for _, f in { { "ENTITY::GET_ENTITY_BONE_INDEX_BY_NAME", "i32", 7 }, { "OBJECT::GET_CLOSEST_OBJECT_OF_TYPE", "h", 55 }, { "STREAMING::HAS_MODEL_LOADED", "b", true }, { "ENTITY::IS_ENTITY_ATTACHED_TO_ENTITY", "b", true } } do T.fake(f[1], f[2], f[3]) end
+    local ped = T.handle(1)
+    T.equal(Rings.step("ring", ped, ring), "serpent"); T.equal(Rings.step("ank", ped, chain), "payal")
+    T.equal(Rings.step("ring", ped, ring), "serpent"); T.equal(#T.calls(made), 2)
+    local models = T.calls(made, "u64,v3,b"); T.truthy(models[1][1] ~= models[2][1])
+    T.equal(Rings.step("ring", ped, nil), "none"); T.equal(#T.calls("OBJECT::DELETE_OBJECT"), 1); T.equal(Rings.step("ank", ped, chain), "payal")
+    Rings.drop(); T.equal(#T.calls("OBJECT::DELETE_OBJECT"), 2)
+    T.fake("STREAMING::HAS_MODEL_LOADED", "b", false); T.equal(Rings.step("ank", ped, chain), "none"); T.equal(#T.calls(made), 2)
+    T.reset()
+end)
+
+T.test("a jewel that the game makes too late is deleted, not left on the ground", function()
+    local chain, find, cut = Catalog.find("ank", "payal"), "OBJECT::GET_CLOSEST_OBJECT_OF_TYPE", "OBJECT::DELETE_OBJECT"
+    for _, f in { { "ENTITY::GET_ENTITY_BONE_INDEX_BY_NAME", "i32", 7 }, { find, "h", 0 }, { "STREAMING::HAS_MODEL_LOADED", "b", true }, { "ENTITY::IS_ENTITY_ATTACHED_TO_ENTITY", "b", false } } do T.fake(f[1], f[2], f[3]) end
+    local ped = T.handle(1)
+    T.equal(Rings.step("ank", ped, chain), "none"); T.equal(#T.calls(cut), 0)
+    T.fake(find, "h", 55); T.equal(Rings.step("ank", ped, nil), "none"); T.equal(#T.calls(cut), 1)
+    Rings.step("ank", ped, nil); T.equal(#T.calls(cut), 1)
+    T.reset()
+end)
+
 T.test("every text exists in both languages", function()
     for key, w in Words.all do if not (#w == 2 and #w[1] > 0 and #w[2] > 0) then T.fail(key) end end
 end)

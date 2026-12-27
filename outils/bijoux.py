@@ -13,7 +13,7 @@ except ImportError:
 from mathutils import Matrix, Vector
 pi, cos, sin = math.pi, math.cos, math.sin
 GROS, DEUX, TROIS = .0125, .0083, .0078        # rayon interieur : gros orteil, 2e, 3e
-JX, JY = .034, .041                            # demi-axes de la cheville
+JX, JY = .0295, .041                           # demi-axes de la cheville
 bpy.ops.wm.read_factory_settings(use_empty=True)
 def mat(nom, c, metal, rug):
     m = bpy.data.materials.new(nom); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
@@ -112,7 +112,9 @@ def maillons(n, l, g, m, tombe=0):                                 # maillons ov
 def pendant(t, bas, tombe=0): c = Vector(E(t, -tombe * max(0, cos(t)) ** 2 - .0012, .0004)); tube([c + Vector((0, .0011 * cos(a), -.0008 + .0014 * sin(a))) for a in (2 * pi * j / 12 for j in range(12))], .0003, "argent", cotes=1); return c - Vector((0, 0, bas))
 face = lambda p, t: Matrix.Translation(p) @ Matrix.Rotation(-t, 4, "Z") @ Matrix.Rotation(pi / 2, 4, "X") @ Matrix.Rotation(pi, 4, "Y")
 def ch_fine(_): maillons(76, .0024, .00045, "or")
-def ch_coeur(_): maillons(60, .003, .0006, "argent", .004); p = pendant(0, .0076, .004); plaque(coeur(.0062), .0007, "argent", face(p, 0)); plaque(coeur(.0036), .0011, "rubis", face(p, 0))
+def ch_coeur(_): # le coeur part vers l'avant : le cou-de-pied remonte juste dessous
+    maillons(60, .003, .0006, "argent", .002); q = Matrix.Translation(pendant(0, 0, .002) + Vector((0, .0015, 0))) @ Matrix.Rotation(.7, 4, "X") @ face(Vector((0, 0, -.0076)), 0)
+    plaque(coeur(.0062), .0007, "argent", q); plaque(coeur(.0036), .0011, "rubis", q)
 def ch_perles(_): k = 56; [bille(E(2 * pi * i / k), .0021 if i % 7 else .0027, "perle" if i % 7 else "or", seg=10) for i in range(k)]
 def ch_breloques(_):
     maillons(60, .003, .0006, "or")
@@ -140,7 +142,8 @@ for id, nom, r, faire in LISTE:
         for p in o.data.polygons: p.use_smooth = not o.get("facettes")
         if not o.data.uv_layers: o.data.uv_layers.new(name="UVMap")
         o.select_set(True)
-    bpy.context.view_layer.objects.active = parts[0]; bpy.ops.object.join(); o = bpy.context.object; o.name = "kiffeurs_" + id; bpy.ops.object.transform_apply()
+    bpy.context.view_layer.objects.active = parts[0]; bpy.ops.object.join(); o = bpy.context.object; o.name = "kiffeurs_" + id; o.matrix_world = Matrix.Diagonal((1, .86 if r == GROS else 1, 1, 1)) @ o.matrix_world;  # le gros orteil est plus large que haut
+    bpy.ops.object.transform_apply()
     bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT"); bpy.ops.mesh.normals_make_consistent(inside=False); bpy.ops.mesh.quads_convert_to_tris(); bpy.ops.object.mode_set(mode="OBJECT")
     o.data.name = o.name; tri = len(o.data.polygons)
     bpy.ops.wm.obj_export(filepath=os.path.join(D, o.name + ".obj"), export_selected_objects=True, forward_axis="Y", up_axis="Z", export_materials=True, export_triangulated_mesh=True)

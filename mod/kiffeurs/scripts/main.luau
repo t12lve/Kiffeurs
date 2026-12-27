@@ -42,7 +42,7 @@ local function slot_page(slot)
     local items = {}
     local function add(id, name, say, it)
         table.insert(items, {
-            name = name, say = say, rgb = it and it.rgb, tip = it and it.tip, rings = it and it.poses, on = Closet.want[slot] == id, love = loves[slot .. ":" .. id] == true,
+            name = name, say = say, rgb = it and it.rgb, tip = it and it.tip, model = it and it.model, rings = it and it.poses, on = Closet.want[slot] == id, love = loves[slot .. ":" .. id] == true,
             pick = function() Closet.choose(slot, id) end,
             fav = it and function() local k = slot .. ":" .. id; loves[k] = if loves[k] then nil else true; vise.storage.set("loves", loves) end,
             look = { [slot] = id },
@@ -271,8 +271,15 @@ vise.on_tick(function(dt)
     ring_pause = 0.25
     local why = Dress.refusal()
     local ped = if why ~= "absent" and why ~= "jason" then Dress.me() else nil
-    local ok, id = pcall(Rings.step, ped, if Closet.bare then Catalog.find("ring", Closet.want.ring) else nil)
-    if ok then Closet.ringed(id) else ring_pause = 5; vise.log("kiffeurs: rings " .. tostring(id)) end
+    local chain = Catalog.find("ank", Closet.want.ank)
+    for _, slot in { "ring", "ank" } do
+        local item = nil
+        if slot == "ring" and Closet.bare then item = Catalog.find("ring", Closet.want.ring)
+        elseif slot == "ank" and Closet.ankle and chain and chain.model then item = chain end
+        local ok, id = pcall(Rings.step, slot, ped, item)
+        if not ok then ring_pause = 5; vise.log("kiffeurs: rings " .. tostring(id))
+        elseif slot == "ring" then Closet.ringed(id) else Closet.chained(id) end
+    end
 end)
 
 if vise.ui.available() then vise.ui.on_hud(Panel.draw) end
