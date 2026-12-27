@@ -40,6 +40,11 @@ fn game_dirs() -> Vec<PathBuf> {
     dirs
 }
 
+/// Both engines of the launcher have their own packages.
+fn installed() -> bool {
+    game_dirs().iter().any(|d| [r"native\packages", "packages"].iter().any(|p| d.join(p).join(r"kiffeurs\vise.mod.json").is_file()))
+}
+
 pub struct Game {
     pub storage: Option<PathBuf>,
     mailbox: PathBuf,
@@ -60,10 +65,10 @@ impl Game {
     /// What the page shows: `live` is false when the game is closed or the mod is absent.
     pub fn look(&self) -> Value {
         let file = Self::find().storage;
-        let Some(path) = file.as_deref() else { return json!({ "live": false, "installed": false }) };
+        let Some(path) = file.as_deref() else { return json!({ "live": false, "installed": installed() }) }; // never played with the mod yet
         let fresh = std::fs::metadata(path).and_then(|m| m.modified()).is_ok_and(|t| t.elapsed().map_or(true, |age| age < ALIVE));
         let all = read(path).unwrap_or_default();
-        json!({ "live": fresh && all["state"].is_object(), "installed": true, "state": all["state"], "loves": all["loves"], "looks": all["looks"] })
+        json!({ "live": fresh && all["state"].is_object(), "installed": installed(), "state": all["state"], "loves": all["loves"], "looks": all["looks"] })
     }
 
     /// Puts one letter in the mailbox, and again until its number comes back as `ack`: the game can miss one.
@@ -139,8 +144,13 @@ mod tests {
         std::env::set_var("KIFFEURS_MAILBOX", dir.join("mail.json"));
         let game = Game::find();
         assert_eq!(game.look()["installed"], false);
+        let package = dir.join(r"packages\kiffeurs");
+        std::fs::create_dir_all(&package).unwrap();
+        std::fs::write(package.join("vise.mod.json"), "{}").unwrap();
+        assert_eq!((game.look()["installed"].as_bool(), game.look()["live"].as_bool()), (Some(true), Some(false))); // installed, never played
+        std::fs::remove_dir_all(&package).unwrap();
         std::fs::write(data.join("kiffeurs.json"), r#"{"state":{"ack":1},"loves":{}}"#).unwrap();
-        assert_eq!(game.look()["live"], true);
+        assert_eq!((game.look()["installed"].as_bool(), game.look()["live"].as_bool()), (Some(false), Some(true))); // removed: the storage stays
         // a game that misses the first letter, and answers the next one
         let (mail, state) = (dir.join("mail.json"), data.join("kiffeurs.json"));
         let fake = std::thread::spawn(move || {

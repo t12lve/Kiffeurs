@@ -71,7 +71,8 @@ Jeu 1.0.2.1, Tequila 0.7.1, VISE 1.0.1 (le jeu signale VISE 1.1.0), moteur natif
 | Mourir | le jeu rhabille à 11 s, Kiffeurs remet en 0,8 s |
 | Jason, puis Lucia | Kiffeurs attend, puis remet tout |
 | Voiture | attend, applique à la descente |
-| Partie sans Kiffeurs | vernis 70DAE552 et chaussures 31B30392 d'origine |
+| Partie sans Kiffeurs | sauvegarde v1278 écrite par le jeu à 03:54:19 pendant que Lucia portait « La Mariée » ; rechargée sans le mod : vernis 70DAE552 et chaussures 31B30392 d'origine |
+| App sans réglage d'essai | trouve le vrai lanceur, dit que le mod n'y est pas installé, garde la langue |
 | Looks depuis l'app | 8 sur 8, 3 à 4 s ; premier clic à froid 2,3 s |
 | Photo avec DLSS 5 | 3840 x 2160, 11 s |
 | Photo sans ShutterSix | 3840 x 2160, testée par `cargo test -- --ignored` |
