@@ -33,7 +33,7 @@ end
 
 local COLS, TW, TH, GAP = 4, 99, 104, 8
 local LIST_H = 56
-local TOP = { grid = 420, list = 420 }
+local TOP = { grid = 384, list = 384 }
 local BOTTOM = 964
 
 -- how many rows fit, and the first one to show so that the cursor stays in sight
@@ -138,7 +138,7 @@ function Panel.draw()
         ty += 6
         for _, row in Panel.wrap(it.say or "", 14, tw, 0) do text(tx, ty, row, 14, INK2, 0); ty += 19 end
     end
-    text(PAD, 352, fit(Panel.note or "", 14, W0 - PAD * 2), 14, if Panel.alert then ACCENT else INK2, 1)
+    text(PAD, 346, fit(Panel.note or "", 14, W0 - PAD * 2), 14, if Panel.alert then ACCENT else INK2, 1)
     if page then
         if #page.items == 0 then text(PAD, TOP.grid, Words.get("empty"), 14, INK3)
         elseif page.kind == "grid" then draw_grid(page) else draw_list(page) end

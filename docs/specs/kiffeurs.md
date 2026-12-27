@@ -43,7 +43,7 @@ Le ton est joueur et sensuel. Il assume le goût des pieds. Il reste suggestif, 
 
 - Build 1.0.2.1, VISE 1.0.1 ou plus récent (paquets, ABI 1.1).
 - Les pièces existent déjà dans le jeu. Le mod les emprunte aux tenues d'autres modèles : aucun fichier du jeu n'est copié.
-- Touche d'ouverture : `F7`, modifiable. Manette : `LB` + flèche bas.
+- Touche d'ouverture : `F11`, modifiable (F5 à F10 sont pris par Tequila). Manette : `LB` + flèche bas.
 
 ## Risques
 

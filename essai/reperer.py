@@ -11,12 +11,14 @@ base = re.findall(r"matched target image:.*?base=(0x[0-9A-Fa-f]+)", "\n".join(lo
 s = open(E + "reperer.luau", encoding="utf-8").read()
 for k, v in {"BASE": base, "RUN": run, "JOBS": ", ".join(jobs.values()), "FEET": feet}.items(): s = s.replace("@%s@" % k, v)
 n0 = len(log()); open(R + r"\scripts\kiffeurs_reperer.luau", "w", encoding="utf-8", newline="\n").write(s); t = time.time(); vu = 0
-while time.time() - t < 900:
+import os
+while time.time() - t < 420:
     L = [x for x in log()[n0:] if "KIF " + run in x or "kiffeurs_reperer" in x]
     for x in L[vu:]:
         if " BASE " not in x: print(x[-160:], flush=True)
+    if len(L) > vu: open(E + "reperer.txt", "w", encoding="utf-8").write("\n".join(x.split(run + " ")[-1] for x in L) + "\n")
     vu = len(L)
     if any(x.endswith("FIN") or "[ERROR]" in x for x in L): break
     time.sleep(1)
 open(E + "reperer.txt", "w", encoding="utf-8").write("\n".join(x.split(run + " ")[-1] for x in L) + "\n"); print(len(L), "lignes, %.0f s" % (time.time() - t))
-import os; os.remove(R + r"\scripts\kiffeurs_reperer.luau")
+os.remove(R + r"\scripts\kiffeurs_reperer.luau")

@@ -11,7 +11,7 @@ local Input = require("ui_kit_input")
 local Game = require("ui_kit_game")
 
 local VERSION = if vise.mod then vise.mod.version else "dev"
-local KEYS = { "F7", "F6", "F9", "K" }
+local KEYS = { "F11", "K", "J", "END" } -- F5 to F10 belong to the runner
 local LOOKS_MAX = 8
 
 local set = vise.storage.get("settings")
