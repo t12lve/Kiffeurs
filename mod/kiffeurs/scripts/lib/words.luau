@@ -1,0 +1,51 @@
+--!nocheck
+-- Everything the player reads, in French and English.
+local Words = { lang = "fr" }
+local W = {
+    tab_toe = { "Orteils", "Toes" }, tab_ank = { "Cheville", "Ankle" }, tab_hand = { "Mains", "Hands" },
+    tab_look = { "Looks", "Looks" }, tab_room = { "Boudoir", "Boudoir" }, tab_set = { "Réglages", "Settings" },
+    own = { "Comme avant", "As before" }, none = { "Cheville nue", "Bare ankle" },
+    own_say = { "Ce qu'elle portait avant vous.", "What she wore before you." },
+    none_say = { "Rien. C'est déjà beaucoup.", "Nothing. That's already a lot." },
+    idle = { "PRÊTE", "READY" }, working = { "ELLE SE PRÉPARE", "GETTING READY" }, waiting = { "PATIENCE", "BE PATIENT" },
+    jason = { "Lucia seulement. Jason garde ses chaussettes.", "Lucia only. Jason keeps his socks on." },
+    busy = { "Pas maintenant. Elle est occupée.", "Not now. She's busy." },
+    car = { "Pas en voiture. Laissez-la descendre.", "Not in the car. Let her step out." },
+    absent = { "Lucia n'est pas encore là.", "Lucia isn't here yet." },
+    monitor = { "Le bracelet du tribunal reste. Le reste est à vous.", "The court's monitor stays. The rest is yours." },
+    missing = { "Cette pièce n'est pas disponible ici.", "That piece isn't available here." },
+    slow = { "Le jeu n'a pas chargé la pièce. Réessayez.", "The game didn't load the piece. Try again." },
+    refused = { "Le jeu a refusé. Rien n'a changé.", "The game refused. Nothing changed." },
+    unreadable = { "Lucia n'est pas lisible pour l'instant.", "Can't read Lucia right now." },
+    room_view = { "Regarder de près", "Look closer" }, room_bare = { "Pieds nus", "Barefoot" },
+    room_wiggle = { "Remuer les orteils", "Wiggle her toes" }, room_surprise = { "Surprenez-moi", "Surprise me" },
+    room_all = { "Tout comme avant", "All as before" },
+    say_view = { "Six angles, au ras du sol.", "Six angles, down at floor level." },
+    say_bare = { "Les chaussures restent à l'entrée.", "Shoes stay at the door." },
+    say_wiggle = { "Elle sait que vous regardez.", "She knows you're watching." },
+    say_surprise = { "Fermez les yeux. Ouvrez-les plus bas.", "Close your eyes. Open them lower." },
+    say_all = { "On se rhabille. Rien n'a existé.", "Dress up. None of this happened." },
+    set_auto = { "Remettre après un changement", "Put back after a change" },
+    say_auto = { "Nouvelle tenue, même obsession.", "New outfit, same obsession." },
+    set_lang = { "Langue", "Language" }, lang = { "Français", "English" }, say_lang = { "French or English.", "Français ou anglais." },
+    set_key = { "Touche du tiroir", "Drawer key" }, say_key = { "Manette : LB + flèche bas.", "Pad: LB + D-pad down." },
+    on = { "Oui", "Yes" }, off = { "Non", "No" },
+    v_off = { "Vue du jeu", "Game view" }, v_close = { "De près", "Close" }, v_top = { "D'en haut", "From above" },
+    v_left = { "Profil gauche", "Left side" }, v_right = { "Profil droit", "Right side" },
+    v_floor = { "Au ras du sol", "Floor level" }, v_back = { "Talons", "Heels" },
+    h_pick = { "Choisir", "Pick" }, h_view = { "Angle", "Angle" }, h_love = { "Coup de cœur", "Favourite" },
+    h_tab = { "Rubrique", "Section" }, h_close = { "Fermer", "Close" },
+    look_keep = { "Garder ce look", "Keep this look" }, say_keep = { "Pour y revenir. On y revient toujours.", "To come back to. One always does." },
+    empty = { "Rien ici pour l'instant.", "Nothing here yet." },
+    hello = { "Kiffeurs est là. %s pour ouvrir.", "Kiffeurs is here. %s to open." },
+}
+function Words.get(key)
+    local w = W[key]
+    return if w then w[if Words.lang == "en" then 2 else 1] else key
+end
+function Words.of(item, field) -- "" for the name, "say" for the line under it
+    return if field == "say" then item["say_" .. Words.lang] or "" else item[Words.lang] or item.id
+end
+function Words.known(key) return W[key] ~= nil end
+Words.all = W
+return Words

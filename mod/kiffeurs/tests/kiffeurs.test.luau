@@ -1,0 +1,39 @@
+--!nocheck
+local T = require("vise_test")
+local Catalog = require("kiffeurs/catalog")
+local Words = require("kiffeurs/words")
+local Toes = require("kiffeurs/toes")
+
+local first = Catalog.items.toe[1]
+
+T.test("the catalogue never holds the court's monitor and finds its pieces", function()
+    for _, list in Catalog.items do for _, it in list do
+        T.truthy(it.piece ~= "71FA0D78" and it.piece ~= "843B3916")
+        T.truthy(#it.fr > 0 and #it.en > 0 and #it.say_fr > 0 and #it.say_en > 0)
+    end end
+    T.equal(Catalog.of_piece("toe", "0x44E21C90" .. first.piece), first.id)
+    T.equal(Catalog.of_piece("toe", "0x44E21C9000000001"), nil)
+end)
+
+T.test("every text exists in both languages", function()
+    for key, w in Words.all do if not (#w == 2 and #w[1] > 0 and #w[2] > 0) then T.fail(key) end end
+end)
+
+T.test("toes stay within a natural angle and rest between two waves", function()
+    local rest, most = 0, 0
+    for i = 0, 640 do
+        local a = Toes.angle(1, i / 100)
+        most = math.max(most, math.abs(a)); if a == 0 then rest += 1 end
+    end
+    T.truthy(most > 0.1 and most <= 0.33); T.truthy(rest > 200)
+end)
+
+T.test("does nothing when the player is not Lucia", function()
+    T.fake("PLAYER::PLAYER_PED_ID", "h", 1)
+    T.fake("ENTITY::GET_ENTITY_MODEL", "u64", 0xDEADBEEF)
+    T.press("F7"); T.wait(200); T.press("DOWN"); T.wait(100); T.press("RIGHT"); T.wait(100); T.press("RETURN"); T.wait(1500)
+    T.assert_not_called("INVENTORY::_APPLY_INVENTORY_ITEM_TO_PED")
+    local file = T.storage_read("kiffeurs")
+    T.equal(file.state.why, "jason"); T.equal(file.state.lucia, false)
+    T.press("BACK"); T.wait(600)
+end)
