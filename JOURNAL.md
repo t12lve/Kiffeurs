@@ -105,9 +105,13 @@ Même jeu et même copie du profil. Accord de l'utilisateur pour lire deux fichi
 ### Essais en jeu
 | Situation | Résultat |
 |---|---|
-| Les 34 manucures et les 13 looks, à la suite, deux passages | premier : 46 sur 47 (« Pomme » absente) ; second, avec sa source : 47 sur 47 |
+| Les 34 manucures et les 13 looks, à la suite, trois passages | premier : « Pomme » absente ; deuxième, avec sa source : tout est posé, mais « Presque Sage » est mal annoncé (voir plus bas) ; troisième, après correction et avec un test plus strict : 47 sur 47 |
+| Partie sans Kiffeurs, avec nos bijoux | sauvegarde v1387 écrite par le jeu à 11:24:23 pendant que Lucia portait « Les Clochettes » (payal et grelots) ; rechargée sans le mod : vernis 70DAE552 et chaussures 31B30392 d'origine, ni bracelet ni manucure, aucune panne |
 | « Tout comme avant » avec bague, chaîne et vernis | tout part, ses mules et son vernis reviennent, rien au sol |
 | Fermer, relancer avec « Boudoir » | bague, chaîne, vernis et mains reviennent seuls |
+
+### Défaut corrigé
+- « Nu au réveil » est le vernis d'origine de Lucia (`70DAE552`). Le mod le laissait en place, ce qui est juste, mais il annonçait « comme avant » au lieu de « nu ». L'app marque la case d'après le choix : rien de faux dans l'app. Corrigé dans `closet.luau`, avec un test. `essai/mains.py` comptait ce délai de 40 s comme une réussite : il exige maintenant l'état exact.
 
 ### Panne
 - 10:46 : le jeu s'est arrêté seul (assertion `0xc000001d`, `tequila.exe+0x20c5a02`). Juste avant : environ 500 tenues demandées en deux minutes par l'outil de recherche, coupé en route, puis le mod rechargé à chaud. Cause probable, pas prouvée. Pas de nouvelle panne dans la session suivante (20 minutes, deux passages complets, un rechargement à chaud).

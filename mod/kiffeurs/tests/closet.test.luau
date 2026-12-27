@@ -65,6 +65,13 @@ T.test("two changes in a row still give back her first polish", function()
     Closet.restore(); settle(); T.truthy(has(NATURAL)); T.truthy(not has(GOLD))
 end)
 
+T.test("choosing the very polish she already has names it, and leaves it hers", function()
+    fresh(BODY, SHOES, NATURAL)
+    Closet.choose("toe", "nu"); settle()
+    T.equal(Closet.worn.toe, "nu"); T.truthy(has(NATURAL))
+    Closet.restore(); settle(); T.equal(Closet.worn.toe, "own"); T.truthy(has(NATURAL))
+end)
+
 T.test("adds a polish when she has none, and takes it off again", function()
     fresh(BODY, SHOES)
     Closet.choose("toe", "or"); settle(); T.truthy(has(GOLD))

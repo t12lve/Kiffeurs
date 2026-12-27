@@ -52,6 +52,8 @@ local function learn(worn)
     for _, slot in Dress.SLOTS do
         if not ours(slot, worn[slot]) and Closet.own[slot] ~= worn[slot] then Closet.own[slot] = worn[slot]; changed = true end
         local id = if ours(slot, worn[slot]) then (if worn[slot] == "" then "none" else Catalog.of_piece(slot, worn[slot])) else "own"
+        -- the chosen piece can be the very one she already had
+        if id == "own" and Catalog.of_piece(slot, worn[slot]) == Closet.want[slot] then id = Closet.want[slot] end
         if slot == "ank" and chain and Closet.ankle then id = chain end
         if Closet.worn[slot] ~= id then Closet.worn[slot] = id; changed = true end
     end

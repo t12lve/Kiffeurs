@@ -10,8 +10,9 @@ for tour in range(int(sys.argv[1]) if len(sys.argv) > 1 else 1):
         ordre(";".join(f"{k}={v}" for k, v in w.items())); t = time.time(); time.sleep(.4)
         while time.time() - t < 40:
             s = etat()
-            if s["state"] == "idle" and (s["why"] or all(s["worn"].get(k) == v or v in ("none", "own") for k, v in w.items())): break
+            bon = s["state"] == "idle" and all(s["worn"].get(k) == v or v in ("none", "own") for k, v in w.items())
+            if bon or (s["state"] == "idle" and s["why"]): break
             time.sleep(.2)
-        ok = not s["why"] and s["state"] == "idle"; rate += not ok
-        print("%.1f s" % (time.time() - t), "ok " if ok else "NON", w, "" if ok else (s["state"], s["why"]), flush=True)
+        ok = bon and not s["why"]; rate += not ok
+        print("%.1f s" % (time.time() - t), "ok " if ok else "NON", w, "" if ok else (s["state"], s["why"], s["worn"]), flush=True)
 print("rate :", rate)
