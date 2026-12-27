@@ -1,0 +1,17 @@
+[
+  {
+    "t": 5.9667,
+    "sfx": "d:\\Kiffeur\\launch-film\\audio\\sfx\\foley_lacquer_clink.wav",
+    "gain": -8.5
+  },
+  {
+    "t": 25.9667,
+    "sfx": "d:\\Kiffeur\\launch-film\\audio\\sfx\\foley_payal_shimmer.wav",
+    "gain": -17.5
+  },
+  {
+    "t": 40.9667,
+    "sfx": "d:\\Kiffeur\\launch-film\\audio\\sfx\\foley_shutter_click.wav",
+    "gain": -5.5
+  }
+]

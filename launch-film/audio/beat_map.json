@@ -1,0 +1,1076 @@
+{
+  "source_wav": "d:\\Kiffeur\\launch-film\\audio\\music_clean.wav",
+  "source_duration_s": 56.12,
+  "film_duration_s": 56.0,
+  "film_frames": 3360,
+  "fps": 60,
+  "bpm": 120.0,
+  "measured_bpm": 120.01,
+  "frames_per_beat": 30,
+  "frames_per_bar": 120,
+  "audible_end_minus50dbfs_s": 55.92,
+  "landmarks": {
+    "T_START": {
+      "frame": 0,
+      "t": 0.0,
+      "bar": 1,
+      "note": "Film start: nocturnal sub-bass & muted Rhodes intro"
+    },
+    "T_DEF3": {
+      "frame": 193,
+      "t": 3.2167,
+      "bar": 2.6,
+      "note": "Micro-suspension & deadpan definition 3 reveal (snapped to transient)",
+      "nearest_measured_frame": 190,
+      "nearest_measured_t": 3.1667,
+      "delta_frames": -3,
+      "flux": 0.0147
+    },
+    "T_DROP": {
+      "frame": 358,
+      "t": 5.9667,
+      "bar": 4,
+      "note": "Bar 4 measured downbeat transient (sub surge peak 6.48s) \u2014 Crimson i-dot impact",
+      "nearest_measured_frame": 358,
+      "nearest_measured_t": 5.9667,
+      "delta_frames": 0,
+      "flux": 0.41
+    },
+    "T_GROOVE": {
+      "frame": 478,
+      "t": 7.9667,
+      "bar": 5,
+      "note": "Bar 5 measured groove lift after 7.20s half-beat breath (-22.7 -> -16.4 dBFS) \u2014 Act II entry",
+      "nearest_measured_frame": 478,
+      "nearest_measured_t": 7.9667,
+      "delta_frames": 0,
+      "flux": 0.2771
+    },
+    "T_MACRO": {
+      "frame": 1078,
+      "t": 17.9667,
+      "bar": 10,
+      "note": "Bar 10 measured upper-register Rhodes phrase accent \u2014 Act III 3D Blender Jeweler's Bench",
+      "nearest_measured_frame": 1078,
+      "nearest_measured_t": 17.9667,
+      "delta_frames": 0,
+      "flux": 0.4114
+    },
+    "T_PAYAL": {
+      "frame": 1558,
+      "t": 25.9667,
+      "bar": 14,
+      "note": "Bar 14 measured downbeat \u2014 22-Bell Payal turntable + silver shimmer foley",
+      "nearest_measured_frame": 1558,
+      "nearest_measured_t": 25.9667,
+      "delta_frames": 0,
+      "flux": 0.3696
+    },
+    "T_PEAK": {
+      "frame": 1798,
+      "t": 29.9667,
+      "bar": 16,
+      "note": "Bar 16 measured downbeat building into Bar 17 bass peak (32.0s, -15.9 dBFS) \u2014 Act IV F11 Drawer",
+      "nearest_measured_frame": 1798,
+      "nearest_measured_t": 29.9667,
+      "delta_frames": 0,
+      "flux": 0.3257
+    },
+    "T_LAMP_ON": {
+      "frame": 1978,
+      "t": 32.9667,
+      "bar": 17.5,
+      "note": "Measured beat after 32.0s peak \u2014 Soft Lamp diegetic illumination flip",
+      "nearest_measured_frame": 1978,
+      "nearest_measured_t": 32.9667,
+      "delta_frames": 0,
+      "flux": 0.2472
+    },
+    "T_COMPANION": {
+      "frame": 2158,
+      "t": 35.9667,
+      "bar": 19,
+      "note": "Bar 19 measured hi-hat & crystalline high-band entry (High 0.01->1.58->3.78) \u2014 Kiffeurs.exe Companion",
+      "nearest_measured_frame": 2158,
+      "nearest_measured_t": 35.9667,
+      "delta_frames": 0,
+      "flux": 0.5783
+    },
+    "T_SHUTTER": {
+      "frame": 2458,
+      "t": 40.9667,
+      "bar": 21.5,
+      "note": "Pre-outro breath dip (41.10s sub dip) \u2014 TAKE PHOTO click & optical flash into 4K proof",
+      "nearest_measured_frame": 2458,
+      "nearest_measured_t": 40.9667,
+      "delta_frames": 0,
+      "flux": 1.2991
+    },
+    "T_VELVET": {
+      "frame": 2518,
+      "t": 41.9667,
+      "bar": 22,
+      "note": "Bar 22 measured transient \u2014 Act V shadowed obsidian velvet stage",
+      "nearest_measured_frame": 2518,
+      "nearest_measured_t": 41.9667,
+      "delta_frames": 0,
+      "flux": 1.4777
+    },
+    "T_STORY": {
+      "frame": 2758,
+      "t": 45.9667,
+      "bar": 24,
+      "note": "Bar 24 measured chord turn \u2014 RESPECTS THE STORY",
+      "nearest_measured_frame": 2758,
+      "nearest_measured_t": 45.9667,
+      "delta_frames": 0,
+      "flux": 1.7615
+    },
+    "T_CONVERGE": {
+      "frame": 2938,
+      "t": 48.9667,
+      "bar": 25.5,
+      "note": "Post-Bar-25 final harmonic cycle \u2014 The Velvet Convergence inward light",
+      "nearest_measured_frame": 2938,
+      "nearest_measured_t": 48.9667,
+      "delta_frames": 0,
+      "flux": 1.74
+    },
+    "T_CHORD": {
+      "frame": 3118,
+      "t": 51.9667,
+      "bar": 27,
+      "note": "Bar 27 measured harmonic arrival \u2014 Official KiFFEURS hero lockup",
+      "nearest_measured_frame": 3118,
+      "nearest_measured_t": 51.9667,
+      "delta_frames": 0,
+      "flux": 1.7093
+    },
+    "T_FINAL_HIT": {
+      "frame": 3298,
+      "t": 54.9667,
+      "bar": 28.5,
+      "note": "Measured final kick/bass strike (kflux=1.602) before 55.10s drum strip-out into chord decay",
+      "nearest_measured_frame": 3298,
+      "nearest_measured_t": 54.9667,
+      "delta_frames": 0,
+      "flux": 1.4852
+    },
+    "T_END": {
+      "frame": 3360,
+      "t": 56.0,
+      "bar": 29,
+      "note": "End of film (trims only 0.12s digital dead tail; natural chord rings to 55.92s)",
+      "nearest_measured_frame": 3363,
+      "nearest_measured_t": 56.05,
+      "delta_frames": 3,
+      "flux": 0.0214
+    }
+  },
+  "beats": [
+    {
+      "beat": 0,
+      "bar": 1.0,
+      "frame60": 0,
+      "t": 0.0,
+      "measured_frame60": 2,
+      "flux": 0.0063
+    },
+    {
+      "beat": 1,
+      "bar": 1.25,
+      "frame60": 30,
+      "t": 0.5,
+      "measured_frame60": 28,
+      "flux": 0.383
+    },
+    {
+      "beat": 2,
+      "bar": 1.5,
+      "frame60": 60,
+      "t": 1.0,
+      "measured_frame60": 58,
+      "flux": 0.4065
+    },
+    {
+      "beat": 3,
+      "bar": 1.75,
+      "frame60": 90,
+      "t": 1.5,
+      "measured_frame60": 88,
+      "flux": 0.3883
+    },
+    {
+      "beat": 4,
+      "bar": 2.0,
+      "frame60": 120,
+      "t": 2.0,
+      "measured_frame60": 118,
+      "flux": 0.4342
+    },
+    {
+      "beat": 5,
+      "bar": 2.25,
+      "frame60": 150,
+      "t": 2.5,
+      "measured_frame60": 148,
+      "flux": 0.4488
+    },
+    {
+      "beat": 6,
+      "bar": 2.5,
+      "frame60": 180,
+      "t": 3.0,
+      "measured_frame60": 178,
+      "flux": 0.4221
+    },
+    {
+      "beat": 7,
+      "bar": 2.75,
+      "frame60": 210,
+      "t": 3.5,
+      "measured_frame60": 208,
+      "flux": 0.4081
+    },
+    {
+      "beat": 8,
+      "bar": 3.0,
+      "frame60": 240,
+      "t": 4.0,
+      "measured_frame60": 238,
+      "flux": 0.4241
+    },
+    {
+      "beat": 9,
+      "bar": 3.25,
+      "frame60": 270,
+      "t": 4.5,
+      "measured_frame60": 268,
+      "flux": 0.4409
+    },
+    {
+      "beat": 10,
+      "bar": 3.5,
+      "frame60": 300,
+      "t": 5.0,
+      "measured_frame60": 298,
+      "flux": 0.3876
+    },
+    {
+      "beat": 11,
+      "bar": 3.75,
+      "frame60": 330,
+      "t": 5.5,
+      "measured_frame60": 328,
+      "flux": 0.3732
+    },
+    {
+      "beat": 12,
+      "bar": 4.0,
+      "frame60": 360,
+      "t": 6.0,
+      "measured_frame60": 358,
+      "flux": 0.41
+    },
+    {
+      "beat": 13,
+      "bar": 4.25,
+      "frame60": 390,
+      "t": 6.5,
+      "measured_frame60": 388,
+      "flux": 0.3833
+    },
+    {
+      "beat": 14,
+      "bar": 4.5,
+      "frame60": 420,
+      "t": 7.0,
+      "measured_frame60": 418,
+      "flux": 0.3358
+    },
+    {
+      "beat": 15,
+      "bar": 4.75,
+      "frame60": 450,
+      "t": 7.5,
+      "measured_frame60": 448,
+      "flux": 0.3027
+    },
+    {
+      "beat": 16,
+      "bar": 5.0,
+      "frame60": 480,
+      "t": 8.0,
+      "measured_frame60": 478,
+      "flux": 0.2771
+    },
+    {
+      "beat": 17,
+      "bar": 5.25,
+      "frame60": 510,
+      "t": 8.5,
+      "measured_frame60": 508,
+      "flux": 0.2306
+    },
+    {
+      "beat": 18,
+      "bar": 5.5,
+      "frame60": 540,
+      "t": 9.0,
+      "measured_frame60": 538,
+      "flux": 0.1802
+    },
+    {
+      "beat": 19,
+      "bar": 5.75,
+      "frame60": 570,
+      "t": 9.5,
+      "measured_frame60": 568,
+      "flux": 0.2661
+    },
+    {
+      "beat": 20,
+      "bar": 6.0,
+      "frame60": 600,
+      "t": 10.0,
+      "measured_frame60": 598,
+      "flux": 0.2778
+    },
+    {
+      "beat": 21,
+      "bar": 6.25,
+      "frame60": 630,
+      "t": 10.5,
+      "measured_frame60": 628,
+      "flux": 0.3037
+    },
+    {
+      "beat": 22,
+      "bar": 6.5,
+      "frame60": 660,
+      "t": 11.0,
+      "measured_frame60": 658,
+      "flux": 0.2655
+    },
+    {
+      "beat": 23,
+      "bar": 6.75,
+      "frame60": 690,
+      "t": 11.5,
+      "measured_frame60": 688,
+      "flux": 0.2934
+    },
+    {
+      "beat": 24,
+      "bar": 7.0,
+      "frame60": 720,
+      "t": 12.0,
+      "measured_frame60": 718,
+      "flux": 0.3769
+    },
+    {
+      "beat": 25,
+      "bar": 7.25,
+      "frame60": 750,
+      "t": 12.5,
+      "measured_frame60": 748,
+      "flux": 0.4307
+    },
+    {
+      "beat": 26,
+      "bar": 7.5,
+      "frame60": 780,
+      "t": 13.0,
+      "measured_frame60": 778,
+      "flux": 0.3245
+    },
+    {
+      "beat": 27,
+      "bar": 7.75,
+      "frame60": 810,
+      "t": 13.5,
+      "measured_frame60": 808,
+      "flux": 0.3569
+    },
+    {
+      "beat": 28,
+      "bar": 8.0,
+      "frame60": 840,
+      "t": 14.0,
+      "measured_frame60": 838,
+      "flux": 0.3829
+    },
+    {
+      "beat": 29,
+      "bar": 8.25,
+      "frame60": 870,
+      "t": 14.5,
+      "measured_frame60": 868,
+      "flux": 0.4355
+    },
+    {
+      "beat": 30,
+      "bar": 8.5,
+      "frame60": 900,
+      "t": 15.0,
+      "measured_frame60": 898,
+      "flux": 0.4116
+    },
+    {
+      "beat": 31,
+      "bar": 8.75,
+      "frame60": 930,
+      "t": 15.5,
+      "measured_frame60": 928,
+      "flux": 0.4178
+    },
+    {
+      "beat": 32,
+      "bar": 9.0,
+      "frame60": 960,
+      "t": 16.0,
+      "measured_frame60": 958,
+      "flux": 0.407
+    },
+    {
+      "beat": 33,
+      "bar": 9.25,
+      "frame60": 990,
+      "t": 16.5,
+      "measured_frame60": 988,
+      "flux": 0.393
+    },
+    {
+      "beat": 34,
+      "bar": 9.5,
+      "frame60": 1020,
+      "t": 17.0,
+      "measured_frame60": 1018,
+      "flux": 0.3685
+    },
+    {
+      "beat": 35,
+      "bar": 9.75,
+      "frame60": 1050,
+      "t": 17.5,
+      "measured_frame60": 1048,
+      "flux": 0.3665
+    },
+    {
+      "beat": 36,
+      "bar": 10.0,
+      "frame60": 1080,
+      "t": 18.0,
+      "measured_frame60": 1078,
+      "flux": 0.4114
+    },
+    {
+      "beat": 37,
+      "bar": 10.25,
+      "frame60": 1110,
+      "t": 18.5,
+      "measured_frame60": 1108,
+      "flux": 0.455
+    },
+    {
+      "beat": 38,
+      "bar": 10.5,
+      "frame60": 1140,
+      "t": 19.0,
+      "measured_frame60": 1138,
+      "flux": 0.3604
+    },
+    {
+      "beat": 39,
+      "bar": 10.75,
+      "frame60": 1170,
+      "t": 19.5,
+      "measured_frame60": 1168,
+      "flux": 0.3695
+    },
+    {
+      "beat": 40,
+      "bar": 11.0,
+      "frame60": 1200,
+      "t": 20.0,
+      "measured_frame60": 1198,
+      "flux": 0.4109
+    },
+    {
+      "beat": 41,
+      "bar": 11.25,
+      "frame60": 1230,
+      "t": 20.5,
+      "measured_frame60": 1228,
+      "flux": 0.4399
+    },
+    {
+      "beat": 42,
+      "bar": 11.5,
+      "frame60": 1260,
+      "t": 21.0,
+      "measured_frame60": 1258,
+      "flux": 0.3599
+    },
+    {
+      "beat": 43,
+      "bar": 11.75,
+      "frame60": 1290,
+      "t": 21.5,
+      "measured_frame60": 1288,
+      "flux": 0.3525
+    },
+    {
+      "beat": 44,
+      "bar": 12.0,
+      "frame60": 1320,
+      "t": 22.0,
+      "measured_frame60": 1318,
+      "flux": 0.4115
+    },
+    {
+      "beat": 45,
+      "bar": 12.25,
+      "frame60": 1350,
+      "t": 22.5,
+      "measured_frame60": 1348,
+      "flux": 0.4128
+    },
+    {
+      "beat": 46,
+      "bar": 12.5,
+      "frame60": 1380,
+      "t": 23.0,
+      "measured_frame60": 1378,
+      "flux": 0.3601
+    },
+    {
+      "beat": 47,
+      "bar": 12.75,
+      "frame60": 1410,
+      "t": 23.5,
+      "measured_frame60": 1408,
+      "flux": 0.3857
+    },
+    {
+      "beat": 48,
+      "bar": 13.0,
+      "frame60": 1440,
+      "t": 24.0,
+      "measured_frame60": 1438,
+      "flux": 0.4211
+    },
+    {
+      "beat": 49,
+      "bar": 13.25,
+      "frame60": 1470,
+      "t": 24.5,
+      "measured_frame60": 1468,
+      "flux": 0.4492
+    },
+    {
+      "beat": 50,
+      "bar": 13.5,
+      "frame60": 1500,
+      "t": 25.0,
+      "measured_frame60": 1498,
+      "flux": 0.3284
+    },
+    {
+      "beat": 51,
+      "bar": 13.75,
+      "frame60": 1530,
+      "t": 25.5,
+      "measured_frame60": 1528,
+      "flux": 0.32
+    },
+    {
+      "beat": 52,
+      "bar": 14.0,
+      "frame60": 1560,
+      "t": 26.0,
+      "measured_frame60": 1558,
+      "flux": 0.3696
+    },
+    {
+      "beat": 53,
+      "bar": 14.25,
+      "frame60": 1590,
+      "t": 26.5,
+      "measured_frame60": 1588,
+      "flux": 0.3484
+    },
+    {
+      "beat": 54,
+      "bar": 14.5,
+      "frame60": 1620,
+      "t": 27.0,
+      "measured_frame60": 1618,
+      "flux": 0.2706
+    },
+    {
+      "beat": 55,
+      "bar": 14.75,
+      "frame60": 1650,
+      "t": 27.5,
+      "measured_frame60": 1648,
+      "flux": 0.2691
+    },
+    {
+      "beat": 56,
+      "bar": 15.0,
+      "frame60": 1680,
+      "t": 28.0,
+      "measured_frame60": 1678,
+      "flux": 0.328
+    },
+    {
+      "beat": 57,
+      "bar": 15.25,
+      "frame60": 1710,
+      "t": 28.5,
+      "measured_frame60": 1708,
+      "flux": 0.3714
+    },
+    {
+      "beat": 58,
+      "bar": 15.5,
+      "frame60": 1740,
+      "t": 29.0,
+      "measured_frame60": 1738,
+      "flux": 0.2741
+    },
+    {
+      "beat": 59,
+      "bar": 15.75,
+      "frame60": 1770,
+      "t": 29.5,
+      "measured_frame60": 1768,
+      "flux": 0.2436
+    },
+    {
+      "beat": 60,
+      "bar": 16.0,
+      "frame60": 1800,
+      "t": 30.0,
+      "measured_frame60": 1798,
+      "flux": 0.3257
+    },
+    {
+      "beat": 61,
+      "bar": 16.25,
+      "frame60": 1830,
+      "t": 30.5,
+      "measured_frame60": 1828,
+      "flux": 0.3093
+    },
+    {
+      "beat": 62,
+      "bar": 16.5,
+      "frame60": 1860,
+      "t": 31.0,
+      "measured_frame60": 1858,
+      "flux": 0.2867
+    },
+    {
+      "beat": 63,
+      "bar": 16.75,
+      "frame60": 1890,
+      "t": 31.5,
+      "measured_frame60": 1888,
+      "flux": 0.3037
+    },
+    {
+      "beat": 64,
+      "bar": 17.0,
+      "frame60": 1920,
+      "t": 32.0,
+      "measured_frame60": 1918,
+      "flux": 0.3424
+    },
+    {
+      "beat": 65,
+      "bar": 17.25,
+      "frame60": 1950,
+      "t": 32.5,
+      "measured_frame60": 1948,
+      "flux": 0.2762
+    },
+    {
+      "beat": 66,
+      "bar": 17.5,
+      "frame60": 1980,
+      "t": 33.0,
+      "measured_frame60": 1978,
+      "flux": 0.2472
+    },
+    {
+      "beat": 67,
+      "bar": 17.75,
+      "frame60": 2010,
+      "t": 33.5,
+      "measured_frame60": 2008,
+      "flux": 0.1984
+    },
+    {
+      "beat": 68,
+      "bar": 18.0,
+      "frame60": 2040,
+      "t": 34.0,
+      "measured_frame60": 2038,
+      "flux": 0.3628
+    },
+    {
+      "beat": 69,
+      "bar": 18.25,
+      "frame60": 2070,
+      "t": 34.5,
+      "measured_frame60": 2068,
+      "flux": 0.3275
+    },
+    {
+      "beat": 70,
+      "bar": 18.5,
+      "frame60": 2100,
+      "t": 35.0,
+      "measured_frame60": 2098,
+      "flux": 0.4022
+    },
+    {
+      "beat": 71,
+      "bar": 18.75,
+      "frame60": 2130,
+      "t": 35.5,
+      "measured_frame60": 2128,
+      "flux": 0.3223
+    },
+    {
+      "beat": 72,
+      "bar": 19.0,
+      "frame60": 2160,
+      "t": 36.0,
+      "measured_frame60": 2158,
+      "flux": 0.5783
+    },
+    {
+      "beat": 73,
+      "bar": 19.25,
+      "frame60": 2190,
+      "t": 36.5,
+      "measured_frame60": 2188,
+      "flux": 0.5217
+    },
+    {
+      "beat": 74,
+      "bar": 19.5,
+      "frame60": 2220,
+      "t": 37.0,
+      "measured_frame60": 2218,
+      "flux": 0.7109
+    },
+    {
+      "beat": 75,
+      "bar": 19.75,
+      "frame60": 2250,
+      "t": 37.5,
+      "measured_frame60": 2248,
+      "flux": 0.671
+    },
+    {
+      "beat": 76,
+      "bar": 20.0,
+      "frame60": 2280,
+      "t": 38.0,
+      "measured_frame60": 2278,
+      "flux": 1.0094
+    },
+    {
+      "beat": 77,
+      "bar": 20.25,
+      "frame60": 2310,
+      "t": 38.5,
+      "measured_frame60": 2308,
+      "flux": 0.9622
+    },
+    {
+      "beat": 78,
+      "bar": 20.5,
+      "frame60": 2340,
+      "t": 39.0,
+      "measured_frame60": 2338,
+      "flux": 1.3427
+    },
+    {
+      "beat": 79,
+      "bar": 20.75,
+      "frame60": 2370,
+      "t": 39.5,
+      "measured_frame60": 2368,
+      "flux": 1.2419
+    },
+    {
+      "beat": 80,
+      "bar": 21.0,
+      "frame60": 2400,
+      "t": 40.0,
+      "measured_frame60": 2398,
+      "flux": 1.4499
+    },
+    {
+      "beat": 81,
+      "bar": 21.25,
+      "frame60": 2430,
+      "t": 40.5,
+      "measured_frame60": 2428,
+      "flux": 1.5264
+    },
+    {
+      "beat": 82,
+      "bar": 21.5,
+      "frame60": 2460,
+      "t": 41.0,
+      "measured_frame60": 2458,
+      "flux": 1.2991
+    },
+    {
+      "beat": 83,
+      "bar": 21.75,
+      "frame60": 2490,
+      "t": 41.5,
+      "measured_frame60": 2488,
+      "flux": 1.0028
+    },
+    {
+      "beat": 84,
+      "bar": 22.0,
+      "frame60": 2520,
+      "t": 42.0,
+      "measured_frame60": 2518,
+      "flux": 1.4777
+    },
+    {
+      "beat": 85,
+      "bar": 22.25,
+      "frame60": 2550,
+      "t": 42.5,
+      "measured_frame60": 2548,
+      "flux": 1.2905
+    },
+    {
+      "beat": 86,
+      "bar": 22.5,
+      "frame60": 2580,
+      "t": 43.0,
+      "measured_frame60": 2578,
+      "flux": 1.5892
+    },
+    {
+      "beat": 87,
+      "bar": 22.75,
+      "frame60": 2610,
+      "t": 43.5,
+      "measured_frame60": 2608,
+      "flux": 1.3083
+    },
+    {
+      "beat": 88,
+      "bar": 23.0,
+      "frame60": 2640,
+      "t": 44.0,
+      "measured_frame60": 2638,
+      "flux": 1.7105
+    },
+    {
+      "beat": 89,
+      "bar": 23.25,
+      "frame60": 2670,
+      "t": 44.5,
+      "measured_frame60": 2668,
+      "flux": 1.4422
+    },
+    {
+      "beat": 90,
+      "bar": 23.5,
+      "frame60": 2700,
+      "t": 45.0,
+      "measured_frame60": 2698,
+      "flux": 1.7249
+    },
+    {
+      "beat": 91,
+      "bar": 23.75,
+      "frame60": 2730,
+      "t": 45.5,
+      "measured_frame60": 2728,
+      "flux": 1.4771
+    },
+    {
+      "beat": 92,
+      "bar": 24.0,
+      "frame60": 2760,
+      "t": 46.0,
+      "measured_frame60": 2758,
+      "flux": 1.7615
+    },
+    {
+      "beat": 93,
+      "bar": 24.25,
+      "frame60": 2790,
+      "t": 46.5,
+      "measured_frame60": 2788,
+      "flux": 1.5178
+    },
+    {
+      "beat": 94,
+      "bar": 24.5,
+      "frame60": 2820,
+      "t": 47.0,
+      "measured_frame60": 2818,
+      "flux": 1.7906
+    },
+    {
+      "beat": 95,
+      "bar": 24.75,
+      "frame60": 2850,
+      "t": 47.5,
+      "measured_frame60": 2848,
+      "flux": 1.5618
+    },
+    {
+      "beat": 96,
+      "bar": 25.0,
+      "frame60": 2880,
+      "t": 48.0,
+      "measured_frame60": 2878,
+      "flux": 1.6422
+    },
+    {
+      "beat": 97,
+      "bar": 25.25,
+      "frame60": 2910,
+      "t": 48.5,
+      "measured_frame60": 2908,
+      "flux": 1.4445
+    },
+    {
+      "beat": 98,
+      "bar": 25.5,
+      "frame60": 2940,
+      "t": 49.0,
+      "measured_frame60": 2938,
+      "flux": 1.74
+    },
+    {
+      "beat": 99,
+      "bar": 25.75,
+      "frame60": 2970,
+      "t": 49.5,
+      "measured_frame60": 2968,
+      "flux": 1.4828
+    },
+    {
+      "beat": 100,
+      "bar": 26.0,
+      "frame60": 3000,
+      "t": 50.0,
+      "measured_frame60": 2998,
+      "flux": 1.7636
+    },
+    {
+      "beat": 101,
+      "bar": 26.25,
+      "frame60": 3030,
+      "t": 50.5,
+      "measured_frame60": 3028,
+      "flux": 1.4403
+    },
+    {
+      "beat": 102,
+      "bar": 26.5,
+      "frame60": 3060,
+      "t": 51.0,
+      "measured_frame60": 3058,
+      "flux": 1.7038
+    },
+    {
+      "beat": 103,
+      "bar": 26.75,
+      "frame60": 3090,
+      "t": 51.5,
+      "measured_frame60": 3088,
+      "flux": 1.4568
+    },
+    {
+      "beat": 104,
+      "bar": 27.0,
+      "frame60": 3120,
+      "t": 52.0,
+      "measured_frame60": 3118,
+      "flux": 1.7093
+    },
+    {
+      "beat": 105,
+      "bar": 27.25,
+      "frame60": 3150,
+      "t": 52.5,
+      "measured_frame60": 3148,
+      "flux": 1.4101
+    },
+    {
+      "beat": 106,
+      "bar": 27.5,
+      "frame60": 3180,
+      "t": 53.0,
+      "measured_frame60": 3178,
+      "flux": 1.6611
+    },
+    {
+      "beat": 107,
+      "bar": 27.75,
+      "frame60": 3210,
+      "t": 53.5,
+      "measured_frame60": 3208,
+      "flux": 1.3776
+    },
+    {
+      "beat": 108,
+      "bar": 28.0,
+      "frame60": 3240,
+      "t": 54.0,
+      "measured_frame60": 3238,
+      "flux": 1.6325
+    },
+    {
+      "beat": 109,
+      "bar": 28.25,
+      "frame60": 3270,
+      "t": 54.5,
+      "measured_frame60": 3268,
+      "flux": 1.3067
+    },
+    {
+      "beat": 110,
+      "bar": 28.5,
+      "frame60": 3300,
+      "t": 55.0,
+      "measured_frame60": 3298,
+      "flux": 1.4852
+    },
+    {
+      "beat": 111,
+      "bar": 28.75,
+      "frame60": 3330,
+      "t": 55.5,
+      "measured_frame60": 3328,
+      "flux": 0.2217
+    },
+    {
+      "beat": 112,
+      "bar": 29.0,
+      "frame60": 3360,
+      "t": 56.0,
+      "measured_frame60": 3363,
+      "flux": 0.0214
+    }
+  ]
+}

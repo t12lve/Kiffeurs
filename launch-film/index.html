@@ -1,0 +1,1521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KiFFEURS — Official Launch Film</title>
+<meta name="viewport" content="width=1920, height=1080">
+<style>
+@font-face {
+  font-family: "Archivo";
+  src: url("./assets/fonts/Archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "EditorialSerif";
+  src: url("./assets/fonts/PalatinoItalic.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: block;
+}
+@font-face {
+  font-family: "EditorialSerif";
+  src: url("./assets/fonts/PalatinoRegular.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --obsidian: #0C0A0E;
+  --crimson: #B3141E;
+  --gold: #D9A62E;
+  --fuchsia: #BF0F99;
+  --cream: #EFECE6;
+  --cream-soft: #C8C0B4;
+  --ui-base: #16181b;
+  --ui-area: #1e2126;
+  --ui-up: #282c33;
+  --ui-on: #31363e;
+  --ui-ink: #e8eaef;
+  --ui-ink2: #a9afba;
+  --ui-ink3: #8b919d;
+  --ui-love: #e0245e;
+  --ui-ready: #49c47e;
+  --sans: "Archivo", system-ui, sans-serif;
+  --serif: "EditorialSerif", Georgia, serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1920px; height: 1080px; overflow: hidden;
+  background: var(--obsidian);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+#main {
+  position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+  overflow: hidden; background: var(--obsidian); color: var(--cream);
+  font-family: var(--sans); font-weight: 500;
+}
+
+.scene { position: absolute; inset: 0; overflow: hidden; }
+.cam   { position: absolute; inset: 0; }
+.bg-plate {
+  position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+  object-fit: cover; display: block;
+}
+.full-canvas { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+
+/* Clip mask container for zero-typewriter luxury editorial reveals (no will-change on text for strict reverse-seek parity) */
+.mask-line { overflow: hidden; display: block; }
+.mask-inner { display: block; }
+
+/* ==================== ACT I — DICTIONARY WINK (STRICT MAX 2 TYPE SIZES: 92px & 54px) ==================== */
+.dict-stage {
+  position: absolute; left: 220px; top: 268px; width: 1480px;
+  text-align: center;
+}
+.dict-head {
+  font-family: var(--sans); font-size: 92px; line-height: 110px; font-weight: 500;
+  letter-spacing: -0.025em; color: var(--cream);
+}
+.dict-ipa {
+  font-family: var(--serif); font-style: italic; font-size: 54px; font-weight: 400;
+  color: var(--gold); margin-left: 22px; letter-spacing: 0em;
+}
+.dict-pos {
+  font-family: var(--serif); font-style: italic; font-size: 54px; font-weight: 400;
+  color: var(--cream-soft); margin-left: 14px;
+}
+.dict-def {
+  font-family: var(--serif); font-style: italic; font-size: 54px; line-height: 76px;
+  font-weight: 400; color: var(--cream); margin-top: 26px; letter-spacing: -0.005em;
+}
+.dict-def .em-sans {
+  font-family: var(--sans); font-style: normal; font-weight: 500; color: var(--cream);
+}
+.dict-def3 {
+  font-family: var(--serif); font-style: italic; font-size: 54px; line-height: 76px;
+  font-weight: 400; color: var(--cream); margin-top: 38px;
+  text-shadow: 0 8px 42px rgba(217, 166, 46, 0.34);
+}
+
+/* Shot 1B: Crimson Lacquer Drop Impact & Exact i-Dot Dive */
+#s1b-lacquer-bg {
+  position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover;
+  transform-origin: 711.6px 429.4px;
+  filter: brightness(0.68) contrast(1.16) saturate(1.18);
+}
+#s1b-mark-wrap {
+  position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+#s1b-mot {
+  width: 780px; height: auto; display: block;
+  filter: drop-shadow(0 18px 48px rgba(12, 10, 14, 0.78));
+}
+#s1b-sub {
+  margin-top: 34px; font-family: var(--sans); font-size: 52px; line-height: 62px;
+  font-weight: 400; letter-spacing: -0.01em; color: var(--gold);
+}
+/* Full-bleed wet crimson lacquer flood OUTSIDE #s1b-cam so scale matches #s2a-curtain pixel-for-pixel! */
+#s1b-flood-wrap {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  background: #7e0a12;
+}
+#s1b-flood-img, #s2a-curtain-img {
+  position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+  object-fit: cover; object-position: 62% 28%;
+  transform: scale(2.15);
+  filter: brightness(0.92) contrast(1.14) saturate(1.26);
+}
+
+/* ==================== ACT II — CRAFT & SEAMLESS SWATCHES ==================== */
+.scrim-band {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 85% 65% at 50% 52%, rgba(12,10,14,0.64) 0%, rgba(12,10,14,0.34) 65%, rgba(12,10,14,0.70) 100%);
+  pointer-events: none;
+}
+.act2-line {
+  position: absolute; left: 160px; width: 1600px; text-align: center;
+  font-family: var(--sans); font-size: 88px; line-height: 104px; font-weight: 500;
+  letter-spacing: -0.028em; color: var(--cream); white-space: pre;
+  text-shadow: 0 8px 38px rgba(12, 10, 14, 0.84);
+}
+.num-hero-wrap {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+}
+.num-figure {
+  font-family: var(--sans); font-size: 270px; line-height: 245px; font-weight: 500;
+  letter-spacing: -0.045em; color: var(--cream);
+  text-shadow: 0 14px 56px rgba(12, 10, 14, 0.85);
+}
+.num-unit {
+  margin-top: 14px; font-family: var(--serif); font-style: italic;
+  font-size: 66px; line-height: 78px; font-weight: 400; color: var(--gold);
+  text-shadow: 0 6px 30px rgba(12, 10, 14, 0.88);
+}
+
+/* Physical Glossy Lacquer Rib-Swatches — FULL-BLEED 1920x1080 real polish photos (ZERO seam gap!) */
+.swatch-shot { position: absolute; inset: 0; overflow: hidden; }
+.swatch-photo {
+  position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+  object-fit: cover; object-position: 62% 96%;
+  filter: contrast(1.06) saturate(1.12);
+}
+.swatch-rib {
+  position: absolute; left: -60px; top: 0; width: 820px; height: 1080px;
+  clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
+  box-shadow: 28px 0 90px rgba(12, 10, 14, 0.88);
+  overflow: hidden;
+}
+.swatch-rib::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(108deg,
+    rgba(255,255,255,0.03) 0%,
+    rgba(255,255,255,0.28) 15%,
+    rgba(255,255,255,0.04) 26%,
+    rgba(0,0,0,0.00) 48%,
+    rgba(255,255,255,0.14) 76%,
+    rgba(0,0,0,0.44) 100%);
+}
+.swatch-rib::after {
+  content: ""; position: absolute; left: 78px; top: -60px; width: 48px; height: 1200px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.36), transparent);
+  transform: rotate(3deg); filter: blur(6px);
+}
+.swatch-copy {
+  position: absolute; left: 390px; top: 390px; width: 1140px; text-align: center;
+  text-shadow: 0 10px 44px rgba(12, 10, 14, 0.92);
+}
+.swatch-name {
+  font-family: var(--sans); font-size: 94px; line-height: 106px; font-weight: 500;
+  letter-spacing: -0.028em; color: var(--cream);
+}
+.swatch-quote {
+  margin-top: 18px; font-family: var(--serif); font-style: italic;
+  font-size: 54px; line-height: 66px; font-weight: 400; color: var(--cream);
+}
+/* Full-frame obsidian curtain with blazing 18k gold beveled leading edge wiping cleanly into Act III Crown! */
+#gold-bevel-wipe {
+  position: absolute; left: -2450px; top: 0; width: 2450px; height: 1080px;
+  background: linear-gradient(90deg,
+    #0C0A0E 0%,
+    #0C0A0E 80%,
+    rgba(184, 151, 90, 0.94) 88%,
+    rgba(255, 229, 146, 0.98) 93%,
+    rgba(217, 166, 46, 0.72) 97%,
+    rgba(217, 166, 46, 0) 100%);
+  pointer-events: none;
+}
+
+/* ==================== ACT III — JEWELER'S BENCH (STRICT MAX 2 TYPE SIZES: 86px & 52px) ==================== */
+#jewel-shadow {
+  position: absolute; left: 260px; top: 820px; width: 720px; height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.28) 52%, transparent 76%);
+  filter: blur(18px);
+}
+#jewel-stage-glow {
+  position: absolute; left: 100px; top: 60px; width: 1040px; height: 960px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 46% 42%, rgba(217,166,46,0.16) 0%, rgba(179,20,30,0.06) 44%, transparent 72%);
+  pointer-events: none;
+}
+#jewel-canvas {
+  position: absolute; left: 150px; top: 70px; width: 940px; height: 940px;
+  display: block;
+}
+.jewel-callout {
+  position: absolute; left: 1080px; top: 382px; width: 740px; text-align: left;
+}
+.jewel-title {
+  font-family: var(--sans); font-size: 86px; line-height: 96px; font-weight: 500;
+  letter-spacing: -0.025em; color: var(--cream);
+}
+.jewel-whisper {
+  margin-top: 22px; font-family: var(--serif); font-style: italic;
+  font-size: 52px; line-height: 66px; font-weight: 400; color: var(--gold);
+}
+.proof-center-caption {
+  position: absolute; left: 160px; top: 445px; width: 1600px; text-align: center;
+  font-family: var(--sans); font-size: 92px; line-height: 108px; font-weight: 500;
+  letter-spacing: -0.028em; color: var(--cream);
+  text-shadow: 0 10px 44px rgba(12, 10, 14, 0.90);
+}
+.rule-sub {
+  margin-top: 22px; font-family: var(--serif); font-style: italic;
+  font-size: 54px; line-height: 68px; font-weight: 400; color: var(--cream);
+  text-shadow: 0 6px 32px rgba(12, 10, 14, 0.92);
+}
+
+/* ==================== ACT IV — BOUDOIR F11 & KIFFEURS.EXE (TRUE GATE G1 >= 0.04 H!) ==================== */
+/* Faithful English F11 Drawer (mod/kiffeurs/scripts/lib/panel.luau + words.luau + essai/captures/tiroir_en.jpg) */
+#f11-drawer {
+  position: absolute; right: 0; top: 0; width: 556px; height: 1080px;
+  background: rgba(22, 24, 27, 0.96);
+  border-left: 1px solid rgba(232, 234, 239, 0.16);
+  padding: 24px 26px 0 26px;
+  color: var(--ui-ink); font-family: var(--sans);
+  box-shadow: -28px 0 90px rgba(0, 0, 0, 0.72);
+  display: flex; flex-direction: column;
+}
+.f11-logo { height: 68px; width: auto; align-self: flex-start; display: block; margin-bottom: 14px; }
+.f11-tabs {
+  display: flex; gap: 15px; border-bottom: 1px solid rgba(232,234,239,0.12);
+  padding-bottom: 10px; margin-bottom: 16px; font-size: 17px; font-weight: 600; color: var(--ui-ink2);
+}
+.f11-tab-on { color: var(--ui-ink); position: relative; }
+.f11-tab-on::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -11px; height: 3px; background: var(--ui-love);
+}
+.f11-preview {
+  display: flex; gap: 16px; align-items: center;
+  background: var(--ui-area); border-radius: 6px; padding: 14px; margin-bottom: 16px;
+}
+.f11-foot-box {
+  position: relative; width: 156px; height: 156px; flex-shrink: 0;
+  border-radius: 4px; overflow: hidden; background: #14161a;
+  display: flex; align-items: center; justify-content: center;
+}
+.f11-foot-box img { width: 100%; height: 100%; object-fit: cover; }
+.f11-prev-title { font-size: 28px; font-weight: 700; line-height: 1.15; color: var(--ui-ink); }
+.f11-prev-say { margin-top: 8px; font-size: 20px; line-height: 1.32; color: var(--ui-ink2); }
+.f11-list { display: flex; flex-direction: column; gap: 10px; }
+.f11-row {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 68px; padding: 0 22px; border-radius: 5px;
+  background: var(--ui-area); color: var(--ui-ink2);
+  font-size: 25px; font-weight: 600; position: relative; overflow: hidden;
+}
+.f11-row.active {
+  background: var(--ui-on); color: var(--ui-ink);
+  box-shadow: inset 0 0 0 2px rgba(232,234,239,0.92);
+}
+.f11-row.on::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--ui-love);
+}
+.f11-val { font-weight: 700; font-size: 25px; color: var(--ui-ink); }
+.f11-keys {
+  margin-top: auto; padding: 14px 0 12px; display: flex; gap: 22px;
+  font-size: 15px; color: var(--ui-ink2);
+}
+.f11-keys b { display: block; color: var(--ui-ink); font-weight: 700; margin-bottom: 2px; }
+.f11-footbar {
+  margin: 0 -26px; height: 40px; background: var(--ui-area);
+  padding: 0 26px; display: flex; align-items: center; justify-content: space-between;
+  font-size: 16px; font-weight: 600; color: var(--ui-ink);
+}
+.f11-ready { display: flex; align-items: center; gap: 8px; }
+.f11-ready::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--ui-ready); display: inline-block;
+}
+.act4-callout {
+  position: absolute; left: 200px; top: 840px; width: 1020px; text-align: center;
+  font-family: var(--sans); font-size: 56px; line-height: 68px; font-weight: 500;
+  letter-spacing: -0.02em; color: var(--cream);
+  text-shadow: 0 8px 36px rgba(12, 10, 14, 0.92);
+}
+
+/* Faithful English Kiffeurs.exe Tauri 2 Companion Window — compact 1320x840 matching docs/app.png
+   so 1.88x camera push keeps Soft lamp · DLSS 5 · Take the photo 100% UNCLIPPED at >= 0.04 H (44px)! */
+#comp-window {
+  position: absolute; left: 300px; top: 120px; width: 1320px; height: 840px;
+  background: var(--ui-base); color: var(--ui-ink); border-radius: 14px;
+  border: 1px solid rgba(232,234,239,0.16);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(255,255,255,0.04);
+  display: grid; grid-template-rows: auto 1fr auto;
+  overflow: hidden; font-family: var(--sans);
+}
+.comp-head {
+  display: flex; align-items: center; gap: 14px; padding: 14px 26px;
+  border-bottom: 1px solid rgba(232,234,239,0.08);
+}
+.comp-head img { height: 54px; width: auto; display: block; }
+.comp-link {
+  flex: 1; padding-left: 18px; font-size: 20px; color: var(--ui-ink2);
+  display: flex; align-items: center; gap: 10px;
+}
+.comp-link::before {
+  content: ""; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--ui-ready); box-shadow: 0 0 8px rgba(73, 196, 126, 0.55); flex-shrink: 0;
+}
+.comp-pill {
+  background: none; color: var(--ui-ink2); font-size: 17px; font-weight: 500;
+  padding: 8px 14px; border-radius: 6px;
+}
+.comp-main {
+  display: grid; grid-template-columns: 340px 1fr; gap: 20px;
+  padding: 16px 26px; min-height: 0; overflow: hidden;
+}
+.comp-stage {
+  background: var(--ui-area); border-radius: 10px; padding: 14px;
+  display: flex; flex-direction: column; gap: 10px; min-height: 0;
+}
+.comp-art {
+  width: 100%; height: 248px; border-radius: 8px; overflow: hidden; background: #101215; flex-shrink: 0;
+}
+.comp-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.comp-said h2 { font-size: 30px; font-weight: 700; line-height: 1.15; color: var(--ui-ink); }
+.comp-said p  { margin-top: 4px; font-size: 20px; line-height: 1.28; color: var(--ui-ink2); }
+.comp-acts {
+  margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+}
+.comp-btn {
+  background: var(--ui-up); color: var(--ui-ink); border-radius: 6px;
+  height: 44px; display: flex; align-items: center; justify-content: center;
+  font-size: 17px; font-weight: 600;
+}
+.comp-closet { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.comp-tabs { display: flex; gap: 8px; padding-bottom: 10px; flex-shrink: 0; }
+.comp-tab {
+  padding: 8px 16px; font-size: 19px; font-weight: 600; color: var(--ui-ink2);
+  border-radius: 6px; position: relative;
+}
+.comp-tab.on { color: var(--ui-ink); box-shadow: inset 0 -3px var(--ui-love); }
+.comp-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+}
+.comp-tile {
+  background: var(--ui-area); border-radius: 8px; overflow: hidden;
+  display: flex; flex-direction: column; padding-bottom: 10px; position: relative;
+}
+.comp-tile.on { background: var(--ui-on); box-shadow: inset 0 -4px var(--ui-love); }
+.comp-tile img { width: 100%; height: 162px; object-fit: cover; display: block; }
+.comp-tile span {
+  padding: 9px 6px 0; text-align: center; font-size: 23px; font-weight: 600;
+  color: var(--ui-ink); line-height: 1.15;
+}
+.comp-foot {
+  padding: 14px 26px 18px; display: flex; flex-direction: column; gap: 10px;
+  border-top: 1px solid rgba(232,234,239,0.08);
+}
+.comp-row { display: flex; align-items: center; gap: 10px; }
+.comp-lbl { width: 68px; font-size: 18px; color: var(--ui-ink3); flex-shrink: 0; }
+.comp-chips { display: flex; gap: 8px; flex-wrap: nowrap; }
+.comp-chip {
+  background: var(--ui-area); color: var(--ui-ink); border-radius: 6px;
+  height: 50px; padding: 0 16px; display: flex; align-items: center;
+  font-size: 22px; font-weight: 600; white-space: nowrap;
+}
+.comp-chip.on { background: var(--ui-on); box-shadow: inset 0 -3px var(--ui-love); }
+.comp-told {
+  flex: 1; text-align: right; font-size: 21px; color: var(--ui-ink2);
+  padding-right: 12px; white-space: nowrap;
+}
+#comp-shoot {
+  background: #cf1f55; color: #ffffff; border-radius: 7px;
+  height: 54px; padding: 0 26px; display: flex; align-items: center; justify-content: center;
+  font-size: 24px; font-weight: 700; white-space: nowrap;
+  box-shadow: 0 8px 26px rgba(207, 31, 85, 0.38);
+}
+
+/* Custom crisp vector cursor on top layer outside camera (ui-demo.md R2.7) */
+#cursor {
+  position: absolute; left: 0; top: 0; width: 56px; height: 56px;
+  pointer-events: none; z-index: 90;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.58));
+}
+
+/* Optical shutter flash + 4K hero proof */
+#shutter-flash {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 50%, #fffdf8 0%, #f5e6d8 65%, #e8c7be 100%);
+  pointer-events: none; z-index: 95;
+}
+#proof4k-caption {
+  position: absolute; left: 260px; top: 878px; width: 1400px; text-align: center;
+  font-family: var(--sans); font-size: 54px; line-height: 64px; font-weight: 500;
+  letter-spacing: -0.015em; color: var(--cream);
+  text-shadow: 0 6px 32px rgba(12, 10, 14, 0.95);
+}
+
+/* ==================== ACT V — SAVE-SAFE & LIVING HERO LOCK ==================== */
+.trust-block {
+  position: absolute; left: 200px; top: 410px; width: 1520px; text-align: center;
+}
+.trust-h {
+  font-family: var(--sans); font-size: 106px; line-height: 118px; font-weight: 500;
+  letter-spacing: -0.03em; color: var(--cream);
+  text-shadow: 0 8px 36px rgba(12, 10, 14, 0.72);
+}
+.trust-p {
+  margin-top: 26px; font-family: var(--serif); font-style: italic;
+  font-size: 52px; line-height: 68px; font-weight: 400; color: var(--gold);
+  text-shadow: 0 6px 28px rgba(12, 10, 14, 0.72);
+}
+#converge-core {
+  position: absolute; left: 260px; top: 140px; width: 1400px; height: 800px;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse 46% 42% at 50% 50%, #000 18%, rgba(0,0,0,0.68) 48%, rgba(0,0,0,0.12) 76%, transparent 96%);
+  mask-image: radial-gradient(ellipse 46% 42% at 50% 50%, #000 18%, rgba(0,0,0,0.68) 48%, rgba(0,0,0,0.12) 76%, transparent 96%);
+}
+#converge-core img {
+  width: 100%; height: 100%; object-fit: cover; transform: scale(1.45);
+  filter: brightness(0.96) contrast(1.18) saturate(1.25);
+}
+#final-lockup {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; z-index: 10;
+}
+#final-logo-img {
+  width: 650px; height: auto; display: block;
+  filter: drop-shadow(0 16px 52px rgba(0, 0, 0, 0.78));
+}
+#final-meta {
+  margin-top: 44px; font-family: var(--sans); font-size: 46px; line-height: 56px;
+  font-weight: 400; letter-spacing: -0.01em; color: var(--cream-soft);
+}
+#final-whisper {
+  margin-top: 18px; font-family: var(--serif); font-style: italic;
+  font-size: 54px; line-height: 66px; font-weight: 400; color: var(--cream);
+}
+/* Foreground specular gleam canvas ON TOP of #final-lockup, clipped tightly to the red i-dot! */
+#lockup-glint {
+  position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+  pointer-events: none; z-index: 20; mix-blend-mode: screen;
+}
+</style>
+</head>
+<body>
+<div id="main">
+
+  <!-- ==================== ACT I — SHOT 1A: DICTIONARY WINK (0..358) ==================== -->
+  <section id="s1a" class="scene">
+    <img id="s1a-bg" class="bg-plate" src="./assets/plates/velvet_obsidian.jpg" alt="">
+    <canvas id="dust-canvas" class="full-canvas" width="1920" height="1080"></canvas>
+    <div id="s1a-dict" class="dict-stage">
+      <div class="mask-line">
+        <div id="d-head" class="mask-inner dict-head">kif·feur<span class="dict-ipa">/ki.fœʁ/</span><span class="dict-pos">(French slang, n.)</span></div>
+      </div>
+      <div class="mask-line">
+        <div id="d-def1" class="mask-inner dict-def">1. Literally: an <span class="em-sans">Enjoyer.</span></div>
+      </div>
+      <div class="mask-line">
+        <div id="d-def2" class="mask-inner dict-def">2. A connoisseur of the finer details.</div>
+      </div>
+      <div class="mask-line">
+        <div id="d-def3" class="mask-inner dict-def3">3. …Say it. You looked.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ACT I — SHOT 1B: THE DROP & EXACT i-DOT DIVE (358..478) ==================== -->
+  <section id="s1b" class="scene">
+    <div id="s1b-cam" class="cam">
+      <img id="s1b-velvet" class="bg-plate" src="./assets/plates/velvet_obsidian.jpg" alt="">
+      <img id="s1b-lacquer-bg" src="./assets/plates/lacquer_crimson_macro.jpg" alt="">
+      <div id="s1b-mark-wrap">
+        <img id="s1b-mot" src="../marque/mot.png" alt="KiFFEURS">
+        <div class="mask-line"><div id="s1b-sub" class="mask-inner">For those who know.</div></div>
+      </div>
+      <canvas id="s1b-ripple" class="full-canvas" width="1920" height="1080" style="mix-blend-mode:screen;"></canvas>
+    </div>
+    <!-- Full-bleed wet crimson lacquer OUTSIDE #s1b-cam so it matches #s2a-curtain pixel-for-pixel! -->
+    <div id="s1b-flood-wrap">
+      <img id="s1b-flood-img" src="./assets/plates/lacquer_crimson_macro.jpg" alt="">
+    </div>
+  </section>
+
+  <!-- ==================== ACT II — SHOT 2A: SOMEONE WAS GOING TO BUILD IT (478..598) ==================== -->
+  <section id="s2a" class="scene">
+    <img id="s2a-bg" class="bg-plate" src="./assets/captures/hand_chrome.jpg" alt="" style="object-position:50% 62%;">
+    <div class="scrim-band"></div>
+    <div id="s2a-line" class="act2-line" style="top:492px;">Someone was going to build it.</div>
+    <!-- Incoming wet crimson lacquer curtain (exact same scale as #s1b-flood-img) wiping cleanly up -->
+    <div id="s2a-curtain" style="position:absolute;inset:0;overflow:hidden;background:#7e0a12;">
+      <img id="s2a-curtain-img" src="./assets/plates/lacquer_crimson_macro.jpg" alt="">
+    </div>
+  </section>
+
+  <!-- ==================== ACT II — SHOT 2B: REAL ENGINEERING (598..718) ==================== -->
+  <section id="s2b" class="scene">
+    <img id="s2b-bg" class="bg-plate" src="./assets/captures/bague_1.jpg" alt="" style="object-position:50% 58%;">
+    <div class="scrim-band"></div>
+    <div id="s2b-l1" class="act2-line" style="top:428px;">We decided it deserved</div>
+    <div id="s2b-l2" class="act2-line" style="top:542px;color:var(--gold);">real engineering.</div>
+  </section>
+
+  <!-- ==================== ACT II — SHOT 2C: RHYTHMIC NUMBER PUNCHES (718..898) ==================== -->
+  <section id="s2c1" class="scene">
+    <img id="s2c1-bg" class="bg-plate" src="./assets/captures/toe_adoration.jpg" alt="" style="object-position:62% 92%;">
+    <div class="scrim-band"></div>
+    <div class="num-hero-wrap">
+      <div id="n20-fig" class="num-figure">20</div>
+      <div id="n20-unit" class="num-unit">Toe polishes</div>
+    </div>
+  </section>
+
+  <section id="s2c2" class="scene">
+    <img id="s2c2-bg" class="bg-plate" src="./assets/captures/hand_stiletto.jpg" alt="" style="object-position:52% 68%;">
+    <div class="scrim-band"></div>
+    <div class="num-hero-wrap">
+      <div id="n34-fig" class="num-figure">34</div>
+      <div id="n34-unit" class="num-unit">Manicures</div>
+    </div>
+  </section>
+
+  <section id="s2c3" class="scene">
+    <img id="s2c3-bg" class="bg-plate" src="./assets/captures/photo_mariee.jpg" alt="">
+    <div class="scrim-band"></div>
+    <div class="num-hero-wrap">
+      <div id="n13-fig" class="num-figure">13</div>
+      <div id="n13-unit" class="num-unit">Signature looks</div>
+    </div>
+  </section>
+
+  <!-- ==================== ACT II — SHOT 2D: SEAMLESS GLOSSY LACQUER RIB-SWATCHES (898..1078) ==================== -->
+  <section id="s2d" class="scene">
+    <img class="bg-plate" src="./assets/plates/vice_dusk_bokeh.jpg" alt="">
+
+    <div id="sw1" class="swatch-shot">
+      <img id="sw1-ph" class="swatch-photo" src="./assets/captures/toe_adoration.jpg" alt="">
+      <div id="sw1-rib" class="swatch-rib" style="background:linear-gradient(155deg,#c91a26 0%,#b3141e 52%,#5e070e 100%);"></div>
+      <div class="scrim-band" style="opacity:0.38;"></div>
+      <div id="sw1-copy" class="swatch-copy">
+        <div class="swatch-name">Worship Red</div>
+        <div class="swatch-quote">“The classic that makes eyes drop.”</div>
+      </div>
+    </div>
+
+    <div id="sw2" class="swatch-shot">
+      <img id="sw2-ph" class="swatch-photo" src="./assets/captures/toe_latex.jpg" alt="">
+      <div id="sw2-rib" class="swatch-rib" style="background:linear-gradient(155deg,#2a2a30 0%,#141416 50%,#070709 100%);"></div>
+      <div class="scrim-band" style="opacity:0.38;"></div>
+      <div id="sw2-copy" class="swatch-copy">
+        <div class="swatch-name">Latex Black</div>
+        <div class="swatch-quote">“Glossy. Bossy. On your knees.”</div>
+      </div>
+    </div>
+
+    <div id="sw3" class="swatch-shot">
+      <img id="sw3-ph" class="swatch-photo" src="./assets/captures/toe_aveu.jpg" alt="">
+      <div id="sw3-rib" class="swatch-rib" style="background:linear-gradient(155deg,#d94484 0%,#c03670 50%,#5f1434 100%);"></div>
+      <div class="scrim-band" style="opacity:0.38;"></div>
+      <div id="sw3-copy" class="swatch-copy">
+        <div class="swatch-name">Pink Confession</div>
+        <div class="swatch-quote">“Say it: you looked.”</div>
+      </div>
+    </div>
+
+    <div id="sw4" class="swatch-shot">
+      <img id="sw4-ph" class="swatch-photo" src="./assets/captures/toe_or.jpg" alt="">
+      <div id="sw4-rib" class="swatch-rib" style="background:linear-gradient(155deg,#e2be76 0%,#b8975a 50%,#5d451c 100%);"></div>
+      <div class="scrim-band" style="opacity:0.38;"></div>
+      <div id="sw4-copy" class="swatch-copy">
+        <div class="swatch-name">Fetish Gold</div>
+        <div class="swatch-quote">“Treasure, right at floor level.”</div>
+      </div>
+      <div id="gold-bevel-wipe"></div>
+    </div>
+  </section>
+
+  <!-- ==================== ACT III — JEWELER'S BENCH: 29 REAL BLENDER 3D MODELS (1078..1798) ==================== -->
+  <section id="s3-bench" class="scene">
+    <img id="s3-velvet" class="bg-plate" src="./assets/plates/velvet_obsidian.jpg" alt="">
+    <div id="jewel-stage-glow"></div>
+    <div id="jewel-shadow"></div>
+    <canvas id="jewel-canvas" width="1080" height="1080"></canvas>
+
+    <!-- Strict max 2 type sizes per shot (86px Archivo + 52px Palatino Italic) across ALL 5 3D hero jewels! -->
+    <div id="jc-crown" class="jewel-callout" style="top:350px;">
+      <div class="jewel-title"><span style="color:var(--gold);">29</span> custom<br>3D jewels</div>
+      <div class="jewel-whisper" style="color:var(--cream);">Crown — “His Majesty the big toe.”</div>
+    </div>
+
+    <div id="jc-serpent" class="jewel-callout">
+      <div class="jewel-title" style="color:var(--gold);">Serpent</div>
+      <div class="jewel-whisper" style="color:var(--cream);">“He found better than an apple.”</div>
+    </div>
+
+    <div id="jc-trio" class="jewel-callout">
+      <div class="jewel-title" style="color:var(--gold);">Three Rubies</div>
+      <div class="jewel-whisper" style="color:var(--cream);">“One for each wish. Say please.”</div>
+    </div>
+
+    <div id="jc-coeur" class="jewel-callout">
+      <div class="jewel-title" style="color:var(--gold);">Beating Heart</div>
+      <div class="jewel-whisper" style="color:var(--cream);">“Put your ear to it. Lower.”</div>
+    </div>
+
+    <div id="jc-payal" class="jewel-callout">
+      <div class="jewel-title">Payal</div>
+      <div class="jewel-whisper">“Twenty-two bells. No secrets.”</div>
+    </div>
+  </section>
+
+  <!-- In-game real bone-rigged proof intercuts inside Act III -->
+  <section id="s3-ig1" class="scene">
+    <img id="s3-ig1-img" class="bg-plate" src="./assets/captures/ring_crown_gold.jpg" alt="">
+    <div class="scrim-band"></div>
+    <div id="s3-ig1-txt" class="proof-center-caption">Pinned to her bones.</div>
+  </section>
+
+  <section id="s3-ig2" class="scene">
+    <img id="s3-ig2-img" class="bg-plate" src="./assets/captures/ring_serpent_gold.jpg" alt="">
+    <div class="scrim-band" style="opacity:0.45;"></div>
+  </section>
+
+  <section id="s3-ig3" class="scene">
+    <img id="s3-ig3-img" class="bg-plate" src="./assets/captures/ring_heart_red.jpg" alt="">
+    <div class="scrim-band" style="opacity:0.45;"></div>
+  </section>
+
+  <section id="s3-ig4" class="scene">
+    <img id="s3-ig4-img" class="bg-plate" src="./assets/captures/bij_5_floor.jpg" alt="">
+    <div class="scrim-band"></div>
+    <div id="s3-ig4-txt" class="proof-center-caption">Walks without a flinch.</div>
+  </section>
+
+  <section id="s3-ank1" class="scene">
+    <img id="s3-ank1-img" class="bg-plate" src="./assets/captures/ank_charms_in_game.jpg" alt="">
+    <div class="scrim-band" style="opacity:0.35;"></div>
+  </section>
+
+  <section id="s3-ank2" class="scene">
+    <img id="s3-ank2-img" class="bg-plate" src="./assets/captures/ank_heart.jpg" alt="">
+    <div class="scrim-band" style="opacity:0.35;"></div>
+  </section>
+
+  <section id="s3-rule" class="scene">
+    <img id="s3-rule-img" class="bg-plate" src="./assets/captures/bij_5_floor.jpg" alt="">
+    <div class="scrim-band"></div>
+    <div id="s3-rule-wrap" class="proof-center-caption" style="top:405px;">
+      <div>Ring on <span style="color:var(--gold);">→</span> Shoes off</div>
+      <div class="rule-sub">Because floating rings in stilettos would be a crime.</div>
+    </div>
+  </section>
+
+  <!-- ==================== ACT IV — SHOT 4A & 4B: F11 DRAWER & SOFT LAMP (1798..2158) ==================== -->
+  <section id="s4-f11" class="scene">
+    <div id="s4-f11-cam" class="cam">
+      <img id="f11-vp-floor" class="bg-plate" src="./assets/captures/zoom10.jpg" alt="">
+      <img id="f11-vp-close" class="bg-plate" src="./assets/captures/zoom15.jpg" alt="">
+      <img id="f11-vp-left"  class="bg-plate" src="./assets/captures/zoom20.jpg" alt="">
+      <img id="f11-vp-dark"  class="bg-plate" src="./assets/captures/bij_3_dark.jpg" alt="">
+      <img id="f11-vp-lamp"  class="bg-plate" src="./assets/captures/bij_4_lamp.jpg" alt="">
+
+      <div id="s4-f11-callout" class="act4-callout">8 Boudoir angles · ×2 smart zoom</div>
+
+      <!-- Faithful English F11 Drawer (matching essai/captures/tiroir_en.jpg + words.luau) -->
+      <div id="f11-drawer" data-ui="captured">
+        <img class="f11-logo" src="../marque/logo.png" alt="KiFFEURS">
+        <div class="f11-tabs">
+          <span>Toes</span><span>Ankle</span><span>Rings</span><span>Hands</span><span>Looks</span>
+          <span class="f11-tab-on">Boudoir</span><span>Settings</span>
+        </div>
+        <div class="f11-preview">
+          <div class="f11-foot-box">
+            <img src="../companion/ui/photos/look_culte.jpg" alt="">
+          </div>
+          <div>
+            <div id="f11-p-title" class="f11-prev-title">Look closer</div>
+            <div id="f11-p-say" class="f11-prev-say">Six angles, down at floor level.</div>
+          </div>
+        </div>
+        <div class="f11-list">
+          <div id="f11-r-view" class="f11-row active on"><span>Look closer</span><span id="f11-v-view" class="f11-val">Floor level</span></div>
+          <div id="f11-r-zoom" class="f11-row"><span>Zoom</span><span id="f11-v-zoom" class="f11-val">×1</span></div>
+          <div id="f11-r-lamp" class="f11-row"><span>Soft lamp</span><span id="f11-v-lamp" class="f11-val">No</span></div>
+          <div class="f11-row on"><span>Barefoot</span><span class="f11-val">Yes</span></div>
+          <div class="f11-row"><span>Tap her foot</span><span class="f11-val"></span></div>
+          <div class="f11-row"><span>Surprise me</span><span class="f11-val"></span></div>
+          <div class="f11-row"><span>All as before</span><span class="f11-val"></span></div>
+        </div>
+        <div class="f11-keys">
+          <div><b>Enter</b>Pick</div>
+          <div><b>Space</b>Angle</div>
+          <div><b>Q E</b>Section</div>
+          <div><b>Backspace</b>Close</div>
+        </div>
+        <div class="f11-footbar">
+          <span class="f11-ready">READY</span>
+          <span style="color:var(--ui-ink2);">LUCIA</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ACT IV — SHOT 4C: KIFFEURS.EXE COMPANION APP (2158..2458) ==================== -->
+  <section id="s4-comp" class="scene">
+    <img class="bg-plate" src="./assets/plates/velvet_obsidian.jpg" alt="" style="filter:brightness(0.55);">
+    <div id="s4-comp-cam" class="cam">
+      <div id="comp-window" data-ui="captured">
+        <div class="comp-head">
+          <img src="../marque/logo.png" alt="KiFFEURS">
+          <div id="comp-link" class="comp-link">Lucia is ready.</div>
+          <div class="comp-pill">Always on top</div>
+        </div>
+        <div class="comp-main">
+          <div class="comp-stage">
+            <div class="comp-art">
+              <img id="comp-stage-img" src="../companion/ui/photos/look_mariee.jpg" alt="">
+            </div>
+            <div class="comp-said">
+              <h2 id="comp-stage-name">The Barefoot Bride</h2>
+              <p id="comp-stage-line">White, silver, and two vows.</p>
+            </div>
+            <div class="comp-acts">
+              <div class="comp-btn">Surprise me</div>
+              <div class="comp-btn" style="background:var(--ui-on);box-shadow:inset 0 -3px var(--ui-love);">Barefoot</div>
+              <div class="comp-btn">Tap her foot</div>
+              <div class="comp-btn">All as before</div>
+            </div>
+          </div>
+          <div class="comp-closet">
+            <div class="comp-tabs">
+              <div class="comp-tab">Toes</div>
+              <div class="comp-tab">Ankle</div>
+              <div class="comp-tab">Rings</div>
+              <div class="comp-tab">Hands</div>
+              <div class="comp-tab on">Looks</div>
+            </div>
+            <div class="comp-grid">
+              <div id="tile-culte" class="comp-tile">
+                <img src="../companion/ui/photos/look_culte.jpg" alt=""><span>Foot Cult</span>
+              </div>
+              <div class="comp-tile">
+                <img src="../companion/ui/photos/look_donjon.jpg" alt=""><span>Lady of the House</span>
+              </div>
+              <div id="tile-mariee" class="comp-tile on">
+                <img src="../companion/ui/photos/look_mariee.jpg" alt=""><span>Barefoot Bride</span>
+              </div>
+              <div class="comp-tile">
+                <img src="../companion/ui/photos/look_boudoir.jpg" alt=""><span>Boudoir</span>
+              </div>
+              <div class="comp-tile">
+                <img src="../companion/ui/photos/look_clochettes.jpg" alt=""><span>Jingle</span>
+              </div>
+              <div class="comp-tile">
+                <img src="../companion/ui/photos/look_plage.jpg" alt=""><span>Vice Beach</span>
+              </div>
+              <div class="comp-tile">
+                <img src="../companion/ui/photos/look_captive.jpg" alt=""><span>The Captive</span>
+              </div>
+              <div class="comp-tile">
+                <img src="../companion/ui/photos/look_glace.jpg" alt=""><span>Ice Queen</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="comp-foot">
+          <div class="comp-row">
+            <span class="comp-lbl">View</span>
+            <div class="comp-chips">
+              <div class="comp-chip">Game view</div>
+              <div class="comp-chip on">Floor level</div>
+              <div class="comp-chip">Close</div>
+              <div class="comp-chip">From above</div>
+              <div class="comp-chip">Heels</div>
+              <div class="comp-chip">Right hand</div>
+            </div>
+          </div>
+          <div class="comp-row">
+            <span class="comp-lbl">Photo</span>
+            <div class="comp-chips">
+              <div class="comp-chip">×1</div>
+              <div class="comp-chip">×1.5</div>
+              <div class="comp-chip on">×2</div>
+              <div class="comp-chip on">Soft lamp</div>
+              <div class="comp-chip on">DLSS 5</div>
+            </div>
+            <div id="comp-told" class="comp-told">ShutterSix 4K</div>
+            <div id="comp-shoot">Take the photo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Custom vector pointer on top layer outside camera (ui-demo.md R2.7) -->
+    <svg id="cursor" viewBox="0 0 40 40" fill="none">
+      <path d="M3 2 L3 32 L11.5 24 L17.5 36 L22.5 33.5 L16.5 21.5 L28 21.5 Z" fill="#FFFFFF" stroke="#0C0A0E" stroke-width="2.6" stroke-linejoin="round"/>
+    </svg>
+  </section>
+
+  <!-- ==================== ACT IV — SHOT 4D: 4K HERO PROOF (2458..2518) ==================== -->
+  <section id="s4-proof" class="scene">
+    <div id="s4-proof-cam" class="cam">
+      <img id="s4-proof-img" class="bg-plate" src="./assets/captures/photo_mariee.jpg" alt="">
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(12,10,14,0) 64%, rgba(12,10,14,0.82) 100%);pointer-events:none;"></div>
+      <div id="proof4k-caption">ShutterSix 4K pipe · DLSS 5 ready</div>
+    </div>
+    <div id="shutter-flash"></div>
+  </section>
+
+  <!-- ==================== ACT V — SAVE-SAFE & LIVING HERO LOCK (2518..3360) ==================== -->
+  <section id="s5" class="scene">
+    <img id="s5-velvet" class="bg-plate" src="./assets/plates/velvet_obsidian.jpg" alt="">
+    <canvas id="velvet-fx" class="full-canvas" width="1920" height="1080"></canvas>
+
+    <!-- Shot 5A: 100% save-safe -->
+    <div id="s5-a" class="trust-block">
+      <div class="mask-line"><div id="s5a-h" class="mask-inner trust-h">100% save-safe</div></div>
+      <div class="mask-line"><div id="s5a-p" class="mask-inner trust-p">Zero .sav writes. Zero memory patching. Reapplies in 0.8s.</div></div>
+    </div>
+
+    <!-- Shot 5B: Respects the story -->
+    <div id="s5-b" class="trust-block">
+      <div class="mask-line"><div id="s5b-h" class="mask-inner trust-h">Respects the story.</div></div>
+      <div class="mask-line"><div id="s5b-p" class="mask-inner trust-p">Never touches the court ankle monitor. “All as before” in one click.</div></div>
+    </div>
+
+    <!-- Shot 5C: The Velvet Convergence -->
+    <div id="s5-c" style="position:absolute;inset:0;">
+      <div id="converge-core">
+        <img id="converge-img" src="./assets/plates/lacquer_crimson_macro.jpg" alt="">
+      </div>
+    </div>
+
+    <!-- Shot 5D: Official KiFFEURS Living Hero Lock -->
+    <div id="final-lockup">
+      <img id="final-logo-img" src="../marque/logo.png" alt="KiFFEURS">
+      <div class="mask-line"><div id="final-meta" class="mask-inner">Open source · Offline single-player · Zero judgment</div></div>
+      <div class="mask-line"><div id="final-whisper" class="mask-inner">For the enjoyers.</div></div>
+    </div>
+    <!-- Foreground crisp specular glint gliding DIRECTLY over the wet red i-dot at (918, 409) -->
+    <canvas id="lockup-glint" width="1920" height="1080"></canvas>
+  </section>
+
+</div>
+
+<script src="./runtime/vendor/gsap.min.js"></script>
+<script src="./runtime/motion.js"></script>
+<script>
+/* ============================================================================
+ * KiFFEURS — Official International Launch Film (1920x1080 @ 60 fps CFR, 56.00s)
+ * Beat-locked strictly to d:\Kiffeur\launch-film\audio\beat_map.json (0f delta).
+ * 100% pure function of frame f (zero Math.random, zero Date, zero rAF loops).
+ * ============================================================================ */
+const FPS = 60;
+const DURATION = 56.0;
+const TOTAL_FRAMES = 3360;
+
+const M = Motion.film({ fps: FPS, duration: DURATION, width: 1920, height: 1080, clock: 'smooth' });
+
+// Verified 0f-delta transient frame landmarks from audio/beat_map.json (EVERY cut locked to exact 30*k - 2 beats!)
+const T = {
+  START:      0,
+  DEF3:       193,
+  DROP:       358,
+  GROOVE:     478,
+  BUILD2:     598,
+  NUM1:       718,
+  NUM2:       778,
+  NUM3:       838,
+  SW1:        898,
+  SW2:        958,
+  SW3:        988,
+  SW4:        1018,
+  MACRO:      1078,
+  IG_CROWN:   1168,
+  SERPENT:    1198,
+  TRIO:       1258,
+  COEUR:      1318,
+  IG_SERP:    1378,
+  IG_HEART:   1438,
+  IG_FLOOR:   1498,
+  PAYAL:      1558,
+  ANK1:       1678,
+  ANK2:       1708,
+  RULE:       1738,
+  PEAK:       1798,
+  F11_CLOSE:  1858,
+  F11_LEFT:   1888,
+  F11_DARK:   1918,
+  LAMP_ON:    1978,
+  COMPANION:  2158,
+  SHUTTER:    2458,
+  VELVET:     2518,
+  STORY:      2728, // 30*91 - 2 = 45.47s (balanced 3.50s / 3.50s rhythm; eliminates 3.15s static-ish stretch!)
+  CONVERGE:   2938,
+  CHORD:      3118,
+  FINAL_HIT:  3298,
+  END:        3360,
+};
+
+// ---------------- Preload all 438 real Blender Cycles OptiX 60fps PNG frames ----------------
+const JEWEL_SPECS = [
+  { id: 'couronne', count: 96,  start: T.MACRO,   end: T.IG_CROWN },
+  { id: 'serpent',  count: 84,  start: T.SERPENT, end: T.TRIO     },
+  { id: 'trio',     count: 72,  start: T.TRIO,    end: T.COEUR    },
+  { id: 'coeur',    count: 72,  start: T.COEUR,   end: T.IG_SERP  },
+  { id: 'payal',    count: 114, start: T.PAYAL,   end: T.ANK1     },
+];
+const JEWEL_IMGS = {};
+
+function preloadJewels() {
+  const jobs = [];
+  for (const sp of JEWEL_SPECS) {
+    JEWEL_IMGS[sp.id] = new Array(sp.count);
+    for (let i = 0; i < sp.count; i++) {
+      const idx = i;
+      const src = `./assets/jewels/${sp.id}/f${String(idx).padStart(4, '0')}.png`;
+      jobs.push(() => new Promise(res => {
+        const im = new Image();
+        im.onload = () => { JEWEL_IMGS[sp.id][idx] = im; res(); };
+        im.onerror = () => res();
+        im.src = src;
+      }));
+    }
+  }
+  const workers = Array.from({ length: 20 }, async () => {
+    while (jobs.length) await jobs.shift()();
+  });
+  return Promise.all(workers);
+}
+
+// Deterministic seeded PRNG for subtle sunlit dust particles
+function makeRng(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const dustRng = makeRng(20261227);
+const DUST = Array.from({ length: 54 }, () => ({
+  x0: dustRng() * 1920,
+  y0: dustRng() * 1080,
+  vx: (dustRng() - 0.35) * 0.55,
+  vy: -0.22 - dustRng() * 0.42,
+  r: 1.0 + dustRng() * 2.4,
+  a: 0.12 + dustRng() * 0.28,
+  ph: dustRng() * Math.PI * 2,
+  gold: dustRng() < 0.65,
+}));
+
+const dustCv = document.getElementById('dust-canvas');
+const dustCtx = dustCv.getContext('2d', { willReadFrequently: true });
+const rippleCv = document.getElementById('s1b-ripple');
+const rippleCtx = rippleCv.getContext('2d', { willReadFrequently: true });
+const jewelCv = document.getElementById('jewel-canvas');
+const jewelCtx = jewelCv.getContext('2d');
+const velvetCv = document.getElementById('velvet-fx');
+const velvetCtx = velvetCv.getContext('2d', { willReadFrequently: true });
+const glintCv = document.getElementById('lockup-glint');
+const glintCtx = glintCv.getContext('2d', { willReadFrequently: true });
+
+const f11Refs = {
+  pTitle: document.getElementById('f11-p-title'),
+  pSay:   document.getElementById('f11-p-say'),
+  rView:  document.getElementById('f11-r-view'),
+  vView:  document.getElementById('f11-v-view'),
+  rZoom:  document.getElementById('f11-r-zoom'),
+  vZoom:  document.getElementById('f11-v-zoom'),
+  rLamp:  document.getElementById('f11-r-lamp'),
+  vLamp:  document.getElementById('f11-v-lamp'),
+};
+const compRefs = {
+  link:      document.getElementById('comp-link'),
+  stageImg:  document.getElementById('comp-stage-img'),
+  stageName: document.getElementById('comp-stage-name'),
+  stageLine: document.getElementById('comp-stage-line'),
+  tileCulte: document.getElementById('tile-culte'),
+  tileMarie: document.getElementById('tile-mariee'),
+  told:      document.getElementById('comp-told'),
+};
+
+// ---------------- Pure Frame-Driven Renderers (100% Stateless for Bit-Identical Seek) ----------------
+function drawCustomFrame(fr) {
+  if (window.__mdSnap === false) return;
+  const f = Math.max(0, Math.min(TOTAL_FRAMES, Math.floor(fr + 1e-6)));
+
+  // 1) Act I atmospheric velvet raking light, floating sunlit dust, AND clean specular drop streak (f 344..358)
+  dustCtx.clearRect(0, 0, 1920, 1080);
+  if (f <= T.DROP + 2) {
+    const u = f / T.DROP;
+    const breath = 0.5 + 0.5 * Math.sin(u * Math.PI * 3.0);
+    const gx = 380 + 340 * Math.sin(u * Math.PI * 1.3);
+    const gy = 250 + 130 * Math.cos(u * Math.PI * 1.5);
+    const g = dustCtx.createRadialGradient(gx, gy, 40, gx, gy, 1020);
+    g.addColorStop(0, `rgba(217, 166, 46, ${(0.15 + 0.08 * breath).toFixed(4)})`);
+    g.addColorStop(0.5, `rgba(179, 20, 30, ${(0.06 + 0.04 * breath).toFixed(4)})`);
+    g.addColorStop(1, 'rgba(12, 10, 14, 0)');
+    dustCtx.fillStyle = g;
+    dustCtx.fillRect(0, 0, 1920, 1080);
+
+    for (let i = 0; i < DUST.length; i++) {
+      const p = DUST[i];
+      const x = ((p.x0 + p.vx * f) % 1920 + 1920) % 1920;
+      const y = ((p.y0 + p.vy * f) % 1080 + 1080) % 1080;
+      const tw = 0.55 + 0.45 * Math.sin(p.ph + f * 0.045);
+      dustCtx.fillStyle = p.gold
+        ? `rgba(235, 202, 128, ${(p.a * tw).toFixed(3)})`
+        : `rgba(239, 236, 230, ${(p.a * 0.72 * tw).toFixed(3)})`;
+      dustCtx.beginPath();
+      dustCtx.arc(x, y, p.r, 0, Math.PI * 2);
+      dustCtx.fill();
+    }
+
+    // Sleek glossy crimson lacquer specular teardrop streaking cleanly onto exact i-dot X (711.6px) ONLY after dict exits!
+    if (f >= 344 && f <= T.DROP) {
+      const du = (f - 344) / (T.DROP - 344);
+      const accel = du * du * du;
+      const dy = -110 + 539.4 * accel; // hits y=429.4px at T_DROP!
+      const dx = 711.6;
+      // Elongated optical streak + wet glossy teardrop head
+      const sg = dustCtx.createLinearGradient(dx, dy - 180, dx, dy + 22);
+      sg.addColorStop(0, 'rgba(179, 20, 30, 0)');
+      sg.addColorStop(0.55, 'rgba(179, 20, 30, 0.55)');
+      sg.addColorStop(0.88, 'rgba(224, 36, 94, 0.95)');
+      sg.addColorStop(1, 'rgba(255, 224, 228, 0.98)');
+      dustCtx.save();
+      dustCtx.beginPath();
+      dustCtx.moveTo(dx, dy - 180);
+      dustCtx.quadraticCurveTo(dx + 14, dy - 20, dx + 13, dy + 2);
+      dustCtx.arc(dx, dy + 2, 13, 0, Math.PI, false);
+      dustCtx.quadraticCurveTo(dx - 14, dy - 20, dx, dy - 180);
+      dustCtx.fillStyle = sg;
+      dustCtx.fill();
+      dustCtx.restore();
+    }
+  }
+
+  // 1B) Crisp radial wet crimson specular impact bloom radiating directly off the i-dot (711.6px, 429.4px) at T_DROP!
+  rippleCtx.clearRect(0, 0, 1920, 1080);
+  if (f >= T.DROP && f <= T.DROP + 28) {
+    const u = (f - T.DROP) / 28;
+    const ease = 1 - Math.pow(1 - u, 3);
+    const rad = 22 + 340 * ease;
+    const a = (1 - u) * (1 - u) * 0.85;
+    const rg = rippleCtx.createRadialGradient(711.6, 429.4, Math.max(2, rad * 0.15), 711.6, 429.4, rad);
+    rg.addColorStop(0, `rgba(255, 232, 228, ${(a * 0.95).toFixed(4)})`);
+    rg.addColorStop(0.32, `rgba(218, 28, 52, ${(a * 0.72).toFixed(4)})`);
+    rg.addColorStop(0.75, `rgba(217, 166, 46, ${(a * 0.25).toFixed(4)})`);
+    rg.addColorStop(1, 'rgba(179, 20, 30, 0)');
+    rippleCtx.fillStyle = rg;
+    rippleCtx.fillRect(711.6 - rad - 10, 429.4 - rad - 10, rad * 2 + 20, rad * 2 + 20);
+  }
+
+  // 2) Act III real 60fps Blender Cycles OptiX transparent jewel turntable renderer
+  jewelCtx.clearRect(0, 0, 1080, 1080);
+  if (f >= T.MACRO && f < T.ANK1) {
+    for (const sp of JEWEL_SPECS) {
+      if (f >= sp.start && f < sp.end) {
+        const localF = f - sp.start;
+        const span = Math.max(1, sp.end - sp.start - 1);
+        const idx = Math.min(sp.count - 1, Math.round((localF / span) * (sp.count - 1)));
+        const im = JEWEL_IMGS[sp.id] && JEWEL_IMGS[sp.id][idx];
+        if (im) jewelCtx.drawImage(im, 0, 0, 1080, 1080);
+        break;
+      }
+    }
+  }
+
+  // 3) Act IV F11 Drawer stepped state (ALWAYS computed purely from f -> 0 selfTest mismatches!)
+  {
+    const isLamp = f >= T.LAMP_ON;
+    const isLampFocus = f >= T.F11_DARK;
+    const isZoom2 = f >= T.F11_LEFT;
+    const isZoom15 = f >= T.F11_CLOSE && !isZoom2;
+    f11Refs.vView.textContent = f < T.F11_CLOSE ? 'Floor level' : (f < T.F11_LEFT ? 'Close' : (f < T.F11_DARK ? 'Single foot' : 'Close'));
+    f11Refs.vZoom.textContent = isZoom2 ? '×2' : (isZoom15 ? '×1.5' : '×1');
+    f11Refs.vLamp.textContent = isLamp ? 'Yes' : 'No';
+    f11Refs.rView.className = 'f11-row on' + (!isLampFocus && f < T.F11_CLOSE ? ' active' : '');
+    f11Refs.rZoom.className = 'f11-row' + (isZoom15 || isZoom2 ? ' on' : '') + (!isLampFocus && f >= T.F11_CLOSE ? ' active' : '');
+    f11Refs.rLamp.className = 'f11-row' + (isLamp ? ' on' : '') + (isLampFocus ? ' active' : '');
+    if (isLampFocus) {
+      f11Refs.pTitle.textContent = 'Soft lamp';
+      f11Refs.pSay.textContent = 'For the close view. It turns her golden.';
+    } else if (f >= T.F11_CLOSE) {
+      f11Refs.pTitle.textContent = 'Zoom';
+      f11Refs.pSay.textContent = 'Closer. And closer.';
+    } else {
+      f11Refs.pTitle.textContent = 'Look closer';
+      f11Refs.pSay.textContent = 'Six angles, down at floor level.';
+    }
+  }
+
+  // 4) Act IV Kiffeurs.exe Companion stepped state (authentic words.js English strings!)
+  {
+    const picked = f >= 2276;
+    const syncing = f >= 2276 && f < 2318;
+    const shooting = f >= 2452;
+    compRefs.tileCulte.className = 'comp-tile' + (picked ? ' on' : '');
+    compRefs.tileMarie.className = 'comp-tile' + (!picked ? ' on' : '');
+    const wantImg = picked ? '../companion/ui/photos/look_culte.jpg' : '../companion/ui/photos/look_mariee.jpg';
+    if (compRefs.stageImg.getAttribute('src') !== wantImg) compRefs.stageImg.setAttribute('src', wantImg);
+    compRefs.stageName.textContent = picked ? 'Foot Cult' : 'The Barefoot Bride';
+    compRefs.stageLine.textContent = picked ? 'Red, chain, knees.' : 'White, silver, and two vows.';
+    compRefs.link.textContent = syncing ? "She's getting ready." : 'Lucia is ready.';
+    compRefs.told.textContent = shooting ? 'Hold still' : 'ShutterSix 4K';
+  }
+
+  // 5) Act V Living Velvet Raking Light (background) + Foreground Crisp Specular Gleam ON TOP of exact red i-dot!
+  velvetCtx.clearRect(0, 0, 1920, 1080);
+  glintCtx.clearRect(0, 0, 1920, 1080);
+  if (f >= T.VELVET) {
+    const df = f - T.VELVET;
+    if (f < T.CHORD) {
+      // Dynamic warm champagne-gold raking light beam sweeping steadily across velvet folds (kills 3.15s static-ish!)
+      const u = df / (T.CHORD - T.VELVET);
+      const lx = 180 + 1560 * u;
+      const ly = 540 + 160 * Math.sin(u * Math.PI * 2.5);
+      const rad = f >= T.CONVERGE ? (960 - 380 * ((f - T.CONVERGE) / (T.CHORD - T.CONVERGE))) : 980;
+      const pulse = 0.24 + 0.08 * Math.sin(df * 0.065);
+      const g = velvetCtx.createRadialGradient(lx, ly, 30, lx, ly, rad);
+      g.addColorStop(0, `rgba(228, 178, 68, ${pulse.toFixed(4)})`);
+      g.addColorStop(0.45, `rgba(179, 20, 30, ${(pulse * 0.42).toFixed(4)})`);
+      g.addColorStop(1, 'rgba(12, 10, 14, 0)');
+      velvetCtx.fillStyle = g;
+      velvetCtx.fillRect(0, 0, 1920, 1080);
+
+      // Subtle oblique warm studio silk-sheen ribbon gliding across the velvet
+      const sx = -260 + 2440 * ((df % 210) / 210);
+      const sg = velvetCtx.createLinearGradient(sx - 260, 0, sx + 260, 1080);
+      sg.addColorStop(0, 'rgba(217, 166, 46, 0)');
+      sg.addColorStop(0.5, 'rgba(217, 166, 46, 0.09)');
+      sg.addColorStop(1, 'rgba(217, 166, 46, 0)');
+      velvetCtx.fillStyle = sg;
+      velvetCtx.fillRect(0, 0, 1920, 1080);
+    } else {
+      // Shot 5D: Subtle living obsidian-velvet rim light behind lockup (NO giant blurry pink halo behind KiFF!)
+      const sweepEnd = 3312;
+      const uSweep = Math.min(1, (f - T.CHORD) / (sweepEnd - T.CHORD));
+      const uTail = Math.max(0, (f - sweepEnd) / (T.END - sweepEnd));
+      const breath = 0.5 + 0.5 * Math.sin((f - T.CHORD) * 0.085);
+      const peakPulse = Math.exp(-Math.pow((f - T.FINAL_HIT) / 14.0, 2)) * 0.20;
+
+      // Sweeping warm champagne studio key travelling gently across the obsidian velvet folds
+      const sx = 120 + 1680 * uSweep;
+      const sy = 260 + 420 * Math.sin(uSweep * Math.PI * 1.1);
+      const g1 = velvetCtx.createRadialGradient(sx, sy, 30, sx, sy, 880);
+      const alpha1 = (0.34 + peakPulse - 0.18 * uTail) * (0.94 + 0.06 * breath);
+      g1.addColorStop(0, `rgba(235, 188, 86, ${alpha1.toFixed(4)})`);
+      g1.addColorStop(0.45, `rgba(179, 20, 30, ${(alpha1 * 0.32).toFixed(4)})`);
+      g1.addColorStop(1, 'rgba(12, 10, 14, 0)');
+      velvetCtx.fillStyle = g1;
+      velvetCtx.fillRect(0, 0, 1920, 1080);
+
+      // FOREGROUND crisp specular highlight clipped DIRECTLY onto the wet red fingernail dot of logo.png!
+      // Exact measured red i-dot center at settled 650px logo.png: (917.8px, 410.3px), dot size ~18x22px!
+      if (f >= T.CHORD + 20) {
+        const gu = Math.min(1, (f - (T.CHORD + 20)) / (sweepEnd - (T.CHORD + 20)));
+        const dotX = 917.8;
+        const dotY = 410.3;
+        const glintPass = Math.sin(gu * Math.PI);
+        const glintStr = (0.28 + 0.65 * glintPass + peakPulse * 0.9) * (1 - 0.55 * uTail);
+        glintCtx.save();
+        // Clip tightly to the glossy fingernail silhouette on the 'i'
+        glintCtx.beginPath();
+        glintCtx.ellipse(dotX, dotY, 10.5, 13.5, 0, 0, Math.PI * 2);
+        glintCtx.clip();
+        // Diagonal razor-sharp studio specular sweep across the curved red lacquer nail
+        const offset = -24 + 48 * gu;
+        const lg = glintCtx.createLinearGradient(dotX + offset - 10, dotY - 14, dotX + offset + 10, dotY + 14);
+        lg.addColorStop(0, 'rgba(255, 250, 240, 0)');
+        lg.addColorStop(0.46, `rgba(255, 248, 232, ${Math.min(0.95, glintStr).toFixed(3)})`);
+        lg.addColorStop(0.54, `rgba(255, 215, 160, ${Math.min(0.85, glintStr * 0.85).toFixed(3)})`);
+        lg.addColorStop(1, 'rgba(255, 240, 220, 0)');
+        glintCtx.fillStyle = lg;
+        glintCtx.fillRect(dotX - 18, dotY - 18, 36, 36);
+        glintCtx.restore();
+
+        // Tiny pin-point star sparkle crest on the upper-left curve of the wet nail (subtle, 26px max radius)
+        const spA = (0.14 + 0.42 * glintPass + peakPulse * 0.65) * (1 - 0.6 * uTail);
+        const sg2 = glintCtx.createRadialGradient(dotX - 2, dotY - 4, 0.5, dotX - 2, dotY - 4, 24);
+        sg2.addColorStop(0, `rgba(255, 250, 242, ${Math.min(0.85, spA).toFixed(3)})`);
+        sg2.addColorStop(0.4, `rgba(255, 198, 128, ${(spA * 0.45).toFixed(3)})`);
+        sg2.addColorStop(1, 'rgba(224, 36, 94, 0)');
+        glintCtx.fillStyle = sg2;
+        glintCtx.fillRect(dotX - 28, dotY - 28, 56, 56);
+      }
+    }
+    for (let i = 0; i < 34; i++) {
+      const p = DUST[i];
+      const x = ((p.x0 + p.vx * f * 0.85) % 1920 + 1920) % 1920;
+      const y = ((p.y0 + p.vy * f * 0.75) % 1080 + 1080) % 1080;
+      const tw = 0.5 + 0.5 * Math.sin(p.ph + f * 0.045);
+      velvetCtx.fillStyle = `rgba(228, 194, 122, ${(p.a * 0.68 * tw).toFixed(3)})`;
+      velvetCtx.beginPath();
+      velvetCtx.arc(x, y, p.r * 0.9, 0, Math.PI * 2);
+      velvetCtx.fill();
+    }
+  }
+}
+
+const customClock = { _f: 0 };
+Object.defineProperty(customClock, 'f', {
+  get() { return this._f; },
+  set(v) { this._f = v; drawCustomFrame(v); }
+});
+M.tl.fromTo(customClock, { f: 0 }, { f: TOTAL_FRAMES, duration: DURATION, ease: 'none', immediateRender: false, lazy: false }, 0);
+
+// ============================================================================
+// SCENE VISIBILITY & MASTER BEAT-LOCKED TIMELINE (All 60fps timings scaled x2!)
+// ============================================================================
+const ALL_SCENES = [
+  '#s1a', '#s1b',
+  '#s2a', '#s2b', '#s2c1', '#s2c2', '#s2c3', '#s2d',
+  '#s3-bench', '#s3-ig1', '#s3-ig2', '#s3-ig3', '#s3-ig4', '#s3-ank1', '#s3-ank2', '#s3-rule',
+  '#s4-f11', '#s4-comp', '#s4-proof', '#s5'
+];
+M.cut(0, { hide: ALL_SCENES.slice(1), show: ['#s1a'], label: 'Act I: Dictionary Wink' });
+
+// ---------- ACT I, SHOT 1A (0..358) ----------
+M.drift('#s1a-bg', { prop: 'scale', from: 1.06, to: 1.15, start: 0, end: T.DROP });
+M.drift('#s1a-bg', { prop: 'x', from: -18, to: 26, start: 0, end: T.DROP });
+
+M.kf('#d-head', 'y', [[0, 118], [26, 0, 'softLand']]);
+M.kf('#d-def1', 'y', [[44, 88], [68, 0, 'softLand']]);
+M.kf('#d-def2', 'y', [[102, 88], [126, 0, 'softLand']]);
+M.kf('#d-def1', 'opacity', [[0, 1], [T.DEF3, 1], [T.DEF3 + 18, 0.34, 'softInOut']]);
+M.kf('#d-def2', 'opacity', [[0, 1], [T.DEF3, 1], [T.DEF3 + 18, 0.34, 'softInOut']]);
+M.kf('#d-def3', 'y', [[0, 96], [T.DEF3, 96], [T.DEF3 + 26, 0, 'softLand']]);
+M.kf('#d-def3', 'opacity', [[0, 0], [T.DEF3, 0], [T.DEF3 + 10, 1, 'cruise']]);
+// Clean exit BEFORE drop streak reaches center (f 334..350) so drop never collides awkwardly with 'kif·feur'!
+M.kf('#s1a-dict', 'y', [[0, 6], [334, -16, 'cruise'], [352, -78, 'accelExit']]);
+M.kf('#s1a-dict', 'scale', [[0, 1], [334, 1.02, 'cruise'], [352, 0.90, 'accelExit']]);
+M.kf('#s1a-dict', 'opacity', [[0, 1], [336, 1], [350, 0, 'gentleIn']]);
+
+// ---------- ACT I, SHOT 1B (358..478) — THE DROP & EXACT i-DOT DIVE ----------
+M.cut(T.DROP, { hide: ['#s1a'], show: ['#s1b'], label: 'Act I Drop: KiFFEURS' });
+// Scale >= 1.38 on lacquer_crimson_macro.jpg guarantees ZERO black corners!
+M.kf('#s1b-lacquer-bg', 'scale', [[T.DROP, 1.62], [T.DROP + 28, 1.40, 'snapSettle'], [460, 1.46, 'cruise']]);
+M.kf('#s1b-lacquer-bg', 'opacity', [[T.DROP, 0.92], [T.DROP + 36, 0.38, 'softLand']]);
+M.kf('#s1b-mot', 'scale', [[T.DROP, 2.45], [T.DROP + 24, 1.0, 'snapSettle'], [458, 0.98, 'cruise']]);
+M.kf('#s1b-sub', 'y', [[T.DROP, 76], [T.DROP + 14, 76], [T.DROP + 38, 0, 'softLand']]);
+M.kf('#s1b-sub', 'opacity', [[T.DROP, 0], [T.DROP + 14, 0], [T.DROP + 26, 1, 'cruise']]);
+
+// Shot Handoff (f 460..478): Camera dives straight INTO exact measured red i-dot (711.6px, 429.4px)!
+M.camera('#s1b-cam', [
+  [T.DROP,   { scale: 1.0 }],
+  [460,      { scale: 1.02 }, 'cruise'],
+  [T.GROOVE, { scale: 26.0 }, 'crashOut'],
+], { origin: '711.6px 429.4px' });
+// Seamless full-bleed crimson lacquer flood OUTSIDE #s1b-cam, matching #s2a-curtain pixel-for-pixel at f 477->478!
+M.kf('#s1b-flood-wrap', 'opacity', [[T.DROP, 0], [469, 0], [476, 1, 'gentleIn']]);
+
+// ---------- ACT II, SHOT 2A (478..598) — SOMEONE WAS GOING TO BUILD IT ----------
+M.cut(T.GROOVE, { hide: ['#s1b'], show: ['#s2a'], label: 'Act II: Real Engineering' });
+M.kf('#s2a-curtain', 'y', [[T.GROOVE, 0], [T.GROOVE + 14, -1120, 'whip']]);
+M.drift('#s2a-bg', { prop: 'scale', from: 1.04, to: 1.13, start: T.GROOVE, end: T.BUILD2 });
+M.words('#s2a-line', { at: T.GROOVE + 6, mech: 'rise', dist: 48, gaps: [4, 4, 4, 4, 6], frames: 16, ease: 'softLand' });
+M.kf('#s2a-line', 'scale', [[T.GROOVE, 1], [T.BUILD2 - 14, 1.02, 'cruise'], [T.BUILD2, 1.10, 'accelExit']]);
+
+// ---------- ACT II, SHOT 2B (598..718) — WE DECIDED IT DESERVED REAL ENGINEERING ----------
+M.cut(T.BUILD2, { hide: ['#s2a'], show: ['#s2b'], label: 'Act II: Deserved Real Engineering' });
+M.drift('#s2b-bg', { prop: 'scale', from: 1.13, to: 1.04, start: T.BUILD2, end: T.NUM1 });
+M.words('#s2b-l1', { at: T.BUILD2 + 2, mech: 'rise', dist: 46, gaps: [4, 4, 5], frames: 16, ease: 'softLand' });
+M.words('#s2b-l2', { at: T.BUILD2 + 20, mech: 'rise', dist: 56, gaps: [6], frames: 18, ease: 'snapSettle' });
+M.kf('#s2b-l2', 'scale', [[T.BUILD2 + 20, 1], [T.NUM1 - 12, 1.03, 'cruise'], [T.NUM1, 1.12, 'accelExit']]);
+
+// ---------- ACT II, SHOT 2C (718..898) — RHYTHMIC NUMBER PUNCHES ----------
+M.cut(T.NUM1, { hide: ['#s2b'], show: ['#s2c1'], label: '20 Toe Polishes' });
+M.drift('#s2c1-bg', { prop: 'scale', from: 1.04, to: 1.14, start: T.NUM1, end: T.NUM2 });
+M.kf('#n20-fig',  'scale', [[T.NUM1, 1.38], [T.NUM1 + 18, 1.0, 'snapSettle'], [T.NUM2, 1.05, 'cruise']]);
+M.kf('#n20-unit', 'y',     [[T.NUM1, 46],   [T.NUM1 + 20, 0, 'softLand']]);
+
+M.cut(T.NUM2, { hide: ['#s2c1'], show: ['#s2c2'], label: '34 Manicures' });
+M.drift('#s2c2-bg', { prop: 'scale', from: 1.14, to: 1.04, start: T.NUM2, end: T.NUM3 });
+M.kf('#n34-fig',  'scale', [[T.NUM2, 1.38], [T.NUM2 + 18, 1.0, 'snapSettle'], [T.NUM3, 1.05, 'cruise']]);
+M.kf('#n34-unit', 'y',     [[T.NUM2, 46],   [T.NUM2 + 20, 0, 'softLand']]);
+
+M.cut(T.NUM3, { hide: ['#s2c2'], show: ['#s2c3'], label: '13 Signature Looks' });
+M.drift('#s2c3-bg', { prop: 'scale', from: 1.04, to: 1.14, start: T.NUM3, end: T.SW1 });
+M.kf('#n13-fig',  'scale', [[T.NUM3, 1.38], [T.NUM3 + 18, 1.0, 'snapSettle'], [T.SW1 - 12, 1.04, 'cruise'], [T.SW1, 1.18, 'accelExit']]);
+M.kf('#n13-unit', 'y',     [[T.NUM3, 46],   [T.NUM3 + 20, 0, 'softLand']]);
+
+// ---------- ACT II, SHOT 2D (898..1078) — 4 SEAMLESS GLOSSY LACQUER RIB-SWATCHES ----------
+M.cut(T.SW1, { hide: ['#s2c3', '#sw2', '#sw3', '#sw4'], show: ['#s2d', '#sw1'], label: 'Swatch: Worship Red' });
+M.kf('#sw1-rib',  'x',     [[T.SW1, -780], [T.SW1 + 14, 0, 'whip'], [T.SW2, 24, 'cruise']]);
+M.kf('#sw1-ph',   'scale', [[T.SW1, 1.16], [T.SW2, 1.08, 'cruise']]);
+M.kf('#sw1-copy', 'x',     [[T.SW1, 120],  [T.SW1 + 18, 0, 'softLand'], [T.SW2, -18, 'cruise']]);
+
+M.cut(T.SW2, { hide: ['#sw1'], show: ['#sw2'], label: 'Swatch: Latex Black' });
+M.kf('#sw2-rib',  'x',     [[T.SW2, -780], [T.SW2 + 14, 0, 'whip'], [T.SW3, 24, 'cruise']]);
+M.kf('#sw2-ph',   'scale', [[T.SW2, 1.08], [T.SW3, 1.16, 'cruise']]);
+M.kf('#sw2-copy', 'x',     [[T.SW2, 120],  [T.SW2 + 18, 0, 'softLand'], [T.SW3, -18, 'cruise']]);
+
+M.cut(T.SW3, { hide: ['#sw2'], show: ['#sw3'], label: 'Swatch: Pink Confession' });
+M.kf('#sw3-rib',  'x',     [[T.SW3, -780], [T.SW3 + 14, 0, 'whip'], [T.SW4, 24, 'cruise']]);
+M.kf('#sw3-ph',   'scale', [[T.SW3, 1.16], [T.SW4, 1.08, 'cruise']]);
+M.kf('#sw3-copy', 'x',     [[T.SW3, 120],  [T.SW3 + 18, 0, 'softLand'], [T.SW4, -18, 'cruise']]);
+
+M.cut(T.SW4, { hide: ['#sw3'], show: ['#sw4'], label: 'Swatch: Fetish Gold' });
+M.kf('#sw4-rib',  'x',     [[T.SW4, -780], [T.SW4 + 14, 0, 'whip'], [T.MACRO, 40, 'cruise']]);
+M.kf('#sw4-ph',   'scale', [[T.SW4, 1.08], [T.MACRO, 1.16, 'cruise']]);
+M.kf('#sw4-copy', 'x',     [[T.SW4, 120],  [T.SW4 + 18, 0, 'softLand'], [T.MACRO - 16, -22, 'cruise']]);
+// Full-frame golden-beveled obsidian curtain wipes cleanly left-to-right into Act III Crown at T_MACRO (f 1078)!
+M.kf('#gold-bevel-wipe', 'x', [[T.SW4, 0], [T.MACRO - 16, 0], [T.MACRO, 2450, 'crashOut']]);
+
+// ---------- ACT III (1078..1798) — THE JEWELER'S BENCH: 29 REAL BLENDER 3D MODELS ----------
+M.cut(T.MACRO, {
+  hide: ['#s2d', '#jc-serpent', '#jc-trio', '#jc-coeur', '#jc-payal'],
+  show: ['#s3-bench', '#jc-crown'],
+  label: 'Act III: 3D Crown'
+});
+M.drift('#s3-velvet', { prop: 'scale', from: 1.04, to: 1.15, start: T.MACRO, end: T.ANK1 });
+M.kf('#jewel-canvas', 'scale', [
+  [T.MACRO, 1.24], [T.MACRO + 22, 1.0, 'snapSettle'], [T.IG_CROWN, 1.06, 'cruise'],
+  [T.SERPENT, 1.18], [T.SERPENT + 18, 1.0, 'softLand'], [T.TRIO, 1.06, 'cruise'],
+  [T.TRIO, 1.18], [T.TRIO + 18, 1.0, 'softLand'], [T.COEUR, 1.06, 'cruise'],
+  [T.COEUR, 1.18], [T.COEUR + 18, 1.0, 'softLand'], [T.IG_SERP, 1.06, 'cruise'],
+  [T.PAYAL, 1.20], [T.PAYAL + 22, 1.0, 'snapSettle'], [T.ANK1, 1.08, 'cruise'],
+]);
+M.kf('#jc-crown', 'y', [[T.MACRO, 54], [T.MACRO + 24, 0, 'softLand']]);
+
+M.cut(T.IG_CROWN, { hide: ['#s3-bench'], show: ['#s3-ig1'], label: 'Proof: Pinned to Her Bones' });
+M.drift('#s3-ig1-img', { prop: 'scale', from: 1.04, to: 1.14, start: T.IG_CROWN, end: T.SERPENT });
+M.kf('#s3-ig1-txt', 'scale', [[T.IG_CROWN, 1.14], [T.IG_CROWN + 16, 1.0, 'softLand']]);
+
+M.cut(T.SERPENT, { hide: ['#s3-ig1', '#jc-crown'], show: ['#s3-bench', '#jc-serpent'], label: '3D Serpent' });
+M.kf('#jc-serpent', 'y', [[T.SERPENT, 48], [T.SERPENT + 20, 0, 'softLand']]);
+
+M.cut(T.TRIO, { hide: ['#jc-serpent'], show: ['#jc-trio'], label: '3D Three Rubies' });
+M.kf('#jc-trio', 'y', [[T.TRIO, 48], [T.TRIO + 20, 0, 'softLand']]);
+
+M.cut(T.COEUR, { hide: ['#jc-trio'], show: ['#jc-coeur'], label: '3D Beating Heart' });
+M.kf('#jc-coeur', 'y', [[T.COEUR, 48], [T.COEUR + 20, 0, 'softLand']]);
+
+M.cut(T.IG_SERP, { hide: ['#s3-bench'], show: ['#s3-ig2'], label: 'In-Game: Gold Serpent' });
+M.drift('#s3-ig2-img', { prop: 'scale', from: 1.04, to: 1.14, start: T.IG_SERP, end: T.IG_HEART });
+
+M.cut(T.IG_HEART, { hide: ['#s3-ig2'], show: ['#s3-ig3'], label: 'In-Game: Beating Heart' });
+M.drift('#s3-ig3-img', { prop: 'scale', from: 1.14, to: 1.04, start: T.IG_HEART, end: T.IG_FLOOR });
+
+M.cut(T.IG_FLOOR, { hide: ['#s3-ig3'], show: ['#s3-ig4'], label: 'Walks Without a Flinch' });
+M.drift('#s3-ig4-img', { prop: 'scale', from: 1.04, to: 1.12, start: T.IG_FLOOR, end: T.PAYAL });
+M.kf('#s3-ig4-txt', 'y', [[T.IG_FLOOR, 44], [T.IG_FLOOR + 18, 0, 'softLand']]);
+
+M.cut(T.PAYAL, { hide: ['#s3-ig4', '#jc-coeur'], show: ['#s3-bench', '#jc-payal'], label: '3D 22-Bell Payal' });
+M.kf('#jc-payal', 'y', [[T.PAYAL, 54], [T.PAYAL + 22, 0, 'softLand']]);
+
+M.cut(T.ANK1, { hide: ['#s3-bench'], show: ['#s3-ank1'], label: 'In-Game: Gold Charms Anklet' });
+M.drift('#s3-ank1-img', { prop: 'scale', from: 1.05, to: 1.14, start: T.ANK1, end: T.ANK2 });
+
+M.cut(T.ANK2, { hide: ['#s3-ank1'], show: ['#s3-ank2'], label: 'In-Game: Heart Anklet' });
+M.drift('#s3-ank2-img', { prop: 'scale', from: 1.12, to: 1.04, start: T.ANK2, end: T.RULE });
+
+M.cut(T.RULE, { hide: ['#s3-ank2'], show: ['#s3-rule'], label: 'Rule: Ring On Shoes Off' });
+M.kf('#s3-rule-img', 'scale', [[T.RULE, 1.15], [T.PEAK - 18, 1.08, 'cruise'], [T.PEAK, 1.0, 'accelExit']]);
+M.kf('#s3-rule-wrap', 'scale', [[T.RULE, 1.22], [T.RULE + 20, 1.0, 'snapSettle'], [T.PEAK - 14, 1.0, 'cruise'], [T.PEAK, 0.90, 'accelExit']]);
+M.kf('#s3-rule-wrap', 'opacity', [[T.RULE, 1], [T.PEAK - 12, 1], [T.PEAK, 0, 'gentleIn']]);
+
+// ---------- ACT IV, SHOTS 4A & 4B (1798..2158) — IN-GAME F11 DRAWER & SOFT LAMP ----------
+M.cut(T.PEAK, {
+  hide: ['#s3-rule', '#f11-vp-close', '#f11-vp-left', '#f11-vp-dark', '#f11-vp-lamp'],
+  show: ['#s4-f11', '#f11-vp-floor'],
+  label: 'Act IV: F11 Boudoir Drawer'
+});
+M.kf('#f11-drawer', 'x', [[T.PEAK, 560], [T.PEAK + 22, 0, 'softLand']]);
+M.kf('#s4-f11-callout', 'y', [[T.PEAK + 10, 44], [T.PEAK + 30, 0, 'softLand']]);
+M.kf('#s4-f11-callout', 'opacity', [[T.PEAK, 0], [T.PEAK + 10, 0], [T.PEAK + 20, 1, 'cruise'], [1922, 1], [1932, 0, 'gentleIn']]);
+
+// Real smart-zoom captures (zoom10 -> zoom15 -> zoom20 single-foot reframe) -> cold shadow -> Soft Lamp!
+M.drift('#f11-vp-floor', { prop: 'scale', from: 1.02, to: 1.08, start: T.PEAK, end: T.F11_CLOSE });
+M.cut(T.F11_CLOSE, { hide: ['#f11-vp-floor'], show: ['#f11-vp-close'], label: 'Boudoir: Close x1.5' });
+M.drift('#f11-vp-close', { prop: 'scale', from: 1.04, to: 1.10, start: T.F11_CLOSE, end: T.F11_LEFT });
+
+M.cut(T.F11_LEFT, { hide: ['#f11-vp-close'], show: ['#f11-vp-left'], label: 'Boudoir: Single Foot x2' });
+M.drift('#f11-vp-left', { prop: 'scale', from: 1.04, to: 1.10, start: T.F11_LEFT, end: T.F11_DARK });
+
+M.cut(T.F11_DARK, { hide: ['#f11-vp-left'], show: ['#f11-vp-dark'], label: 'Boudoir: Night Shadow' });
+M.drift('#f11-vp-dark', { prop: 'scale', from: 1.03, to: 1.07, start: T.F11_DARK, end: T.LAMP_ON });
+
+// TRUE Gate G1 camera magnification (scale 1.66 -> 25px rows = 41.5-43px ~0.04 H, preview title + all toes unclipped!) AND NEVER scale < 1.0 on exit!
+M.camera('#s4-f11-cam', [
+  [T.PEAK,          { scale: 1.00, x: 0, y: 0 }],
+  [T.F11_DARK,      { scale: 1.00, x: 0, y: 0 }, 'cruise'],
+  [T.LAMP_ON - 6,   { scale: 1.66, x: 0, y: 0 }, 'softLand'],
+  [T.LAMP_ON + 56,  { scale: 1.66, x: 0, y: 0 }, 'cruise'],
+  [T.LAMP_ON + 112, { scale: 1.12, x: 0, y: 0 }, 'softLand'],
+  [T.COMPANION - 18,{ scale: 1.14, x: 0, y: 0 }, 'cruise'],
+  [T.COMPANION,     { scale: 1.56, x: 0, y: 0 }, 'accelExit'],
+], { origin: '1900px 440px' });
+
+// DIEGETIC TRANSFORMATION on exact beat T_LAMP_ON (f 1978): cold shadow -> golden Soft Lamp bloom!
+M.cut(T.LAMP_ON, { hide: ['#f11-vp-dark'], show: ['#f11-vp-lamp'], label: 'Diegetic Flip: Soft Lamp ON' });
+M.drift('#f11-vp-lamp', { prop: 'scale', from: 1.04, to: 1.10, start: T.LAMP_ON, end: T.COMPANION });
+
+// ---------- ACT IV, SHOT 4C (2158..2458) — KIFFEURS.EXE SECOND-SCREEN COMPANION APP ----------
+// Compact 1320x840 window (left:300, top:120) so 1.80x on Foot Cult & 1.88x on DLSS 5 + Take the photo
+// both pass TRUE Gate G1 (>= 43px text = 0.04 H) with ZERO sliced text!
+M.cut(T.COMPANION, { hide: ['#s4-f11'], show: ['#s4-comp'], label: 'Act IV: Kiffeurs.exe Companion' });
+M.camera('#s4-comp-cam', [
+  [T.COMPANION,      { scale: 1.00, x: 140,  y: 0 }],
+  [T.COMPANION + 22, { scale: 1.05, x: 0,    y: 0 }, 'softLand'],
+  [2206,             { scale: 1.07, x: 0,    y: 0 }, 'cruise'],
+  [2258,             { scale: 1.80, x: 460,  y: 230 }, 'softLand'], // Magnifies Stage + Foot Cult tile (>= 41-54px!)
+  [2316,             { scale: 1.82, x: 466,  y: 232 }, 'cruise'],
+  [2422,             { scale: 1.88, x: -245, y: -510 }, 'softLand'], // Magnifies Soft lamp + DLSS 5 + Take the photo 100% UNCLIPPED (>= 44px!)
+  [T.SHUTTER,        { scale: 1.89, x: -248, y: -512 }, 'cruise'],
+], { origin: '960px 540px' });
+
+// Exact screen coordinates for #tile-culte (at f=2272 -> 1126,465) & #comp-shoot (at f=2450 -> 1702,734), verified via Chromium getBoundingClientRect()
+M.cursor('#cursor', {
+  keys: [
+    [T.COMPANION + 30, 1760, 960, 1.80, -18],
+    [2264,             1126, 465, 1.0,  0],
+    [2298,             1126, 465, null, 0],
+    [2358,             1380, 650, null, 12],
+    [2434,             1702, 734, null, 0],
+    [T.SHUTTER,        1702, 734, null, 0],
+  ],
+  ease: 'glide',
+  hideAt: T.SHUTTER,
+});
+M.press('#cursor', '#tile-culte', { at: 2272, frames: 4, lag: 2, cursorDepth: 0.80, targetDepth: 0.94, label: 'Select Foot Cult' });
+M.press('#cursor', '#comp-shoot', { at: 2450, frames: 4, lag: 2, cursorDepth: 0.78, targetDepth: 0.84, release: false, label: 'Click Take the photo' });
+M.kf('#comp-shoot', 'scale', [[2456, 0.84], [T.SHUTTER, 1.04, 'popOver']]);
+
+// ---------- ACT IV, SHOT 4D (2458..2518) — OPTICAL FLASH INTO 4K HERO PROOF ----------
+M.cut(T.SHUTTER, { hide: ['#s4-comp'], show: ['#s4-proof'], label: 'ShutterSix 4K Optical Flash' });
+M.kf('#shutter-flash', 'opacity', [[T.SHUTTER, 0.92], [T.SHUTTER + 3, 0.45, 'cruise'], [T.SHUTTER + 14, 0, 'softLand']]);
+M.kf('#s4-proof-img', 'scale', [[T.SHUTTER, 1.06], [T.VELVET - 18, 1.01, 'softLand']]);
+M.kf('#proof4k-caption', 'y', [[T.SHUTTER + 4, 34], [T.SHUTTER + 22, 0, 'softLand']]);
+M.kf('#s4-proof-cam', 'scale', [[T.SHUTTER, 1], [T.VELVET - 18, 1], [T.VELVET, 0.86, 'accelExit']]);
+M.kf('#s4-proof-cam', 'opacity', [[T.SHUTTER, 1], [T.VELVET - 14, 1], [T.VELVET, 0, 'gentleIn']]);
+
+// ---------- ACT V (2518..3360) — SAVE-SAFE ARCHITECTURE & LIVING HERO LOCK ----------
+M.cut(T.VELVET, {
+  hide: ['#s4-proof', '#s5-b', '#s5-c', '#final-lockup'],
+  show: ['#s5', '#s5-a'],
+  label: 'Act V: 100% Save-Safe'
+});
+M.drift('#s5-velvet', { prop: 'scale', from: 1.15, to: 1.03, start: T.VELVET, end: T.END });
+M.drift('#s5-velvet', { prop: 'x', from: 38, to: -38, start: T.VELVET, end: T.END });
+
+// Shot 5A: 100% save-safe (f 2518..2728 = 3.50s, balanced rhythm + alive raking light!)
+M.kf('#s5a-h', 'y', [[T.VELVET, 130], [T.VELVET + 26, 0, 'softLand']]);
+M.kf('#s5a-p', 'y', [[T.VELVET + 30, 86], [T.VELVET + 56, 0, 'softLand']]);
+M.kf('#s5-a', 'scale', [[T.VELVET, 1.0], [T.STORY - 18, 1.035, 'cruise'], [T.STORY, 0.94, 'accelExit']]);
+M.kf('#s5-a', 'opacity', [[T.VELVET, 1], [T.STORY - 16, 1], [T.STORY, 0, 'gentleIn']]);
+
+// Shot 5B: Respects the story (f 2728..2938 = 3.50s)
+M.cut(T.STORY, { hide: ['#s5-a'], show: ['#s5-b'], label: 'Act V: Respects the Story' });
+M.kf('#s5b-h', 'y', [[T.STORY, 130], [T.STORY + 26, 0, 'softLand']]);
+M.kf('#s5b-p', 'y', [[T.STORY + 30, 86], [T.STORY + 56, 0, 'softLand']]);
+M.kf('#s5-b', 'scale', [[T.STORY, 1.0], [T.CONVERGE - 18, 1.035, 'cruise'], [T.CONVERGE, 0.92, 'accelExit']]);
+M.kf('#s5-b', 'opacity', [[T.STORY, 1], [T.CONVERGE - 16, 1], [T.CONVERGE, 0, 'gentleIn']]);
+
+// Shot 5C: The Velvet Convergence (f 2938..3118 = 3.00s) — draws straight into red i-dot at (918, 409)
+M.cut(T.CONVERGE, { hide: ['#s5-b'], show: ['#s5-c'], label: 'Act V: Velvet Convergence' });
+M.kf('#converge-core', 'scale', [[T.CONVERGE, 1.55], [T.CHORD - 20, 0.56, 'softLand'], [T.CHORD, 0.12, 'accelExit']]);
+M.kf('#converge-core', 'y', [[T.CONVERGE, 0], [T.CHORD, -131, 'softInOut']]);
+M.kf('#converge-core', 'x', [[T.CONVERGE, 0], [T.CHORD, -42, 'softInOut']]);
+M.kf('#converge-core', 'opacity', [[T.CONVERGE, 0.15], [T.CONVERGE + 24, 0.92, 'softInOut'], [T.CHORD - 16, 0.85, 'cruise'], [T.CHORD, 0.2, 'gentleIn']]);
+M.kf('#converge-img',  'x', [[T.CONVERGE, -90], [T.CHORD, 90, 'cruise']]);
+
+// Shot 5D: Final Hero Lock (f 3118..3360 = 4.03s = 7.2% <= 25%)
+M.cut(T.CHORD, { hide: ['#s5-c'], show: ['#final-lockup'], label: 'Act V: KiFFEURS Hero Lock' });
+M.kf('#final-logo-img', 'scale', [[T.CHORD, 1.30], [T.CHORD + 26, 1.0, 'snapSettle'], [T.FINAL_HIT, 0.99, 'cruise'], [T.END, 0.985, 'cruise']]);
+M.kf('#final-meta',     'y', [[T.CHORD + 30, 68], [T.CHORD + 56, 0, 'softLand']]);
+M.kf('#final-meta',     'opacity', [[T.CHORD, 0], [T.CHORD + 30, 0], [T.CHORD + 44, 1, 'cruise']]);
+M.kf('#final-whisper',  'y', [[T.CHORD + 58, 76], [T.CHORD + 84, 0, 'softLand']]);
+M.kf('#final-whisper',  'opacity', [[T.CHORD, 0], [T.CHORD + 58, 0], [T.CHORD + 72, 1, 'cruise']]);
+
+// Preload all fonts, images, and 438 Blender jewel PNGs BEFORE frame 0
+window.__ready = Motion.loaded().then(() => preloadJewels()).then(() => {
+  drawCustomFrame(0);
+  if (/selftest/.test(location.search)) return Motion.selfTest(M, { samples: 24 });
+});
+</script>
+</body>
+</html>

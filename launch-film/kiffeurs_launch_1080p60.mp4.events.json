@@ -1,0 +1,362 @@
+[
+ {
+  "t": 0,
+  "frame": 0,
+  "type": "cut",
+  "label": "Act I: Dictionary Wink"
+ },
+ {
+  "t": 5.9667,
+  "frame": 358,
+  "type": "cut",
+  "label": "Act I Drop: KiFFEURS"
+ },
+ {
+  "t": 7.9667,
+  "frame": 478,
+  "type": "cut",
+  "label": "Act II: Real Engineering"
+ },
+ {
+  "t": 8.0667,
+  "frame": 484,
+  "type": "enter",
+  "label": "Someone"
+ },
+ {
+  "t": 8.0667,
+  "frame": 484,
+  "type": "word",
+  "label": "Someone"
+ },
+ {
+  "t": 8.1333,
+  "frame": 488,
+  "type": "enter",
+  "label": "was"
+ },
+ {
+  "t": 8.1333,
+  "frame": 488,
+  "type": "word",
+  "label": "was"
+ },
+ {
+  "t": 8.2,
+  "frame": 492,
+  "type": "enter",
+  "label": "going"
+ },
+ {
+  "t": 8.2,
+  "frame": 492,
+  "type": "word",
+  "label": "going"
+ },
+ {
+  "t": 8.2667,
+  "frame": 496,
+  "type": "enter",
+  "label": "to"
+ },
+ {
+  "t": 8.2667,
+  "frame": 496,
+  "type": "word",
+  "label": "to"
+ },
+ {
+  "t": 8.3333,
+  "frame": 500,
+  "type": "enter",
+  "label": "build"
+ },
+ {
+  "t": 8.3333,
+  "frame": 500,
+  "type": "word",
+  "label": "build"
+ },
+ {
+  "t": 8.4333,
+  "frame": 506,
+  "type": "enter",
+  "label": "it."
+ },
+ {
+  "t": 8.4333,
+  "frame": 506,
+  "type": "word",
+  "label": "it."
+ },
+ {
+  "t": 9.9667,
+  "frame": 598,
+  "type": "cut",
+  "label": "Act II: Deserved Real Engineering"
+ },
+ {
+  "t": 10,
+  "frame": 600,
+  "type": "enter",
+  "label": "We"
+ },
+ {
+  "t": 10,
+  "frame": 600,
+  "type": "word",
+  "label": "We"
+ },
+ {
+  "t": 10.0667,
+  "frame": 604,
+  "type": "enter",
+  "label": "decided"
+ },
+ {
+  "t": 10.0667,
+  "frame": 604,
+  "type": "word",
+  "label": "decided"
+ },
+ {
+  "t": 10.1333,
+  "frame": 608,
+  "type": "enter",
+  "label": "it"
+ },
+ {
+  "t": 10.1333,
+  "frame": 608,
+  "type": "word",
+  "label": "it"
+ },
+ {
+  "t": 10.2167,
+  "frame": 613,
+  "type": "enter",
+  "label": "deserved"
+ },
+ {
+  "t": 10.2167,
+  "frame": 613,
+  "type": "word",
+  "label": "deserved"
+ },
+ {
+  "t": 10.3,
+  "frame": 618,
+  "type": "enter",
+  "label": "real"
+ },
+ {
+  "t": 10.3,
+  "frame": 618,
+  "type": "word",
+  "label": "real"
+ },
+ {
+  "t": 10.4,
+  "frame": 624,
+  "type": "enter",
+  "label": "engineering."
+ },
+ {
+  "t": 10.4,
+  "frame": 624,
+  "type": "word",
+  "label": "engineering."
+ },
+ {
+  "t": 11.9667,
+  "frame": 718,
+  "type": "cut",
+  "label": "20 Toe Polishes"
+ },
+ {
+  "t": 12.9667,
+  "frame": 778,
+  "type": "cut",
+  "label": "34 Manicures"
+ },
+ {
+  "t": 13.9667,
+  "frame": 838,
+  "type": "cut",
+  "label": "13 Signature Looks"
+ },
+ {
+  "t": 14.9667,
+  "frame": 898,
+  "type": "cut",
+  "label": "Swatch: Worship Red"
+ },
+ {
+  "t": 15.9667,
+  "frame": 958,
+  "type": "cut",
+  "label": "Swatch: Latex Black"
+ },
+ {
+  "t": 16.4667,
+  "frame": 988,
+  "type": "cut",
+  "label": "Swatch: Pink Confession"
+ },
+ {
+  "t": 16.9667,
+  "frame": 1018,
+  "type": "cut",
+  "label": "Swatch: Fetish Gold"
+ },
+ {
+  "t": 17.9667,
+  "frame": 1078,
+  "type": "cut",
+  "label": "Act III: 3D Crown"
+ },
+ {
+  "t": 19.4667,
+  "frame": 1168,
+  "type": "cut",
+  "label": "Proof: Pinned to Her Bones"
+ },
+ {
+  "t": 19.9667,
+  "frame": 1198,
+  "type": "cut",
+  "label": "3D Serpent"
+ },
+ {
+  "t": 20.9667,
+  "frame": 1258,
+  "type": "cut",
+  "label": "3D Three Rubies"
+ },
+ {
+  "t": 21.9667,
+  "frame": 1318,
+  "type": "cut",
+  "label": "3D Beating Heart"
+ },
+ {
+  "t": 22.9667,
+  "frame": 1378,
+  "type": "cut",
+  "label": "In-Game: Gold Serpent"
+ },
+ {
+  "t": 23.9667,
+  "frame": 1438,
+  "type": "cut",
+  "label": "In-Game: Beating Heart"
+ },
+ {
+  "t": 24.9667,
+  "frame": 1498,
+  "type": "cut",
+  "label": "Walks Without a Flinch"
+ },
+ {
+  "t": 25.9667,
+  "frame": 1558,
+  "type": "cut",
+  "label": "3D 22-Bell Payal"
+ },
+ {
+  "t": 27.9667,
+  "frame": 1678,
+  "type": "cut",
+  "label": "In-Game: Gold Charms Anklet"
+ },
+ {
+  "t": 28.4667,
+  "frame": 1708,
+  "type": "cut",
+  "label": "In-Game: Heart Anklet"
+ },
+ {
+  "t": 28.9667,
+  "frame": 1738,
+  "type": "cut",
+  "label": "Rule: Ring On Shoes Off"
+ },
+ {
+  "t": 29.9667,
+  "frame": 1798,
+  "type": "cut",
+  "label": "Act IV: F11 Boudoir Drawer"
+ },
+ {
+  "t": 30.9667,
+  "frame": 1858,
+  "type": "cut",
+  "label": "Boudoir: Close x1.5"
+ },
+ {
+  "t": 31.4667,
+  "frame": 1888,
+  "type": "cut",
+  "label": "Boudoir: Single Foot x2"
+ },
+ {
+  "t": 31.9667,
+  "frame": 1918,
+  "type": "cut",
+  "label": "Boudoir: Night Shadow"
+ },
+ {
+  "t": 32.9667,
+  "frame": 1978,
+  "type": "cut",
+  "label": "Diegetic Flip: Soft Lamp ON"
+ },
+ {
+  "t": 35.9667,
+  "frame": 2158,
+  "type": "cut",
+  "label": "Act IV: Kiffeurs.exe Companion"
+ },
+ {
+  "t": 37.8667,
+  "frame": 2272,
+  "type": "press",
+  "label": "Select Foot Cult"
+ },
+ {
+  "t": 40.8333,
+  "frame": 2450,
+  "type": "press",
+  "label": "Click Take the photo"
+ },
+ {
+  "t": 40.9667,
+  "frame": 2458,
+  "type": "cut",
+  "label": "ShutterSix 4K Optical Flash"
+ },
+ {
+  "t": 41.9667,
+  "frame": 2518,
+  "type": "cut",
+  "label": "Act V: 100% Save-Safe"
+ },
+ {
+  "t": 45.4667,
+  "frame": 2728,
+  "type": "cut",
+  "label": "Act V: Respects the Story"
+ },
+ {
+  "t": 48.9667,
+  "frame": 2938,
+  "type": "cut",
+  "label": "Act V: Velvet Convergence"
+ },
+ {
+  "t": 51.9667,
+  "frame": 3118,
+  "type": "cut",
+  "label": "Act V: KiFFEURS Hero Lock"
+ }
+]
