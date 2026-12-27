@@ -100,11 +100,12 @@ On ne pose pas un *Cœur Battant* au deuxième orteil pour le regarder depuis de
 ## Installation
 
 1. **Fermez GTA VI.** Assurez-vous que **VISE (`v1.0.1` ou plus récent)** est installé dans votre lanceur **Tequila (`v0.7.1` moteur natif)**.
-2. Décompressez l'archive et double-cliquez sur **`Installer.cmd`**.
+2. Téléchargez **`Kiffeurs-Setup-v1.0.0.exe`** depuis la [dernière version](https://github.com/t12lve/Kiffeurs/releases/latest) et lancez-le. Il trouve votre lanceur, pose le mod et l'application, puis ouvre le guide. *(Il n'est pas signé : Windows peut afficher un avertissement.)*
+   - *Sans installeur :* décompressez `Kiffeurs.zip` et double-cliquez sur **`Installer.cmd`**.
 3. Lancez toujours le jeu par le bouton **JOUER** du lanceur (shaders déjà préparés). *(Les 29 bijoux étant des modèles 3D `.zdr`/`.ztyp`, le jeu les charge au démarrage.)*
 4. Appuyez sur **`F11`** (ou **`LB + Bas`**) avec Lucia — ou ouvrez **`Kiffeurs.exe`** sur le bureau.
 
-**Désinstaller :** fermez le jeu, double-cliquez sur **`Retirer.cmd`** (`Uninstall.cmd`). Un seul dossier retiré, aucune trace.
+**Désinstaller :** fermez le jeu, puis retirez **Kiffeurs** dans les applications installées de Windows. Si vous avez utilisé le zip, double-cliquez sur **`Retirer.cmd`** (`Uninstall.cmd`). Un seul dossier retiré, aucune trace.
 
 ---
 

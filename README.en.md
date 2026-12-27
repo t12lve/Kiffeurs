@@ -103,11 +103,12 @@ You didn't put a *Beating Heart* ring on her second toe just to squint at it fro
 ## Installation
 
 1. **Close GTA VI.** Make sure **VISE (`v1.0.1` or newer)** is installed in your **Tequila (`v0.7.1` Native)** launcher.
-2. Extract the release archive and double-click **`Installer.cmd`**.
+2. Download **`Kiffeurs-Setup-v1.0.0.exe`** from the [latest release](https://github.com/t12lve/Kiffeurs/releases/latest) and run it. It finds your launcher, installs the mod and the app, then opens the guide. *(It is not signed: Windows may show a warning.)*
+   - *Without the installer:* extract `Kiffeurs.zip` and double-click **`Installer.cmd`**.
 3. Start GTA VI using the launcher's **PLAY** (`JOUER`) button so precompiled shaders load properly. *(Note: because the 29 custom jewels are streamed `.zdr`/`.ztyp` 3D models, the game loads them on startup.)*
 4. Press **`F11`** (or **`LB + D-pad Down`**) as Lucia — or launch **`Kiffeurs.exe`** from your desktop.
 
-**To uninstall:** Close the game and double-click **`Uninstall.cmd`** (`Retirer.cmd`). One folder removed, zero trace left behind.
+**To uninstall:** Close the game, then remove **Kiffeurs** from the installed apps in Windows. If you used the zip, double-click **`Uninstall.cmd`** (`Retirer.cmd`). One folder removed, zero trace left behind.
 
 ---
 
