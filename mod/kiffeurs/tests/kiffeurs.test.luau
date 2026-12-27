@@ -3,6 +3,7 @@ local T = require("vise_test")
 local Catalog = require("kiffeurs/catalog")
 local Words = require("kiffeurs/words")
 local Toes = require("kiffeurs/toes")
+local Rings = require("kiffeurs/rings")
 
 local first = Catalog.items.toe[1]
 
@@ -13,6 +14,14 @@ T.test("the catalogue never holds the court's monitor and finds its pieces", fun
     end end
     T.equal(Catalog.of_piece("toe", "0x44E21C90" .. first.piece), first.id)
     T.equal(Catalog.of_piece("toe", "0x44E21C9000000001"), nil)
+end)
+
+T.test("every ring has a toe, and the right foot mirrors the left", function()
+    for _, it in Catalog.items.ring do for _, pose in it.poses do T.truthy(Rings.spot(pose)) end end
+    local lb, ls, lx, ly, lz, lt = Rings.spot("L2")
+    local rb, rs, rx, ry, rz, rt = Rings.spot("R2")
+    T.equal(lb, "SKEL_L_Toe20"); T.equal(rb, "SKEL_R_Toe20"); T.equal(rz, -lz); T.equal(rt, 180 - lt); T.equal(rx, lx)
+    T.equal(Rings.spot("L9"), nil)
 end)
 
 T.test("every text exists in both languages", function()

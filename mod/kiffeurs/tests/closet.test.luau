@@ -10,11 +10,11 @@ local NATURAL, RED, GOLD = V .. "70DAE552", V .. "FE41A91E", V .. "3FB391E1"
 local BODY, SHOES, MONITOR = V .. "00000001", V .. "31B30392", V .. "71FA0D78"
 local TAGS = { [vise.joaat("toenails")] = "toe", [vise.joaat("anklets")] = "ank", [vise.joaat("fingernails")] = "hand", [vise.joaat("shoes")] = "shoe" }
 local kind = { [SHOES] = "shoe", [MONITOR] = "ank" }
-for slot, list in Catalog.items do for _, it in list do kind[V .. it.piece] = slot end end
+for slot, list in Catalog.items do for _, it in list do if it.piece then kind[V .. it.piece] = slot end end end
 local borrowed = {} -- piece -> "model hash:outfit" that must be held
 for _, list in Catalog.items do for _, it in list do if it.source then borrowed[V .. it.piece] = it.source end end end
 
-local G = { worn = {}, held = 0, applied = 0, lucia = true, fade = false, refuse = false, before_apply = nil }
+local G = { worn = {}, held = 0, applied = 0, lucia = true, fade = false, refuse = false, misses = 0 }
 local cols, looks, n = {}, {}, 0
 local function handle(i) return T.handle(i) end
 Dress.call = function(name, _, ...)
@@ -28,10 +28,10 @@ Dress.call = function(name, _, ...)
     elseif name == "MISC::_REMOVE_OUTFIT_COLLECTION_ITEMS_WITH_TAG" then
         local left = {}; for _, p in cols[a] do if kind[p] ~= TAGS[b] then table.insert(left, p) end end; cols[a] = left; return true
     elseif name == "MISC::_INSERT_OUTFIT_COLLECTION_ITEM" then
-        if borrowed[b] and G.held == 0 then return false end
+        if borrowed[b] and (G.held == 0 or G.misses > 0) then return false end
         table.insert(cols[a], b); return true
     elseif name == "VISE::_REQUEST_MODEL_OUTFIT" then G.held += 1; return handle(500 + G.held)
-    elseif name == "MISC::_RELEASE_OUTFIT_REQUEST" then G.held -= 1; return
+    elseif name == "MISC::_RELEASE_OUTFIT_REQUEST" then G.held -= 1; G.misses -= 1; return
     elseif name == "MISC::_GET_APPEARANCE_OF_OUTFIT_COLLECTION" then looks[a] = cols[a]; G.look = a; return handle(100)
     elseif name == "MISC::_HAS_OUTFIT_REQUEST_LOADED" then if G.while_loading then G.while_loading(); G.while_loading = nil end; return true
     elseif name == "MISC::_RELEASE_OUTFIT_COLLECTION" then cols[a] = nil; return
@@ -115,15 +115,47 @@ T.test("gives up after three refusals and leaves her as she was", function()
     G.refuse = false; Closet.choose("toe", "or"); settle(); T.truthy(has(GOLD))
 end)
 
+local function loan_of()
+    for slot, list in Catalog.items do for _, it in list do if it.source then return { slot, it } end end end
+    error("the catalogue has no borrowed piece")
+end
 T.test("a borrowed piece keeps its outfit loaded, and lets it go after", function()
-    local loan
-    for slot, list in Catalog.items do for _, it in list do if it.source then loan = { slot, it }; break end end end
-    if not loan then return end
+    local loan = loan_of()
     fresh(BODY, SHOES, NATURAL)
     Closet.choose(loan[1], loan[2].id); settle()
     T.truthy(has(V .. loan[2].piece)); T.equal(G.held, 1)
     Closet.choose("shoe", "none"); settle(); T.equal(G.held, 1); T.truthy(has(V .. loan[2].piece))
     Closet.restore(); settle(); T.equal(G.held, 0); T.truthy(not has(V .. loan[2].piece))
+end)
+
+T.test("asks for the outfit again until it comes with the piece, then gives up", function()
+    local loan = loan_of()
+    fresh(BODY, SHOES, NATURAL)
+    G.misses = 5; Closet.choose(loan[1], loan[2].id); settle()
+    T.truthy(has(V .. loan[2].piece)); T.equal(G.held, 1)
+    Closet.restore(); settle(); G.misses = 1000
+    Closet.choose(loan[1], loan[2].id); settle(); G.misses = 0
+    T.equal(Closet.why, "missing"); T.truthy(has(NATURAL)); T.equal(G.held, 0)
+end)
+
+T.test("after a reload the outfit of a borrowed piece is held again", function()
+    local loan = loan_of()
+    fresh(BODY, SHOES, NATURAL)
+    Closet.choose(loan[1], loan[2].id); settle()
+    Dress.let_go(); T.equal(G.held, 0)
+    local again = require("kiffeurs/closet")(Dress, Catalog)
+    for _ = 1, 4 do again.step() end
+    T.equal(G.held, 1); T.truthy(has(V .. loan[2].piece))
+    Closet.restore(); settle()
+end)
+
+T.test("a look sets the rings too, and as before takes them off", function()
+    fresh(BODY, SHOES, NATURAL)
+    local look = Catalog.looks[1]
+    Closet.choose_all(look); settle()
+    T.equal(Closet.want.ring, look.ring); T.truthy(Closet.choose("ring", "duo")); T.truthy(not Closet.choose("ring", "none"))
+    Closet.ringed("duo"); T.equal(Closet.worn.ring, "duo"); Closet.ringed("none"); T.equal(Closet.worn.ring, "own")
+    Closet.restore(); settle(); T.equal(Closet.want.ring, "own"); T.truthy(has(NATURAL))
 end)
 
 T.test("refuses unknown choices", function()

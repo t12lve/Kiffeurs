@@ -3,7 +3,7 @@ import json, re, sys
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent
 MOD, APP = R / "mod/kiffeurs/scripts/lib/catalog.luau", R / "companion/ui/data/catalogue.js"
-SLOT = {"vernis": "toe", "bijoux": "ank", "mains": "hand"}
+SLOT = {"vernis": "toe", "bijoux": "ank", "bagues": "ring", "mains": "hand"}
 
 def controle(c):
     ids = {}
@@ -11,16 +11,19 @@ def controle(c):
         vus, pieces = set(), set()
         for i in c[cle]:
             assert re.fullmatch(r"[a-z0-9_]{1,24}", i["id"]) and i["id"] not in ("own", "none"), i["id"]
-            assert i["id"] not in vus and i["piece"] not in pieces, "double : " + i["id"]
-            assert re.fullmatch(r"[0-9A-F]{8}", i["piece"]) and re.fullmatch(r"#[0-9A-F]{6}", i["couleur"].upper()), i["id"]
-            assert i["piece"] not in ("71FA0D78", "843B3916"), "bracelet electronique"
-            assert i["source"] is None or (len(i["source"]) == 2 and re.fullmatch(r"[0-9A-F]{8}", i["source"][1])), i["id"]
+            assert i["id"] not in vus and i.get("piece", "") not in pieces, "double : " + i["id"]
+            assert all(re.fullmatch(r"#[0-9A-F]{6}", i[k].upper()) for k in ("couleur", "couleur2") if k in i), i["id"]
             for t in ("fr", "en", "mot_fr", "mot_en"): assert i[t].strip(), i["id"] + " " + t
-            vus.add(i["id"]); pieces.add(i["piece"])
+            vus.add(i["id"])
+            if cle == "bagues": assert i["poses"] and all(re.fullmatch(r"[LR][123]", x) for x in i["poses"]), i["id"]; continue
+            assert re.fullmatch(r"[0-9A-F]{8}", i["piece"]), i["id"]
+            assert i["piece"] not in ("71FA0D78", "843B3916"), "bracelet electronique"
+            assert i["source"] is None or (len(i["source"]) > 1 and all(re.fullmatch(r"[0-9A-F]{8}", o) for o in i["source"][1:])), i["id"]
+            pieces.add(i["piece"])
         ids[slot] = vus
     for l in c["looks"]:
-        for slot in ("toe", "ank", "hand"):
-            assert l.get(slot, "own") in ids[slot] | {"own"} | ({"none"} if slot == "ank" else set()), l["id"] + " " + slot
+        for slot in ("toe", "ank", "ring", "hand"):
+            assert l.get(slot, "own") in ids[slot] | {"own"} | ({"none"} if slot in ("ank", "ring") else set()), l["id"] + " " + slot
 
 def luau(v):
     if v is None: return "nil"
@@ -34,14 +37,14 @@ def mod(c):
     for cle, slot in SLOT.items():
         o.append(f"    {slot} = {{")
         for i in c[cle]:
-            r, g, b = (int(i["couleur"][k:k + 2], 16) / 255 for k in (1, 3, 5))
-            o.append("        " + luau({"id": i["id"], "piece": i["piece"], "source": i["source"], "fr": i["fr"], "en": i["en"], "say_fr": i["mot_fr"], "say_en": i["mot_en"], "forme": i.get("forme")})[:-2] + f", rgb = {{ {r:.3f}, {g:.3f}, {b:.3f} }} }},")
+            teintes = "".join(f", {n} = {{ " + ", ".join(f"{int(i[c][k:k + 2], 16) / 255:.3f}" for k in (1, 3, 5)) + " }" for n, c in (("rgb", "couleur"), ("tip", "couleur2")) if c in i)
+            o.append("        " + luau({"id": i["id"], "piece": i.get("piece"), "source": i.get("source"), "poses": i.get("poses"), "fr": i["fr"], "en": i["en"], "say_fr": i["mot_fr"], "say_en": i["mot_en"]})[:-2] + teintes + " },")
         o.append("    },")
     o += ["    shoe = {},", "}", "Catalog.looks = {"] + ["    " + luau(l) + "," for l in c["looks"]] + ["}", """
 local by_id, by_piece = {}, {}
 for slot, list in Catalog.items do
     by_id[slot], by_piece[slot] = {}, {}
-    for _, it in list do by_id[slot][it.id] = it; by_piece[slot][it.piece] = it.id end
+    for _, it in list do by_id[slot][it.id] = it; if it.piece then by_piece[slot][it.piece] = it.id end end
 end
 function Catalog.find(slot, id) return by_id[slot] and by_id[slot][id] end
 -- the id of the first of our pieces in "0x<variant><piece>,..."

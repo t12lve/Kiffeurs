@@ -26,9 +26,25 @@ local function fit(t, size, width, weight)
     return t .. "…"
 end
 
-local function nail(x, y, w, h, c)
+local function nail(x, y, w, h, c, tip)
     rect(x, y, w, h, c, 1, w * 0.46)
+    if tip then rect(x, y, w, h * 0.42, tip, 1, w * 0.46) end
     rect(x + w * 0.2, y + h * 0.14, math.max(2, w * 0.13), h * 0.5, { 1, 1, 1 }, 0.38, w * 0.07)
+end
+
+-- three toes for each foot that wears a ring, with the ring on its toe
+local function ring_marks(cx, y, poses, c)
+    local feet = {}
+    for _, pose in poses do local f = string.sub(pose, 1, 1); feet[f] = feet[f] or {}; feet[f][tonumber(string.sub(pose, 2, 2))] = true end
+    local both = feet.L and feet.R
+    for f, toes in feet do
+        local mid = if not both then cx elseif f == "R" then cx - 22 else cx + 22 -- as seen from in front of her
+        for i, d in { { 0, 15, 40 }, { 16, 10, 34 }, { 28, 9, 30 } } do
+            local x = if f == "L" then mid - 18 + d[1] else mid + 18 - d[1] - d[2]
+            rect(x, y + 14 - d[3], d[2], d[3], INK3, 0.55, d[2] * 0.48)
+            if toes[i] then rect(x - 2, y - 6, d[2] + 4, 5, c, 1, 2) end
+        end
+    end
 end
 
 local COLS, TW, TH, GAP = 4, 99, 104, 8
@@ -60,7 +76,8 @@ local function draw_grid(page)
             local x, y = PAD + col * (TW + GAP), TOP.grid + (row - first) * (TH + GAP)
             local here = i == page.at
             rect(x, y, TW, TH, if here then ACTIVE else SURFACE, 1, 4)
-            if it.rgb then nail(x + TW / 2 - 17, y + 16, 34, 46, it.rgb)
+            if it.rings then ring_marks(x + TW / 2, y + 40, it.rings, it.rgb)
+            elseif it.rgb then nail(x + TW / 2 - 17, y + 16, 34, 46, it.rgb, it.tip)
             else line(x + TW / 2 - 17, y + 16, 34, 46, INK3, 1, 16); rect(x + TW / 2 - 8, y + 38, 16, 2, INK3) end
             text(x + TW / 2, y + 76, fit(it.name, 12, TW - 12, 0), 12, if here then INK else INK2, 0, 1)
             if it.love then image("heart", x + TW - 20, y + 8, 12, 12, ACCENT) end
@@ -129,6 +146,7 @@ function Panel.draw()
         image(pv.art, PAD + 6, 136, 192, 192)
         if pv.rgb then image(pv.art .. "_nails", PAD + 6, 136, 192, 192, pv.rgb); image(pv.art .. "_shine", PAD + 6, 136, 192, 192) end
         if pv.chain then image("chain", PAD + 6, 136, 192, 192, pv.chain) end
+        for _, pose in pv.rings or {} do if string.sub(pose, 1, 1) == "L" then image("ring" .. string.sub(pose, 2, 2), PAD + 6, 136, 192, 192) end end
     end
     local it = page and page.items[page.at]
     if it then

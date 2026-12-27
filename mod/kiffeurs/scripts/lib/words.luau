@@ -2,11 +2,12 @@
 -- Everything the player reads, in French and English.
 local Words = { lang = "fr" }
 local W = {
-    tab_toe = { "Orteils", "Toes" }, tab_ank = { "Cheville", "Ankle" }, tab_hand = { "Mains", "Hands" },
+    tab_toe = { "Orteils", "Toes" }, tab_ank = { "Cheville", "Ankle" }, tab_ring = { "Bagues", "Rings" }, tab_hand = { "Mains", "Hands" },
     tab_look = { "Looks", "Looks" }, tab_room = { "Boudoir", "Boudoir" }, tab_set = { "Réglages", "Settings" },
     own = { "Comme avant", "As before" }, none = { "Cheville nue", "Bare ankle" },
     own_say = { "Ce qu'elle portait avant vous.", "What she wore before you." },
     none_say = { "Rien. C'est déjà beaucoup.", "Nothing. That's already a lot." },
+    bare = { "Sans bague", "No ring" }, bare_say = { "Dix orteils libres.", "Ten free toes." },
     idle = { "PRÊTE", "READY" }, working = { "ELLE SE PRÉPARE", "GETTING READY" }, waiting = { "PATIENCE", "BE PATIENT" },
     jason = { "Lucia seulement. Jason garde ses chaussettes.", "Lucia only. Jason keeps his socks on." },
     busy = { "Pas maintenant. Elle est occupée.", "Not now. She's busy." },
@@ -33,7 +34,7 @@ local W = {
     v_off = { "Vue du jeu", "Game view" }, v_close = { "De près", "Close" }, v_top = { "D'en haut", "From above" },
     v_left = { "Profil gauche", "Left side" }, v_right = { "Profil droit", "Right side" },
     v_floor = { "Au ras du sol", "Floor level" }, v_back = { "Talons", "Heels" },
-    v_hand = { "La main", "Her hand" }, v_fingers = { "Le bout des doigts", "Fingertips" },
+    v_hand = { "Main droite", "Right hand" }, v_fingers = { "Main gauche", "Left hand" },
     h_pick = { "Choisir", "Pick" }, h_view = { "Angle", "Angle" }, h_love = { "Coup de cœur", "Favourite" },
     h_tab = { "Rubrique", "Section" }, h_close = { "Fermer", "Close" },
     look_keep = { "Garder ce look", "Keep this look" }, say_keep = { "Pour y revenir. On y revient toujours.", "To come back to. One always does." },

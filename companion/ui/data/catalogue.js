@@ -24,7 +24,7 @@ export default {
   {
    "id": "brique",
    "piece": "312DF4E4",
-   "couleur": "#8E2F22",
+   "couleur": "#A02824",
    "fr": "Brique Brûlante",
    "en": "Burning Brick",
    "mot_fr": "Chaud comme le trottoir de Vice City.",
@@ -34,7 +34,7 @@ export default {
   {
    "id": "timide",
    "piece": "667F46A8",
-   "couleur": "#B9727C",
+   "couleur": "#B25563",
    "fr": "Rose Timide",
    "en": "Shy Rose",
    "mot_fr": "Il rougit quand on le regarde.",
@@ -44,7 +44,7 @@ export default {
   {
    "id": "or",
    "piece": "3FB391E1",
-   "couleur": "#C49A3C",
+   "couleur": "#B8975A",
    "fr": "Or Fétiche",
    "en": "Fetish Gold",
    "mot_fr": "Un trésor, au ras du sol.",
@@ -54,7 +54,7 @@ export default {
   {
    "id": "sable",
    "piece": "C5853363",
-   "couleur": "#CDB095",
+   "couleur": "#C39384",
    "fr": "Sable Chaud",
    "en": "Warm Sand",
    "mot_fr": "Une journée de plage, sans les sandales.",
@@ -120,9 +120,785 @@ export default {
    "mot_fr": "La signature au bas du contrat.",
    "mot_en": "The signature at the foot of the deal.",
    "source": null
+  },
+  {
+   "id": "glacon",
+   "piece": "81C0AF96",
+   "couleur": "#DCE8EA",
+   "fr": "Glaçon",
+   "en": "Ice Cube",
+   "mot_fr": "Froid au regard. Pas au toucher.",
+   "mot_en": "Cold to the eye. Not to the touch.",
+   "source": [
+    "ie_rager_f_00",
+    "D65E6919"
+   ]
+  },
+  {
+   "id": "bonbon",
+   "piece": "BCF308C3",
+   "couleur": "#DE5CB6",
+   "fr": "Rose Bonbon",
+   "en": "Candy Pink",
+   "mot_fr": "À déguster des yeux. Pour l'instant.",
+   "mot_en": "Look, then ask nicely.",
+   "source": [
+    "ag_beu_player02_f_00",
+    "8032EC2C"
+   ]
+  },
+  {
+   "id": "framboise",
+   "piece": "59CCBEC6",
+   "couleur": "#B51A59",
+   "fr": "Framboise Écrasée",
+   "en": "Crushed Raspberry",
+   "mot_fr": "Vingt petites taches de fruit. Enfin, dix.",
+   "mot_en": "Ten ripe little berries.",
+   "source": [
+    "ie_atmfc_f_00",
+    "63281B09"
+   ]
+  },
+  {
+   "id": "cerise",
+   "piece": "418C4D84",
+   "couleur": "#B3111F",
+   "fr": "Cerise sur l'Orteil",
+   "en": "Cherry on Toe",
+   "mot_fr": "La dernière chose à regarder. La première, en fait.",
+   "mot_en": "Saved for last. Noticed first.",
+   "source": [
+    "ie_atmfc_f_00",
+    "63281B09"
+   ]
+  },
+  {
+   "id": "soupir",
+   "piece": "8E8B7F92",
+   "couleur": "#D26BA6",
+   "fr": "Rose Soupir",
+   "en": "Pink Sigh",
+   "mot_fr": "Le bruit que l'on fait en le voyant.",
+   "mot_en": "The sound you make when you see it.",
+   "source": [
+    "ie_beinf_f_00",
+    "FCF1E305"
+   ]
+  },
+  {
+   "id": "interdit",
+   "piece": "F857E960",
+   "couleur": "#BF0F99",
+   "fr": "Fuchsia Interdit",
+   "en": "Forbidden Fuchsia",
+   "mot_fr": "Trop voyant pour être honnête.",
+   "mot_en": "Too loud to be innocent.",
+   "source": [
+    "ie_bkglf_f_00",
+    "7CF5B63F"
+   ]
+  },
+  {
+   "id": "braise",
+   "piece": "A5799AF3",
+   "couleur": "#C9471C",
+   "fr": "Orange Braise",
+   "en": "Ember Orange",
+   "mot_fr": "Elle marche sur le feu. Vous brûlez.",
+   "mot_en": "She walks on fire. You burn.",
+   "source": [
+    "ie_bkglf_f_00",
+    "7CF5B63F"
+   ]
+  },
+  {
+   "id": "aveu",
+   "piece": "3817D577",
+   "couleur": "#C03670",
+   "fr": "Rose Aveu",
+   "en": "Pink Confession",
+   "mot_fr": "Dites-le : vous avez regardé.",
+   "mot_en": "Say it: you looked.",
+   "source": [
+    "ie_nkdjn_f_00",
+    "44879BD2"
+   ]
   }
  ],
- "bijoux": [],
- "mains": [],
- "looks": []
+ "bijoux": [
+  {
+   "id": "maille",
+   "piece": "F0870703",
+   "couleur": "#C9CCD3",
+   "fr": "Laisse Légère",
+   "en": "Light Leash",
+   "mot_fr": "Une chaîne fine. Qui tient l'autre bout ?",
+   "mot_en": "A fine chain. Who holds the other end?",
+   "source": [
+    "ag_beu_f_00",
+    "D0EE8BBA",
+    "E86976E4",
+    "9CB066A2",
+    "92831675",
+    "813BAFB9",
+    "7FA83A36",
+    "6A6A8217",
+    "4F0ACB5C",
+    "44EEE219",
+    "3E8215B9",
+    "23292B55"
+   ]
+  },
+  {
+   "id": "coeur",
+   "piece": "9ECA30EE",
+   "couleur": "#D7D9DE",
+   "fr": "Cœur à la Cheville",
+   "en": "Heart at the Ankle",
+   "mot_fr": "Il bat à chaque pas.",
+   "mot_en": "It beats with every step.",
+   "source": [
+    "ag_beu_f_00",
+    "D0EE8BBA",
+    "E86976E4",
+    "9CB066A2",
+    "92831675",
+    "813BAFB9",
+    "7FA83A36",
+    "6A6A8217",
+    "4F0ACB5C",
+    "44EEE219",
+    "3E8215B9",
+    "23292B55"
+   ]
+  },
+  {
+   "id": "double",
+   "piece": "D8BC44BF",
+   "couleur": "#BFC3CC",
+   "fr": "Double Tour",
+   "en": "Twice Around",
+   "mot_fr": "Un tour pour elle. Un tour pour vous.",
+   "mot_en": "Once for her. Once for you.",
+   "source": [
+    "ie_bkglf_f_00",
+    "7CF5B63F"
+   ]
+  },
+  {
+   "id": "nuit",
+   "piece": "C02A377B",
+   "couleur": "#3A3A40",
+   "fr": "Chaîne de Nuit",
+   "en": "Night Chain",
+   "mot_fr": "On l'entend avant de la voir.",
+   "mot_en": "You hear it before you see it.",
+   "source": [
+    "ie_emmob_f_00",
+    "85056DCF"
+   ]
+  },
+  {
+   "id": "secret",
+   "piece": "B1452070",
+   "couleur": "#4A3B34",
+   "fr": "Chaîne Secrète",
+   "en": "Secret Chain",
+   "mot_fr": "Sous le pantalon. Vous seul savez.",
+   "mot_en": "Under the trousers. Only you know.",
+   "source": [
+    "cs_monalisa",
+    "31979DC0"
+   ]
+  },
+  {
+   "id": "menottes",
+   "piece": "02BB8067",
+   "couleur": "#17171A",
+   "fr": "Bracelets Cloutés",
+   "en": "Studded Cuffs",
+   "mot_fr": "Un à chaque cheville. C'est elle qui commande.",
+   "mot_en": "One on each ankle. She gives the orders.",
+   "source": [
+    "cs_monalisa",
+    "31979DC0"
+   ]
+  }
+ ],
+ "bagues": [
+  {
+   "id": "promesse",
+   "poses": [
+    "L2"
+   ],
+   "couleur": "#C9CCD3",
+   "fr": "La Promesse",
+   "en": "The Promise",
+   "mot_fr": "Une bague au deuxième orteil. Un pied suffit.",
+   "mot_en": "One ring on the second toe. One foot is enough."
+  },
+  {
+   "id": "alliance",
+   "poses": [
+    "L2",
+    "R2"
+   ],
+   "couleur": "#C9CCD3",
+   "fr": "L'Alliance",
+   "en": "The Vow",
+   "mot_fr": "Deuxième orteil, chaque pied. Comme à Jaipur.",
+   "mot_en": "Second toe, each foot. As in Jaipur."
+  },
+  {
+   "id": "caprice",
+   "poses": [
+    "L3"
+   ],
+   "couleur": "#C9CCD3",
+   "fr": "Le Caprice",
+   "en": "The Whim",
+   "mot_fr": "Troisième orteil. Pour ceux qui savent.",
+   "mot_en": "Third toe. For those who know."
+  },
+  {
+   "id": "souveraine",
+   "poses": [
+    "L1"
+   ],
+   "couleur": "#C9CCD3",
+   "fr": "La Souveraine",
+   "en": "The Sovereign",
+   "mot_fr": "Un gros anneau sur le gros orteil. Inclinez-vous.",
+   "mot_en": "A big ring on the big toe. Bow."
+  },
+  {
+   "id": "couronnes",
+   "poses": [
+    "L1",
+    "R1"
+   ],
+   "couleur": "#C9CCD3",
+   "fr": "Les Couronnes",
+   "en": "The Crowns",
+   "mot_fr": "Deux reines. Aucun roi.",
+   "mot_en": "Two queens. No king."
+  },
+  {
+   "id": "duo",
+   "poses": [
+    "L1",
+    "L2"
+   ],
+   "couleur": "#C9CCD3",
+   "fr": "Le Duo",
+   "en": "The Duet",
+   "mot_fr": "Le grand et la petite, côte à côte.",
+   "mot_en": "Big and small, side by side."
+  },
+  {
+   "id": "trio",
+   "poses": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "couleur": "#C9CCD3",
+   "fr": "Le Trio",
+   "en": "The Trio",
+   "mot_fr": "Trois anneaux sur un pied. Comptez encore.",
+   "mot_en": "Three rings on one foot. Count again."
+  },
+  {
+   "id": "tresor",
+   "poses": [
+    "L1",
+    "L2",
+    "L3",
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "couleur": "#C9CCD3",
+   "fr": "Le Trésor",
+   "en": "The Hoard",
+   "mot_fr": "Six anneaux. Pas une seconde de regret.",
+   "mot_en": "Six rings. Not one second of regret."
+  }
+ ],
+ "mains": [
+  {
+   "id": "etoile",
+   "piece": "AE72DC3B",
+   "couleur": "#E0A06E",
+   "fr": "Étoile d'Or",
+   "en": "Gold Star",
+   "mot_fr": "Bonne élève. Très mauvaise influence.",
+   "mot_en": "Good student. Very bad influence.",
+   "source": null,
+   "couleur2": "#F2C84B"
+  },
+  {
+   "id": "nuage",
+   "piece": "28B99765",
+   "couleur": "#C98E86",
+   "fr": "Septième Ciel",
+   "en": "Seventh Heaven",
+   "mot_fr": "Nacre, nuages, et la suite.",
+   "mot_en": "Pearl, clouds, and what follows.",
+   "source": null,
+   "couleur2": "#8FA0C8"
+  },
+  {
+   "id": "carmin",
+   "piece": "B530357C",
+   "couleur": "#A31621",
+   "fr": "Rouge Carmin",
+   "en": "Carmine",
+   "mot_fr": "Assorti aux orteils. Forcément.",
+   "mot_en": "Matches her toes. Obviously.",
+   "source": null
+  },
+  {
+   "id": "stiletto",
+   "piece": "FB12B332",
+   "couleur": "#A00D1B",
+   "fr": "Stiletto Rouge",
+   "en": "Red Stiletto",
+   "mot_fr": "Long, pointu, sans excuses.",
+   "mot_en": "Long, sharp, unapologetic.",
+   "source": null
+  },
+  {
+   "id": "felin",
+   "piece": "97332679",
+   "couleur": "#C08B4F",
+   "fr": "Félin et Roses",
+   "en": "Feline Roses",
+   "mot_fr": "Elle ronronne. Parfois elle griffe.",
+   "mot_en": "She purrs. Sometimes she claws.",
+   "source": null,
+   "couleur2": "#8E1F2B"
+  },
+  {
+   "id": "rose_noire",
+   "piece": "7F418A51",
+   "couleur": "#4A1018",
+   "fr": "Rose Noire",
+   "en": "Black Rose",
+   "mot_fr": "Offerte sans carte. Vous savez.",
+   "mot_en": "Sent without a card. You know.",
+   "source": null
+  },
+  {
+   "id": "panthere",
+   "piece": "E6584A62",
+   "couleur": "#141416",
+   "fr": "Panthère",
+   "en": "Panther",
+   "mot_fr": "Noire, avec un seul doigt tacheté.",
+   "mot_en": "Black, with one spotted finger.",
+   "source": null,
+   "couleur2": "#A9804A"
+  },
+  {
+   "id": "tigre",
+   "piece": "8D04F557",
+   "couleur": "#D9A077",
+   "fr": "French Tigre",
+   "en": "Tiger French",
+   "mot_fr": "Sage en haut. Sauvage au bout.",
+   "mot_en": "Tame at the top. Wild at the tip.",
+   "source": null,
+   "couleur2": "#D4691E"
+  },
+  {
+   "id": "prune",
+   "piece": "027B4B39",
+   "couleur": "#453750",
+   "fr": "Prune Mate",
+   "en": "Matte Plum",
+   "mot_fr": "Mûre à point.",
+   "mot_en": "Perfectly ripe.",
+   "source": null
+  },
+  {
+   "id": "gothique",
+   "piece": "F0C2ACD9",
+   "couleur": "#DDA08A",
+   "fr": "Lettres Gothiques",
+   "en": "Gothic Letters",
+   "mot_fr": "Un mot par doigt. Le vôtre peut-être.",
+   "mot_en": "A letter each. Maybe yours.",
+   "source": null,
+   "couleur2": "#17171A"
+  },
+  {
+   "id": "sherif",
+   "piece": "8FFBF352",
+   "couleur": "#B98A7C",
+   "fr": "Étoiles Bordeaux",
+   "en": "Burgundy Stars",
+   "mot_fr": "Arrêtez-moi.",
+   "mot_en": "Arrest me.",
+   "source": null,
+   "couleur2": "#5A1420"
+  },
+  {
+   "id": "dentelle",
+   "piece": "EE9BFB75",
+   "couleur": "#B79A83",
+   "fr": "Dentelle",
+   "en": "Lace",
+   "mot_fr": "Ce qu'elle montre. Ce qu'elle cache.",
+   "mot_en": "What it shows. What it hides.",
+   "source": null,
+   "couleur2": "#1A1718"
+  },
+  {
+   "id": "crane",
+   "piece": "5AB17B54",
+   "couleur": "#A88672",
+   "fr": "Memento",
+   "en": "Memento",
+   "mot_fr": "Un petit crâne. Pour rester sérieux.",
+   "mot_en": "A tiny skull. To stay serious.",
+   "source": null,
+   "couleur2": "#5B4640"
+  },
+  {
+   "id": "damier",
+   "piece": "BFDEFD70",
+   "couleur": "#D3A27C",
+   "fr": "Damier",
+   "en": "Checkers",
+   "mot_fr": "À vous de jouer.",
+   "mot_en": "Your move.",
+   "source": null,
+   "couleur2": "#17171A"
+  },
+  {
+   "id": "citron",
+   "piece": "90C2CD84",
+   "couleur": "#EADB52",
+   "fr": "Citron Pressé",
+   "en": "Squeezed Lemon",
+   "mot_fr": "Acide. On en redemande.",
+   "mot_en": "Sour. You'll want more.",
+   "source": null
+  },
+  {
+   "id": "peche",
+   "piece": "AB404A14",
+   "couleur": "#E3A096",
+   "fr": "Pêche",
+   "en": "Peach",
+   "mot_fr": "Douce, et un peu de duvet.",
+   "mot_en": "Soft, with a little fuzz.",
+   "source": null
+  },
+  {
+   "id": "eventail",
+   "piece": "131916E3",
+   "couleur": "#D3A089",
+   "fr": "Éventails",
+   "en": "Fans",
+   "mot_fr": "Pour les soirées trop chaudes.",
+   "mot_en": "For nights that get too warm.",
+   "source": null,
+   "couleur2": "#5A4630"
+  },
+  {
+   "id": "chrome",
+   "piece": "85F70AC1",
+   "couleur": "#4C4C50",
+   "fr": "Chrome Noir",
+   "en": "Black Chrome",
+   "mot_fr": "Votre reflet, à ses pieds.",
+   "mot_en": "Your reflection, at her feet.",
+   "source": null
+  },
+  {
+   "id": "clous",
+   "piece": "6C4B9D76",
+   "couleur": "#C39A86",
+   "fr": "Clous et Nude",
+   "en": "Studs and Nude",
+   "mot_fr": "Doux dessous, dur dessus.",
+   "mot_en": "Soft below, hard above.",
+   "source": null,
+   "couleur2": "#5E5E63"
+  },
+  {
+   "id": "rosee",
+   "piece": "163987C2",
+   "couleur": "#C98F7E",
+   "fr": "Chrome Rosé",
+   "en": "Rosé Chrome",
+   "mot_fr": "À servir frais.",
+   "mot_en": "Serve chilled.",
+   "source": null
+  },
+  {
+   "id": "lait",
+   "piece": "E232732E",
+   "couleur": "#F0DFCD",
+   "fr": "Lait Chaud",
+   "en": "Warm Milk",
+   "mot_fr": "Avant de dormir. Ou pas.",
+   "mot_en": "Before bed. Or not.",
+   "source": null
+  },
+  {
+   "id": "croco",
+   "piece": "8FEE824D",
+   "couleur": "#D9C3A6",
+   "fr": "Croco Nacré",
+   "en": "Pearl Croc",
+   "mot_fr": "Elle mord en douceur.",
+   "mot_en": "A gentle bite.",
+   "source": null,
+   "couleur2": "#C6B7D0"
+  },
+  {
+   "id": "orange",
+   "piece": "68BD935D",
+   "couleur": "#D6481F",
+   "fr": "Orange Sanguine",
+   "en": "Blood Orange",
+   "mot_fr": "Vif, juteux, dangereux.",
+   "mot_en": "Bright, juicy, dangerous.",
+   "source": null
+  },
+  {
+   "id": "python",
+   "piece": "7CACD44C",
+   "couleur": "#8C7B66",
+   "fr": "Python",
+   "en": "Python",
+   "mot_fr": "Il serre. Lentement.",
+   "mot_en": "It squeezes. Slowly.",
+   "source": null,
+   "couleur2": "#1C1A18"
+  },
+  {
+   "id": "crepuscule",
+   "piece": "C61BEEA7",
+   "couleur": "#6C74C9",
+   "fr": "Crépuscule",
+   "en": "Twilight",
+   "mot_fr": "Bleu, violet, et plus si affinités.",
+   "mot_en": "Blue, violet, and maybe more.",
+   "source": null,
+   "couleur2": "#A86BC4"
+  },
+  {
+   "id": "lunes",
+   "piece": "2AFBB0EB",
+   "couleur": "#E9DFCF",
+   "fr": "Nuit de Lunes",
+   "en": "Moon Night",
+   "mot_fr": "Croissants et paillettes.",
+   "mot_en": "Crescents and glitter.",
+   "source": null,
+   "couleur2": "#4A4668"
+  },
+  {
+   "id": "pomme",
+   "piece": "08C5CE09",
+   "couleur": "#74C264",
+   "fr": "Pomme Défendue",
+   "en": "Forbidden Apple",
+   "mot_fr": "Croquez.",
+   "mot_en": "Bite.",
+   "source": null
+  },
+  {
+   "id": "ardoise",
+   "piece": "694F0FC3",
+   "couleur": "#6B6560",
+   "fr": "Ardoise",
+   "en": "Slate",
+   "mot_fr": "Effacez tout. Recommencez.",
+   "mot_en": "Wipe it clean. Start again.",
+   "source": null
+  },
+  {
+   "id": "flammes",
+   "piece": "B8CBE226",
+   "couleur": "#C98658",
+   "fr": "Flammes",
+   "en": "Flames",
+   "mot_fr": "Ne jouez pas avec. Enfin, si.",
+   "mot_en": "Don't play with it. Well, do.",
+   "source": null,
+   "couleur2": "#17120F"
+  },
+  {
+   "id": "coeurs",
+   "piece": "30A99802",
+   "couleur": "#CFA2A6",
+   "fr": "Petits Cœurs",
+   "en": "Little Hearts",
+   "mot_fr": "Elle en a pour vous.",
+   "mot_en": "She has some for you.",
+   "source": null,
+   "couleur2": "#6A1A2C"
+  },
+  {
+   "id": "baiser",
+   "piece": "5DABFB45",
+   "couleur": "#D3A093",
+   "fr": "French Baiser",
+   "en": "French Kiss",
+   "mot_fr": "Un cœur au bout de chaque doigt.",
+   "mot_en": "A heart on every fingertip.",
+   "source": null,
+   "couleur2": "#7A1230"
+  },
+  {
+   "id": "bandedessinee",
+   "piece": "36F433DA",
+   "couleur": "#D79B7F",
+   "fr": "Bonbons Acides",
+   "en": "Sour Candy",
+   "mot_fr": "Cinq doigts, cinq bêtises.",
+   "mot_en": "Five fingers, five bad ideas.",
+   "source": null,
+   "couleur2": "#D6338A"
+  },
+  {
+   "id": "fil",
+   "piece": "939B5B9D",
+   "couleur": "#C79A7E",
+   "fr": "Fils d'Argent",
+   "en": "Silver Threads",
+   "mot_fr": "Une toile. Vous êtes dedans.",
+   "mot_en": "A web. You're in it.",
+   "source": null,
+   "couleur2": "#D5D7DC"
+  },
+  {
+   "id": "craie",
+   "piece": "D5553650",
+   "couleur": "#EBD9D3",
+   "fr": "Blanc Craie",
+   "en": "Chalk White",
+   "mot_fr": "Pour écrire son nom au tableau.",
+   "mot_en": "To write her name on the board.",
+   "source": null
+  }
+ ],
+ "looks": [
+  {
+   "id": "culte",
+   "fr": "Culte du Pied",
+   "en": "Foot Cult",
+   "say_fr": "Rouge, chaîne, genoux.",
+   "say_en": "Red, chain, knees.",
+   "toe": "adoration",
+   "ank": "maille",
+   "hand": "carmin",
+   "ring": "promesse"
+  },
+  {
+   "id": "donjon",
+   "fr": "Maîtresse de Maison",
+   "en": "Lady of the House",
+   "say_fr": "Noir latex et clous. Demandez la permission.",
+   "say_en": "Latex black and studs. Ask permission.",
+   "toe": "latex",
+   "ank": "menottes",
+   "hand": "chrome",
+   "ring": "couronnes"
+  },
+  {
+   "id": "mariee",
+   "fr": "La Mariée Pieds Nus",
+   "en": "The Barefoot Bride",
+   "say_fr": "Blanc, argent, et deux alliances.",
+   "say_en": "White, silver, and two vows.",
+   "toe": "draps",
+   "ank": "coeur",
+   "hand": "lait",
+   "ring": "alliance"
+  },
+  {
+   "id": "plage",
+   "fr": "Vice Beach",
+   "en": "Vice Beach",
+   "say_fr": "Orange braise et sable partout.",
+   "say_en": "Ember orange and sand everywhere.",
+   "toe": "braise",
+   "ank": "double",
+   "hand": "orange",
+   "ring": "caprice"
+  },
+  {
+   "id": "bonbon",
+   "fr": "Boutique de Bonbons",
+   "en": "Candy Shop",
+   "say_fr": "Rose partout. On ne touche pas la vitrine.",
+   "say_en": "Pink all over. Don't touch the glass.",
+   "toe": "bonbon",
+   "ank": "coeur",
+   "hand": "bandedessinee",
+   "ring": "none"
+  },
+  {
+   "id": "neon",
+   "fr": "Néon Fuchsia",
+   "en": "Fuchsia Neon",
+   "say_fr": "Pour danser jusqu'à perdre ses chaussures.",
+   "say_en": "For dancing until the shoes are lost.",
+   "toe": "interdit",
+   "ank": "nuit",
+   "hand": "crepuscule",
+   "ring": "duo"
+  },
+  {
+   "id": "sage",
+   "fr": "Presque Sage",
+   "en": "Almost Good",
+   "say_fr": "Nu, discret, coupable quand même.",
+   "say_en": "Nude, discreet, guilty anyway.",
+   "toe": "nu",
+   "ank": "maille",
+   "hand": "peche",
+   "ring": "none"
+  },
+  {
+   "id": "fauve",
+   "fr": "Fauve",
+   "en": "Wildcat",
+   "say_fr": "Or au pied, griffes tigrées.",
+   "say_en": "Gold below, tiger claws above.",
+   "toe": "or",
+   "ank": "secret",
+   "hand": "tigre",
+   "ring": "souveraine"
+  },
+  {
+   "id": "glace",
+   "fr": "Reine des Glaces",
+   "en": "Ice Queen",
+   "say_fr": "Froide. Demandez-lui de vous réchauffer.",
+   "say_en": "Cold. Ask her to warm you up.",
+   "toe": "glacon",
+   "ank": "double",
+   "hand": "craie",
+   "ring": "trio"
+  },
+  {
+   "id": "fraise",
+   "fr": "Fraise Écrasée",
+   "en": "Crushed Berries",
+   "say_fr": "Framboise aux orteils, cœurs aux doigts.",
+   "say_en": "Raspberry toes, hearts on her fingers.",
+   "toe": "framboise",
+   "ank": "coeur",
+   "hand": "baiser",
+   "ring": "promesse"
+  }
+ ]
 };

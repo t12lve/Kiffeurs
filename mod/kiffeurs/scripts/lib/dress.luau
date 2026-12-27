@@ -10,12 +10,13 @@ local BASE = "0x44E21C90" -- base variant, taken by every polish and anklet
 local LUCIA = "3F959856"
 local MONITOR = { ["71FA0D78"] = true, ["843B3916"] = true } -- the court's ankle monitor: never replaced
 local LOAD_LIMIT, STEP = 8000, 50 -- ms
+local DRAWS = 24 -- how many times to ask for an outfit before giving up
 
 -- slot -> the game's tag
 Dress.SLOTS = { "toe", "ank", "hand", "shoe" }
 local TAG = { toe = "toenails", ank = "anklets", hand = "fingernails", shoe = "shoes" }
 
-local held = {} -- "model:outfit" -> request handle: a borrowed piece stays loaded while its outfit is held
+local held = {} -- "model:piece" -> request handle: a borrowed piece stays loaded while its outfit is held
 
 function Dress.piece(hash) return BASE .. hash end
 local function hash_of(piece) return string.upper(string.sub(piece, 11, 18)) end
@@ -88,15 +89,32 @@ local function wait_for(req)
     return false
 end
 
--- keeps the outfit that carries a borrowed piece loaded; source = { model, outfit hash }
-local function hold(source)
-    local key = source[1] .. ":" .. source[2]
-    if held[key] then return key end
-    local ok, req = pcall(N, "VISE::_REQUEST_MODEL_OUTFIT", "u64,u32->h", vise.mm3_64(source[1]), tonumber(source[2], 16))
-    if not ok or not vise.native.handle_valid(req) then return nil end
-    if not wait_for(req) then pcall(N, "MISC::_RELEASE_OUTFIT_REQUEST", "h->", req); return nil end
-    held[key] = req
-    return key
+local function loaded(piece)
+    local c = N("MISC::_REQUEST_OUTFIT_COLLECTION", "->i32")
+    local ok = yes("MISC::_INSERT_OUTFIT_COLLECTION_ITEM", "i32,u64->b", c, piece)
+    release(c)
+    return ok
+end
+
+-- keeps an outfit that carries a borrowed piece loaded; source = { model, outfit hash, more outfit hashes... }
+-- the game dresses passers-by at random, so one outfit may come with or without the piece: ask again until it is there
+local function hold(source, piece)
+    local key = source[1] .. ":" .. piece
+    if held[key] and loaded(piece) then return key end
+    for try = 1, DRAWS do
+        local outfit = source[2 + (try - 1) % (#source - 1)]
+        local ok, req = pcall(N, "VISE::_REQUEST_MODEL_OUTFIT", "u64,u32->h", vise.mm3_64(source[1]), tonumber(outfit, 16))
+        if ok and vise.native.handle_valid(req) then
+            if wait_for(req) and loaded(piece) then
+                if held[key] then pcall(N, "MISC::_RELEASE_OUTFIT_REQUEST", "h->", held[key]) end
+                held[key] = req
+                return key
+            end
+            pcall(N, "MISC::_RELEASE_OUTFIT_REQUEST", "h->", req)
+        end
+        vise.wait(STEP)
+    end
+    return nil
 end
 
 -- releases every held outfit but the ones in keep
@@ -110,13 +128,13 @@ function Dress.let_go(keep)
 end
 
 -- Puts target[slot] ("piece,piece", "" for nothing, nil to leave the slot) on her. Returns true, or false and a reason.
--- sources: slot -> { model, outfit } for borrowed pieces.
+-- sources: slot -> { model, outfit, ... } for borrowed pieces.
 function Dress.put(target, sources)
     local worn = Dress.read()
     if not worn then return false, "unreadable" end
     local keep = {}
     for slot, source in sources do
-        local key = hold(source)
+        local key = hold(source, target[slot])
         if not key then return false, "missing" end
         keep[key] = true
     end

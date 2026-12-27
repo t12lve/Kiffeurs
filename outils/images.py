@@ -40,7 +40,14 @@ def poser(nom, coul, alpha):
     im = Image.fromarray(np.dstack([np.clip(coul, 0, 255) if coul.ndim == 3 else np.dstack([coul] * 3), alpha * 255]).round().astype("uint8"))
     c = Image.new("RGBA", (384, 384)); c.paste(im, ((384 - W) // 2, (384 - H) // 2)); c.save(A / (nom + ".png"))
 poser("foot", nue[..., :3], nue[..., 3] / 255); poser("foot_nails", base_o, ongles); poser("foot_shine", np.full((H, W), 255.), reflet); poser("chain", base_c, chaine)
-for n in ("foot", "foot_nails", "foot_shine", "chain", "hand", "hand_nails", "hand_shine", "heart"): shutil.copy(A / (n + ".png"), U)
+# les bagues : un arc d'argent tresse a la base de chaque orteil (centre x, y, demi-largeur, dans pied.png)
+for n, (cx, cy, l) in enumerate(((31, 66, 27), (81, 58, 14.5), (115, 66, 13)), 1):
+    k = 8; c = Image.new("RGBA", (W * k, H * k)); d = ImageDraw.Draw(c); boite = lambda e: [(cx - l - e) * k, (cy - l * .38 - e) * k, (cx + l + e) * k, (cy + l * .38 + e) * k]
+    d.arc(boite(1.6), 8, 172, "#4A4C52", round(7.4 * k)); d.arc(boite(.8), 10, 170, "#D5D8DE", round(5.6 * k))
+    for a in range(14, 168, 11): d.arc(boite(.8), a, a + 2, "#7C8088", round(5.6 * k))
+    d.arc(boite(-.8), 60, 118, "#FFFFFF", round(1.4 * k)); c = c.resize((W, H), Image.LANCZOS)
+    f = Image.new("RGBA", (384, 384)); f.paste(c, ((384 - W) // 2, (384 - H) // 2)); f.save(A / f"ring{n}.png")
+for n in ("ring1", "ring2", "ring3", "foot", "foot_nails", "foot_shine", "chain", "hand", "hand_nails", "hand_shine", "heart"): shutil.copy(A / (n + ".png"), U)
 
 # icones : les orteils du logo sur fond nuit ; de pres pour les petites tailles
 def icone(n, large, haut, gauche):

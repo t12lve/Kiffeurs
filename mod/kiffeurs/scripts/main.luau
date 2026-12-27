@@ -6,6 +6,7 @@ local Closet = require("@/closet")(Dress, Catalog)
 local Words = require("@/words")
 local View = require("@/view")
 local Toes = require("@/toes")
+local Rings = require("@/rings")
 local Panel = require("@/panel")
 local Input = require("ui_kit_input")
 local Game = require("ui_kit_game")
@@ -21,14 +22,13 @@ if not table.find(KEYS, set.key) then set.key = KEYS[1] end
 Words.lang = set.lang
 local loves = vise.storage.get("loves")
 if type(loves) ~= "table" then loves = {} end
-local mine = vise.storage.get("looks") -- the player's own looks: { toe, ank, hand }
+local mine = vise.storage.get("looks") -- the player's own looks: { toe, ank, ring, hand }
 if type(mine) ~= "table" then mine = {} end
 local function keep_settings() vise.storage.set("settings", set) end
 
 -- pages -------------------------------------------------------------------------------------------------------------
-Panel.tabs = { "toe", "ank", "hand", "look", "room", "set" }
-if #Catalog.items.ank == 0 then table.remove(Panel.tabs, table.find(Panel.tabs, "ank")) end
-if #Catalog.items.hand == 0 then table.remove(Panel.tabs, table.find(Panel.tabs, "hand")) end
+Panel.tabs = { "toe", "ank", "ring", "hand", "look", "room", "set" }
+local PARTS = { "toe", "ank", "ring", "hand" }
 local at = {} -- tab -> cursor
 local build -- redraws the page after a change
 
@@ -41,13 +41,13 @@ local function slot_page(slot)
     local items = {}
     local function add(id, name, say, it)
         table.insert(items, {
-            name = name, say = say, rgb = it and it.rgb, on = Closet.want[slot] == id, love = loves[slot .. ":" .. id] == true,
+            name = name, say = say, rgb = it and it.rgb, tip = it and it.tip, rings = it and it.poses, on = Closet.want[slot] == id, love = loves[slot .. ":" .. id] == true,
             pick = function() Closet.choose(slot, id) end,
             fav = it and function() local k = slot .. ":" .. id; loves[k] = if loves[k] then nil else true; vise.storage.set("loves", loves) end,
-            look = if slot == "toe" then { toe = id } elseif slot == "ank" then { ank = id } else { hand = id },
+            look = { [slot] = id },
         })
     end
-    add("own", Words.get("own"), Words.get("own_say"))
+    if slot == "ring" then add("own", Words.get("bare"), Words.get("bare_say")) else add("own", Words.get("own"), Words.get("own_say")) end
     if slot == "ank" then add("none", Words.get("none"), Words.get("none_say")) end
     local loved, rest = {}, {}
     for _, it in Catalog.items[slot] do table.insert(if loves[slot .. ":" .. it.id] then loved else rest, it) end
@@ -64,9 +64,9 @@ local function look_page()
     local items = {}
     local function add(look, name, say, fav, love)
         local swatches = {}
-        for _, slot in { "toe", "ank", "hand" } do local c = rgb_of(slot, look[slot]); if c then table.insert(swatches, c) end end
+        for _, slot in PARTS do local c = rgb_of(slot, look[slot]); if c then table.insert(swatches, c) end end
         local on = true
-        for _, slot in { "toe", "ank", "hand" } do if Closet.want[slot] ~= (look[slot] or "own") then on = false end end
+        for _, slot in PARTS do local id = look[slot] or "own"; if slot == "ring" and id == "none" then id = "own" end; if Closet.want[slot] ~= id then on = false end end
         table.insert(items, { name = name, say = say, swatches = swatches, on = on, love = love, fav = fav, look = look, pick = function() Closet.choose_all(look) end })
     end
     for i, look in mine do
@@ -76,7 +76,7 @@ local function look_page()
     for _, look in Catalog.looks do add(look, Words.of(look), Words.of(look, "say")) end
     if #mine < LOOKS_MAX then
         table.insert(items, { name = Words.get("look_keep"), say = Words.get("say_keep"), value = "+", pick = function()
-            table.insert(mine, 1, { toe = Closet.want.toe, ank = Closet.want.ank, hand = Closet.want.hand })
+            table.insert(mine, 1, { toe = Closet.want.toe, ank = Closet.want.ank, ring = Closet.want.ring, hand = Closet.want.hand })
             vise.storage.set("looks", mine)
         end })
     end
@@ -89,7 +89,7 @@ local function next_hand_view() View.show(View.after(View.at, true)) end
 
 local function surprise()
     local look = {}
-    for _, slot in { "toe", "ank", "hand" } do
+    for _, slot in PARTS do
         local list = Catalog.items[slot]
         if #list > 0 then look[slot] = list[math.random(#list)].id end
     end
@@ -132,7 +132,9 @@ local function preview()
         return rgb_of(slot, id)
     end
     if Panel.tabs[Panel.tab] == "hand" then return { art = "hand", rgb = of("hand") or { 0.85, 0.66, 0.6 } } end
-    return { art = "foot", rgb = of("toe") or { 0.85, 0.66, 0.6 }, chain = of("ank") }
+    local ring = look.ring or Closet.want.ring
+    local poses = Catalog.find("ring", ring)
+    return { art = "foot", rgb = of("toe") or { 0.85, 0.66, 0.6 }, chain = of("ank"), rings = poses and poses.poses }
 end
 
 function build()
@@ -148,7 +150,7 @@ function build()
 end
 
 -- app mailbox -------------------------------------------------------------------------------------------------------
--- app -> game: {"menu_id":"kiffeurs","k":"seq=12;toe=or;ank=none;hand=own;shoe=own;act=view"}
+-- app -> game: {"menu_id":"kiffeurs","k":"seq=12;toe=or;ank=none;ring=duo;hand=own;shoe=own;view=close;act=wiggle"}
 local seen, ack = nil, 0
 local function fields(raw)
     if type(raw) ~= "string" or not string.find(raw, '"menu_id"%s*:%s*"kiffeurs"') then return nil end
@@ -169,10 +171,11 @@ local function mailbox()
     local f = if ok then fields(raw) else nil
     if not f or f.seq == seen then return end
     seen, ack = f.seq, tonumber(f.seq)
-    if f.toe or f.ank or f.hand then
-        Closet.choose_all({ toe = f.toe or Closet.want.toe, ank = f.ank or Closet.want.ank, hand = f.hand or Closet.want.hand })
+    if f.toe or f.ank or f.ring or f.hand then
+        Closet.choose_all({ toe = f.toe or Closet.want.toe, ank = f.ank or Closet.want.ank, ring = f.ring or Closet.want.ring, hand = f.hand or Closet.want.hand })
     end
     if f.shoe then Closet.choose("shoe", f.shoe) end
+    if f.view then View.show_named(f.view) end
     if f.act and ACTS[f.act] then ACTS[f.act]() end
     Closet.rev += 1
 end
@@ -213,7 +216,7 @@ vise.on_tick(function(dt)
         for i, action in { "tab_left", "tab_right" } do
             if Input.pressed(action) then Panel.tab = (Panel.tab - 1 + (if i == 1 then -1 else 1)) % #Panel.tabs + 1; Panel.first = 1; acted = true end
         end
-        if View.at and (View.list[View.at].hand == true) ~= on_hands() then View.show(View.after(nil, on_hands())) end
+        if View.at and (View.list[View.at].hand ~= nil) ~= on_hands() then View.show(View.after(nil, on_hands())) end
         for action, d in { up = { 0, -1 }, down = { 0, 1 }, left = { -1, 0 }, right = { 1, 0 } } do
             if Input.pressed(action) and Panel.move(d[1], d[2]) then at[Panel.tabs[Panel.tab]] = Panel.page.at; acted = true end
         end
@@ -246,11 +249,24 @@ vise.on_tick(function(dt)
 end)
 vise.timer.every(4000, tell)
 
+-- the rings may wait too
+local ring_pause = 0
+vise.on_tick(function(dt)
+    ring_pause -= if type(dt) == "number" and dt > 0 then dt else 1 / 60
+    if ring_pause > 0 then return end
+    ring_pause = 0.25
+    local why = Dress.refusal()
+    local ped = if why ~= "absent" and why ~= "jason" then Dress.me() else nil
+    local ok, id = pcall(Rings.step, ped, Catalog.find("ring", Closet.want.ring))
+    if ok then Closet.ringed(id) else ring_pause = 5; vise.log("kiffeurs: rings " .. tostring(id)) end
+end)
+
 if vise.ui.available() then vise.ui.on_hud(Panel.draw) end
 vise.on_unload(function(reason)
     if reason == "shutdown" then return end
     View.close()
     Toes.stop()
-    Dress.let_go()
+    Rings.drop()
+    -- the borrowed outfits are not released here: she may still wear a piece of them
 end)
 vise.log("kiffeurs " .. VERSION .. ": " .. string.format(Words.get("hello"), set.key))

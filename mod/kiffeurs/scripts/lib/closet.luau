@@ -25,8 +25,15 @@ for _, slot in Dress.SLOTS do
     if id ~= "none" and not Catalog.find(slot, id) then Closet.want[slot] = "own" end
     if type(ever[slot]) ~= "table" then ever[slot] = {} end
 end
+-- toe rings are not a piece of her outfit: rings.luau puts them on, and "own" means no ring
+if not Catalog.find("ring", Closet.want.ring) then Closet.want.ring = "own" end
+Closet.worn.ring = "own"
 
 local dirty, fails = false, 0
+-- a borrowed piece she may still wear from before this load: ask for its outfit again, so that it stays loaded
+if Closet.auto then
+    for _, slot in Dress.SLOTS do local it = Catalog.find(slot, Closet.want[slot]); if it and it.source then dirty = true end end
+end
 
 local function keep()
     Closet.rev += 1
@@ -66,7 +73,7 @@ local function plan(worn)
     return target, sources, blocked
 end
 
-local function touch() dirty, fails, Closet.why = true, 0, nil; keep() end
+local function touch() dirty, fails, Closet.state, Closet.why = true, 0, "working", nil; keep() end
 
 function Closet.choose(slot, id)
     if id ~= "own" and id ~= "none" and not Catalog.find(slot, id) then return false end
@@ -78,8 +85,9 @@ end
 
 -- a look sets toes, ankle and hands together
 function Closet.choose_all(want)
-    for _, slot in { "toe", "ank", "hand" } do
+    for _, slot in { "toe", "ank", "ring", "hand" } do
         local id = want[slot] or "own"
+        if id == "none" and slot == "ring" then id = "own" end
         if id == "own" or (id == "none" and slot == "ank") or Catalog.find(slot, id) then Closet.want[slot] = id end
     end
     touch()
@@ -87,7 +95,14 @@ end
 
 function Closet.restore()
     for _, slot in Dress.SLOTS do Closet.want[slot] = "own" end
+    Closet.want.ring = "own"
     touch()
+end
+
+-- what rings.luau says she wears on her toes
+function Closet.ringed(id)
+    if id == "none" then id = "own" end
+    if Closet.worn.ring ~= id then Closet.worn.ring = id; Closet.rev += 1 end
 end
 
 function Closet.set_auto(on) Closet.auto = on; keep() end
