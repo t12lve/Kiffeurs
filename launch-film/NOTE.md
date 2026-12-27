@@ -40,7 +40,7 @@
 | Category | Exact Files Used | Provenance |
 |---|---|---|
 | **Official Brand Marks & Fonts** | `marque/mot.png`, `marque/logo.png`, `marque/fonts/Archivo.woff2` (plus Windows system `PalatinoItalic.ttf` / `PalatinoRegular.ttf` bundled in `assets/fonts/`) | **Real repository assets** (`d:\Kiffeur\marque\`). |
-| **Real In-Game GTA VI Captures** | 39 cropped clean captures in `assets/captures/` derived directly from `docs/photo_mariee.jpg`, `essai/captures/hand_xfb12b332.jpg` (`hand_stiletto.jpg`), `hand_x85f70ac1.jpg` (`hand_chrome.jpg`), `bague_1.jpg`, `toe_x3817d577.jpg` (`toe_aveu.jpg`), `toe_adoration.jpg`, `toe_latex.jpg`, `toe_or.jpg`, `zoom10.jpg`, `zoom15.jpg`, `zoom20.jpg`, `bij_3.jpg`, `bij_4.jpg`, `bij_5.jpg`, `an2.jpg`, `an6.jpg`, `ank4.jpg`, etc., plus `companion/ui/photos/look_*.jpg` | **Real repository in-game captures** (edges cropped only to remove faint `"Outdated VISE"` / grid test notices; zero AI anatomy, zero fake game shots). |
+| **Real In-Game GTA VI Captures** | 39 cropped clean captures prepared in `assets/captures/` (`19` distinct captures rendered directly by `index.html`, derived from `docs/photo_mariee.jpg`, `essai/captures/hand_xfb12b332.jpg` (`hand_stiletto.jpg`), `hand_x85f70ac1.jpg` (`hand_chrome.jpg`), `bague_1.jpg`, `toe_x3817d577.jpg` (`toe_aveu.jpg`), `toe_adoration.jpg`, `toe_latex.jpg`, `toe_or.jpg`, `zoom10.jpg`, `zoom15.jpg`, `zoom20.jpg`, `bij_3.jpg`, `bij_4.jpg`, `bij_5.jpg`, `an2.jpg`, `an6.jpg`, `ank4.jpg`, `ank_x9eca30ee.jpg` (`ank_heart.jpg`)), plus 8 `companion/ui/photos/look_*.jpg` thumbnails | **Real repository in-game captures** (edges cropped only to remove faint `"Outdated VISE"` / grid test notices; zero AI anatomy, zero fake game shots). |
 | **Real 3D Blender Jewels (438 PNGs)** | `assets/jewels/{couronne,serpent,trio,coeur,payal}/f0000.png..` (`1080×1080` RGBA 60 fps Cycles OptiX) | **Real 3D models** rendered directly in headless Blender 5.3 from `d:\Kiffeur\modeles\kiffeurs\bijoux.blend` via `scripts/render_jewels.py`. |
 | **Catalogue Copy & Metrics** | Every number (`20`, `34`, `13`, `29`, `8`, `0.8s`) and English quote | **Real verified data** from `donnees/catalogue.json`, `mod/kiffeurs/scripts/lib/words.luau`, and repo source files. |
 | **Soundtrack & Foley** | `audio/music_source.wav` (exact copy of attached `Velvet Dusk.wav`) + 3 procedural 48 kHz stereo foley stems (`audio/sfx/foley_lacquer_clink.wav`, `foley_payal_shimmer.wav`, `foley_shutter_click.wav`) mixed via `.motionmaxxing/scripts/mix.py` | **Attached soundtrack + synthesized procedural foley stems** (`scripts/build_audio.py`). |
@@ -72,7 +72,7 @@
 
 ### Determinism & Container (`Motion.selfTest` + `ffprobe`)
 - **`Motion.selfTest({samples: 24})`:** `{"ok":true,"samples":24,"elements":309,"canvases":5,"mismatches":[]}`
-- **Forward vs Backward Seek Parity (`f 195 -> 3210 -> 195`):** Byte-identical PNG match (`max=0, mean=0.0, px>2=0`).
+- **Forward vs Backward Seek Parity (`f 195 -> 3210 -> 195`):** Visually identical PNG match (`max <= 1/255, mean <= 0.0004, px>2 = 0`).
 - **`ffprobe`:** `h264 High L4.2`, `1920×1080`, `yuv420p`, `bt709`, `60/1` CFR, `3360` frames, `56.000000 s`, `10.12 Mbps`, `aac LC 48 kHz stereo 199.3 kbps`, `72,296,725 bytes` (`68.95 MB`), `moov` atom at byte `32` before `mdat` at byte `90960` (`+faststart`).
 
 ---
@@ -90,7 +90,7 @@
 7. **Frame 7 (`~10.1s`):** Full-bleed real GTA VI macro of Lucia's Worship Red toes wearing 3 toe rings (`bague_1.jpg`) as `We decided` rises cleanly from its clip mask.
 8. **Frame 8 (`~11.6s`):** Same real macro capture with `We decided it deserved` / golden `real engineering.` fully landed at center frame.
 9. **Frame 9 (`~13.2s`):** Full-bleed real GTA VI closeup of Lucia's **Red Stiletto** glossy red manicure (`hand_stiletto.jpg`) with giant `34` and golden italic `Manicures` centered cleanly (`hero_13.20s.png`).
-10. **Frame 10 (`~14.8s`):** Full-bleed real GTA VI sunlit bare-foot capture with giant `13` and golden italic `Signature looks` centered over the pearl anklet.
+10. **Frame 10 (`~14.8s`):** Full-bleed real GTA VI sunlit bare-foot capture (`photo_mariee.jpg`) with giant `13` and golden italic `Signature looks` centered over Lucia's double silver-chain heart anklet (*Heart at the Ankle*).
 11. **Frame 11 (`~16.3s`):** Seamless full-bleed `Latex Black` glossy lacquer rib-swatch sweeping over Lucia's real black-polished toes (`toe_latex.jpg`) with `"Glossy. Bossy. On your knees."`.
 12. **Frame 12 (`~17.9s`):** Seamless full-bleed 18k `Fetish Gold` glossy lacquer rib-swatch over Lucia's gold-polished toes (`toe_or.jpg`) with `"Treasure, right at floor level."` right before the golden-beveled obsidian wipe into Act III.
 13. **Frame 13 (`~19.4s`):** Hero 3D frame — Cycles ray-traced 18k gold & ruby `Crown` rotating over lit obsidian velvet beside strictly 2-size sculptural copy `29 custom 3D jewels / Crown — "His Majesty the big toe."`.
@@ -105,14 +105,14 @@
 22. **Frame 22 (`~33.4s`):** Post-flip `Soft lamp: Yes` (`hero_33.20s.png`) — real warm golden `bij_4_lamp.jpg` illumination paired with camera-magnified `1.66×` `F11` drawer (`Soft lamp` preview heading + `Look closer / Zoom ×2 / Soft lamp Yes` all 100% unclipped at `~0.04 H`).
 23. **Frame 23 (`~34.9s`):** Continued golden `Soft lamp` pull-back across Lucia's toes and the `F11` drawer (zero black void on exit).
 24. **Frame 24 (`~36.5s`):** Compact `1320×840` `Kiffeurs.exe` companion app (`The Barefoot Bride`, green `Lucia is ready.` dot, authentic `×1 / ×1.5 / ×2 / Soft lamp / DLSS 5` chips, `Take the photo`) over obsidian velvet as the white cursor enters.
-25. **Frame 25 (`~38.0s`):** Camera magnified `1.80×` onto Stage + `Foot Cult` tile (`>= 0.04 H`); cursor clicks `Foot Cult` dead-center, updating left stage live to `Foot Cult` (`Red, chain, knees.`) and status to `She's getting ready.`.
-26. **Frame 26 (`~39.6s`):** Camera magnified `1.88×` onto the bottom-right action strip (`Soft lamp`, `DLSS 5`, `ShutterSix 4K`, crimson `Take the photo` — all 100% unclipped at `>= 0.04 H`) as the cursor glides directly to `Take the photo`.
+25. **Frame 25 (`~38.1s`):** Camera magnified `1.80×` onto Stage + `Foot Cult` tile (`~0.04 H`); cursor clicks `Foot Cult` dead-center, updating left stage live to `Foot Cult` (`Red, chain, knees.`) and status to `She's getting ready.`
+26. **Frame 26 (`~39.7s`):** Camera mid-pan pushing toward `1.88×` onto the bottom-right action strip (`Soft lamp`, `DLSS 5`, `ShutterSix 4K`, crimson `Take the photo` — all 100% unclipped at `~0.04 H`, reaching `1.88×` at `f 2422` / `hero_40.83s.png`) as the cursor glides directly to `Take the photo`.
 27. **Frame 27 (`~41.1s`):** Post-flash full-bleed real 4K hero proof (`docs/photo_mariee.jpg`) with crisp `ShutterSix 4K pipe · DLSS 5 ready` at bottom center.
 28. **Frame 28 (`~42.7s`):** Act V opens on dynamically lit golden-swept obsidian velvet with `100% save-safe` and golden italic `Zero .sav writes. Zero memory patching. Reapplies in 0.8s.`.
 29. **Frame 29 (`~44.3s`):** Continued luminous golden velvet sheen gliding smoothly across `100% save-safe`.
 30. **Frame 30 (`~45.8s`):** `Respects the story.` entering cleanly on beat 91 (`45.47s`) over warm sweeping obsidian velvet.
 31. **Frame 31 (`~47.4s`):** `Respects the story.` with golden italic `Never touches the court ankle monitor. "All as before" in one click.` centered cleanly over lit obsidian velvet.
-32. **Frame 32 (`~48.9s`):** Quiet transitional velvet fold lit by narrowing golden rim light entering The Velvet Convergence (textured surface, never flat black).
+32. **Frame 32 (`~49.0s`):** Quiet transitional velvet fold (`f 2940`, 2f into The Velvet Convergence) lit by narrowing golden rim light and faint central crimson glow (textured surface, never flat black).
 33. **Frame 33 (`~50.5s`):** Feathered crimson lacquer highlight glowing organically inside the obsidian velvet folds as it draws toward `(917.8, 410.3)`.
 34. **Frame 34 (`~52.0s`):** `T_CHORD` arrival — official `KiFFEURS` foot-and-wordmark emblem (`marque/logo.png`) settled at center frame over warm-lit obsidian velvet.
 35. **Frame 35 (`~53.6s`):** Full living end lockup (`marque/logo.png`, `Open source · Offline single-player · Zero judgment`, italic `For the enjoyers.`) with a foreground crisp diagonal specular glint sweeping directly across the wet red fingernail dot on the `i`.

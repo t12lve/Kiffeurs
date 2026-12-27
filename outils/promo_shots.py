@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Generate the 8 canonical 1600x900 promo shots for KiFFEURS (ShutterSix promo style):
-  - promo/hook/01..08.jpg   : With punchy two-tone Bebas Neue headlines + subtle bottom-left KiFFEURS watermark
-                              (ready for gta6-mods.fr, gta6mods.site, ViceMods, LibertyCity, Reddit, X, Discord)
-  - promo/clean/01..08.jpg  : Same Harsh-Flash compositions WITHOUT big headline + subtle watermark
+"""Generate the 10 canonical 1600x900 promo shots for KiFFEURS (ShutterSix promo style):
+  - promo/hook/01..10.jpg   : With punchy two-tone Bebas Neue headlines + subtle bottom-left KiFFEURS watermark
+                              (ready for gta6-mods.fr, gta6mods.site, ViceMods, LibertyCity, gta6modding, gtaviki, gta6repo, Reddit, X, Discord)
+  - promo/clean/01..10.jpg  : Same compositions WITHOUT big headline + subtle watermark
                               (ready for GitHub README, GitHub Pages, clean galleries)
-  - promo/planche.jpg       : 4x2 contact sheet of all 8 hook promo shots
+  - promo/planche.jpg       : 5x2 contact sheet of all 10 hook promo shots
 
-Built from Claude's newest captures + Nano Banana Harsh-Flash edits.
+Built from newest captures, Blender 3D studio sheet, Windows installer & Nano Banana Harsh-Flash edits.
 """
 
 from __future__ import annotations
@@ -413,9 +413,9 @@ def shot_07() -> tuple[Path, Path]:
 
 
 def shot_08() -> tuple[Path, Path]:
-    # Left 52%: real in-game hand capture graded with Harsh Flash; Right 48%: crisp 3x4 mosaic of real manicures from Claude's p4.jpg!
-    hand_raw = Image.open(CAP / "main_fingers.jpg").convert("RGB")
-    hand_flash = apply_optical_harsh_flash(hand_raw, center=(0.54, 0.56), gain=1.68, radius=0.52, floor=0.16, seed=88)
+    # Left 52%: real in-game Red Stiletto hand capture graded with Harsh Flash; Right 48%: crisp 3x3 mosaic of real manicures from p4.jpg!
+    hand_raw = Image.open(CAP / "hand_xfb12b332.jpg").convert("RGB")
+    hand_flash = apply_optical_harsh_flash(hand_raw, center=(0.56, 0.62), gain=1.65, radius=0.56, floor=0.18, seed=88)
 
     p4 = Image.open(CAP / "p4.jpg").convert("RGB")
     # p4 is a 7 cols x 5 rows sheet of 35 real manicure close-ups! Pick 9 bold varied manicures (3x3 crisp grid)
@@ -468,10 +468,98 @@ def shot_08() -> tuple[Path, Path]:
     return save_pair(clean, hook, "08_match_the_hands.jpg")
 
 
+def shot_09() -> tuple[Path, Path]:
+    """All 29 original Blender 3D jewels studio sheet in crisp 16:9 (zero text overlap)."""
+    bg = Image.new("RGBA", (W, H), (22, 24, 29, 255))
+    bg.alpha_composite(M.radial_glow((W, H), (1080, 450), 620, M.GOLD, 36))
+    bg.alpha_composite(M.radial_glow((W, H), (360, 260), 460, M.CRIMSON, 42))
+
+    sheet_src = Image.open(ROOT / "docs" / "bijoux_blender.png").convert("RGBA")
+
+    # Clean version: full uncropped 29-jewel sheet centered on dark obsidian backdrop
+    clean = bg.copy()
+    ch = H - 64
+    cw = round(sheet_src.width * (ch / sheet_src.height))
+    sh_clean = sheet_src.resize((cw, ch), Image.Resampling.LANCZOS)
+    cx0, cy0 = (W - cw) // 2, (H - ch) // 2
+    M.paste_framed_card(clean, sh_clean, (cx0, cy0, cx0 + cw, cy0 + ch), radius=14, border_color=(*M.GOLD, 185), border_w=2)
+
+    # Hook version: sheet framed right, editorial headline left (zero overlap with labels)
+    hook = bg.copy()
+    hh = H - 72
+    hw = round(sheet_src.width * (hh / sheet_src.height))  # ~965px wide for 828px tall
+    sh_hook = sheet_src.resize((hw, hh), Image.Resampling.LANCZOS)
+    hx0, hy0 = W - hw - 44, (H - hh) // 2
+    M.paste_framed_card(hook, sh_hook, (hx0, hy0, hx0 + hw, hy0 + hh), radius=14, border_color=(*M.GOLD, 210), border_w=2)
+
+    draw_two_line_hook(
+        hook,
+        (56, 155),
+        "ALL 29",
+        "MODELS.",
+        GOLD_TXT,
+        WHITE,
+        "23 TOE RINGS · 6 ANKLE CHAINS",
+        align="left",
+        size=122,
+        sub_size=26,
+        line_gap=108,
+    )
+    f_sub2 = M.load_font(26, "bebas")
+    M.draw_tracked_text(hook, (56, 425), "REAL .ZDR MESHES · SCULPTED IN BLENDER", f_sub2, CRIMSON_TXT, tracking=2.2, align="left", shadow_offset=3, shadow_blur=6.0)
+    M.draw_tracked_text(hook, (56, 466), "PINNED TO TOE10 · TOE20 · CALF BONES", f_sub2, SUB_TXT, tracking=2.2, align="left", shadow_offset=3, shadow_blur=6.0)
+    return save_pair(clean, hook, "09_29_jewels_sheet.jpg")
+
+
+def shot_10() -> tuple[Path, Path]:
+    """Guided Windows Installer (Kiffeurs-Setup-v1.0.0.exe) + save safety reassurance (ShutterSix style)."""
+    bg = Image.open(FLASH_DIR / "nano_harsh_01_boudoir_16x9.jpg").convert("RGB").resize((W, H), Image.Resampling.LANCZOS)
+    bg = bg.filter(ImageFilter.GaussianBlur(radius=24))
+    bg = ImageEnhance.Brightness(bg).enhance(0.24).convert("RGBA")
+    bg.alpha_composite(M.radial_glow((W, H), (1080, 460), 540, M.GOLD, 48))
+    bg.alpha_composite(M.radial_glow((W, H), (360, 280), 420, M.CRIMSON, 56))
+
+    inst = Image.open(ROOT / "guide" / "photos" / "assistant.en.png").convert("RGBA")
+
+    # Clean version: centered installer window
+    clean = bg.copy()
+    cw = 840
+    ch = round(inst.height * (cw / inst.width))
+    inst_c = inst.resize((cw, ch), Image.Resampling.LANCZOS)
+    cx0, cy0 = (W - cw) // 2, (H - ch) // 2
+    M.paste_framed_card(clean, inst_c, (cx0, cy0, cx0 + cw, cy0 + ch), radius=14, border_color=(*M.GOLD, 210), border_w=3)
+
+    # Hook version: installer right, clear trust copy left
+    hook = bg.copy()
+    hw = 820
+    hh = round(inst.height * (hw / inst.width))
+    inst_h = inst.resize((hw, hh), Image.Resampling.LANCZOS)
+    hx0, hy0 = W - hw - 52, (H - hh) // 2 + 12
+    M.paste_framed_card(hook, inst_h, (hx0, hy0, hx0 + hw, hy0 + hh), radius=14, border_color=(*M.GOLD, 225), border_w=3)
+
+    draw_two_line_hook(
+        hook,
+        (58, 155),
+        "ONE-CLICK",
+        "SETUP.",
+        WHITE,
+        GOLD_TXT,
+        "GUIDED INSTALLER · AUTO-DETECTS VISE",
+        align="left",
+        size=122,
+        sub_size=26,
+        line_gap=108,
+    )
+    f_sub2 = M.load_font(26, "bebas")
+    M.draw_tracked_text(hook, (58, 425), "ZERO SAVE POLLUTION · CLEAN UNINSTALL", f_sub2, CRIMSON_TXT, tracking=2.2, align="left", shadow_offset=3, shadow_blur=6.0)
+    M.draw_tracked_text(hook, (58, 466), "OFFLINE EN / FR GUIDE · NO RESHADE NEEDED", f_sub2, SUB_TXT, tracking=2.2, align="left", shadow_offset=3, shadow_blur=6.0)
+    return save_pair(clean, hook, "10_guided_installer.jpg")
+
+
 def build_planche(hook_paths: list[Path]) -> Path:
-    # 4 cols x 2 rows at 800x450 each -> 3200x900 crisp contact sheet (like ShutterSix/promo/planche.jpg)
-    cols, rows = 4, 2
-    cw, ch = 800, 450
+    # 5 cols x 2 rows at 640x360 each -> 3200x720 crisp contact sheet (like ShutterSix/promo/planche.jpg)
+    cols, rows = 5, 2
+    cw, ch = 640, 360
     sheet = Image.new("RGB", (cols * cw, rows * ch), (12, 10, 15))
     for i, p in enumerate(hook_paths):
         im = Image.open(p).convert("RGB").resize((cw, ch), Image.Resampling.LANCZOS)
@@ -493,6 +581,8 @@ def main() -> None:
         shot_06(),
         shot_07(),
         shot_08(),
+        shot_09(),
+        shot_10(),
     ]
     build_planche([h for _, h in pairs])
 

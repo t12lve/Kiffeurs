@@ -1538,6 +1538,137 @@ button {
    Responsive
    ========================================================================== */
 
+/* ==========================================================================
+   Launch Film — Click-to-Play Privacy-Friendly YouTube Embed (ShutterSix Style)
+   ========================================================================== */
+
+.launch-film {
+  margin: 0 0 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.video-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: var(--color-ink);
+  border: 1px solid var(--color-pebble);
+}
+
+.video-stage iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.video-trigger img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.88);
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.video-trigger:hover img,
+.video-trigger:focus-visible img {
+  filter: brightness(0.98);
+  transform: scale(1.015);
+}
+
+.video-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(12, 9, 14, 0.14) 0%, rgba(12, 9, 14, 0.62) 100%);
+  pointer-events: none;
+}
+
+.video-badge {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(12, 9, 14, 0.82);
+  border: 1px solid rgba(236, 190, 92, 0.45);
+  color: var(--color-gold);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 26px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-crimson);
+  color: var(--color-white);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 12px 32px rgba(12, 9, 14, 0.45);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.video-trigger:hover .video-play,
+.video-trigger:focus-visible .video-play {
+  background-color: #a91022;
+  transform: translate(-50%, -50%) scale(1.04);
+}
+
+.video-play svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.video-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--color-ash);
+}
+
+.video-ext {
+  color: var(--color-ink);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-ink);
+}
+
+.video-ext:hover {
+  color: var(--color-crimson);
+  border-bottom-color: var(--color-crimson);
+}
+
 @media (max-width: 1024px) {
   .hero__top,
   .hero__stage,

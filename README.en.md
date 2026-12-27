@@ -5,12 +5,16 @@
 **The connoisseur's pedicure, manicure & foot-jewelry suite for Lucia in GTA VI.**  
 20 toe polishes, 29 original Blender-sculpted jewels (23 toe rings & 6 ankle chains), 34 manicures, 13 signature looks, floor-level boudoir cameras, and a second-screen desktop app with 4K ShutterSix DLSS 5 capture — built for offline single-player PC.
 
-[Français](README.md) · **English** · [Technical Specification](docs/specs/kiffeurs.en.md) · [Mod Host Upload Kit](docs/UPLOAD_GTA6MODS.md) · [Social & Reddit Pitches](docs/MOD_PITCH.md) · [Promo & Auto-Watermark Guide](promo/README.md)
+[Français](README.md) · **English** · [3D Showcase Site](https://t12lve.github.io/Kiffeurs/) · [Launch Film (YouTube)](https://youtu.be/mwYJzYPtdhc) · [Technical Specification](docs/specs/kiffeurs.en.md) · [Mod Host Upload Kit](docs/UPLOAD_GTA6MODS.md) · [Social & Reddit Pitches](docs/MOD_PITCH.md) · [Promo & Auto-Watermark Guide](promo/README.md)
 
 `v1.0.0` · `GPL-3.0-or-later` · `GTA VI 1.0.2.1` · `Tequila 0.7.1 + VISE 1.0.1+` · `Tauri 2 Companion App` · `ShutterSix DLSS 5 Ready` · `Zero Save Pollution` · `Zero Judgment`
 
 <p align="center">
-  <img src="promo/hook/01_for_those_who_know.jpg" alt="KiFFEURS — For Those Who Know. Polish, 29 Custom 3D Jewels & Companion App for Lucia." width="860">
+  <a href="https://youtu.be/mwYJzYPtdhc">
+    <img src="https://img.youtube.com/vi/mwYJzYPtdhc/maxresdefault.jpg" alt="KiFFEURS — Official Launch Film (GTA VI PC Mod)" width="820">
+  </a>
+  <br>
+  <em>▶ <a href="https://youtu.be/mwYJzYPtdhc">Watch the official launch film on YouTube (0:56)</a> · <a href="https://t12lve.github.io/Kiffeurs/">Spin all 29 jewels live in 3D</a></em>
 </p>
 
 </div>
@@ -43,15 +47,17 @@ Driven by a single bilingual source of truth ([`donnees/catalogue.json`](donnees
 
 > **Barefoot Smart Logic:** Toe rings float awkwardly inside high heels — so picking a ring automatically slips Lucia's shoes off, while picking an ankle chain leaves her current footwear untouched. Want her shoes back? One click on **"All as before"** restores every original piece down to the exact hash.
 
-| **29 Original 3D Jewels Sculpted in Blender** | **13 Signature Looks & 20 Toe Polishes in One Click** |
+| **For Those Who Know (*Boudoir*)** | **29 Original 3D Jewels Sculpted in Blender** |
 | :---: | :---: |
-| ![29 Custom 3D Jewels](promo/hook/02_custom_3d_jewels.jpg) | ![One Click. 13 Looks.](promo/hook/03_one_click_looks.jpg) |
-| **Zero Judgment, Zero Save-File Pollution** | **22-Bell Payal, Rings & Smart Barefoot Logic** |
-| ![Say It. You Looked.](promo/hook/04_say_it_you_looked.jpg) | ![Twenty-Two Bells. No Secrets.](promo/hook/05_bells_and_gold.jpg) |
-| **In-Game `F11` Drawer (7 Tabs, 8 Boudoir Angles)** | **Second-Screen Tauri App + 4K ShutterSix DLSS 5** |
-| ![Press F11. Don't Blink.](promo/hook/06_in_game_drawer.jpg) | ![Second Screen. 4K DLSS 5.](promo/hook/07_second_screen_app.jpg) |
-| **34 Matching Manicures** | **Full 8-Shot Promo Contact Sheet** |
-| ![Match The Hands. Obviously.](promo/hook/08_match_the_hands.jpg) | ![Full 8-Shot Promo Sheet](promo/planche.jpg) |
+| ![For Those Who Know](promo/hook/01_for_those_who_know.jpg) | ![29 Custom 3D Jewels](promo/hook/02_custom_3d_jewels.jpg) |
+| **13 Signature Looks & 20 Toe Polishes in One Click** | **Zero Judgment, Zero Save-File Pollution** |
+| ![One Click. 13 Looks.](promo/hook/03_one_click_looks.jpg) | ![Say It. You Looked.](promo/hook/04_say_it_you_looked.jpg) |
+| **22-Bell Payal, Rings & Smart Barefoot Logic** | **In-Game `F11` Drawer (7 Tabs, 8 Boudoir Angles)** |
+| ![Twenty-Two Bells. No Secrets.](promo/hook/05_bells_and_gold.jpg) | ![Press F11. Don't Blink.](promo/hook/06_in_game_drawer.jpg) |
+| **Second-Screen Tauri App + 4K ShutterSix DLSS 5** | **34 Matching Manicures** |
+| ![Second Screen. 4K DLSS 5.](promo/hook/07_second_screen_app.jpg) | ![Match The Hands. Obviously.](promo/hook/08_match_the_hands.jpg) |
+| **All 29 Blender 3D Models (`.zdr`/`.ztyp`)** | **Guided Windows Installer + Offline Guide** |
+| ![All 29 Models](promo/hook/09_29_jewels_sheet.jpg) | ![One-Click Setup](promo/hook/10_guided_installer.jpg) |
 
 ---
 
@@ -68,7 +74,7 @@ You didn't put a *Beating Heart* ring on her second toe just to squint at it fro
 ![Kiffeurs Desktop Companion App](docs/app.png)
 
 **`Kiffeurs.exe`** (built with Rust & Tauri 2) runs alongside GTA VI on a second monitor — or in windowed/borderless mode — with live two-way sync (`ack`-verified commands, 4-second heartbeat + instant state push):
-- **Full Wardrobe & Live Preview Illustration:** Interactive foot/hand SVG preview reflects polish colours, dual-tone manicures, rings, and anklets in real time — even while the game is closed.
+- **Real In-Game Photos for All 110 Entries:** Every polish, toe ring, ankle chain, manicure, and signature look displays its real in-game photograph — browsable even while the game is closed.
 - **1-Click 4K Photography:**
   - **With [ShutterSix](https://github.com/t12lve/ShutterSix) installed:** connects directly over ShutterSix's local pipe to snap full-resolution **3840×2160 stills with optional DLSS 5 Neural Rendering**, saved straight to your ShutterSix folder.
   - **Without ShutterSix:** falls back seamlessly to a clean, lossless window capture in `Pictures\Kiffeurs`.
@@ -103,7 +109,7 @@ You didn't put a *Beating Heart* ring on her second toe just to squint at it fro
 ## Installation
 
 1. **Close GTA VI.** Make sure **VISE (`v1.0.1` or newer)** is installed in your **Tequila (`v0.7.1` Native)** launcher.
-2. Download **`Kiffeurs-Setup-v1.0.0.exe`** from the [latest release](https://github.com/t12lve/Kiffeurs/releases/latest) and run it. It finds your launcher, installs the mod and the app, then opens the guide. *(It is not signed: Windows may show a warning.)*
+2. Download **`Kiffeurs-Setup-v1.0.0.exe`** (or **`Kiffeurs-v1.0.0-Installer.zip`** on mod hosting sites) from the [latest release](https://github.com/t12lve/Kiffeurs/releases/latest) and run it. It finds your launcher, installs the mod and the app, then opens the guide. *(It is not signed: Windows may show a warning; verify via `SHA256SUMS.txt`.)*
    - *Without the installer:* extract `Kiffeurs.zip` and double-click **`Installer.cmd`**.
 3. Start GTA VI using the launcher's **PLAY** (`JOUER`) button so precompiled shaders load properly. *(Note: because the 29 custom jewels are streamed `.zdr`/`.ztyp` 3D models, the game loads them on startup.)*
 4. Press **`F11`** (or **`LB + D-pad Down`**) as Lucia — or launch **`Kiffeurs.exe`** from your desktop.

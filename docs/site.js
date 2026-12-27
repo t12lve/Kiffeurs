@@ -3,6 +3,7 @@
 
   const I18N = {
     fr: {
+      navFilm: 'Film',
       navJewels: 'Bijoux 3D',
       navManicures: 'Manucures',
       navCollection: 'Collection',
@@ -19,7 +20,12 @@
       heroTag: 'ON SE SAIT · ZÉRO JUGEMENT · 100 % ARTISANAT',
       heroLead: "Vernis d'orteils, 29 bijoux 3D façonnés dans Blender, 34 manucures, caméra Boudoir au ras du sol et app compagnon 4K DLSS 5 pour Lucia dans GTA VI — zéro trace dans vos sauvegardes.",
       heroCta1: 'Télécharger v1.0.0',
+      heroCtaFilm: '▶ Voir le film (0:56)',
       heroCta2: 'Explorer les 110 pièces',
+      filmBadge: 'FILM OFFICIEL · YOUTUBE · 0:56',
+      filmBtn: 'Regarder le film',
+      filmCap: 'FILM OFFICIEL DE LANCEMENT · 29 BIJOUX 3D, TIROIR F11 &amp; APP COMPAGNON 4K DLSS 5',
+      filmLink: 'Voir sur YouTube ↗',
       plateHeroLeft: 'BOUDOIR · 35MM DIRECT FLASH · CŒUR BATTANT &amp; CHAÎNE AU CŒUR (16:9 INTÉGRAL)',
       dictAside: 'n. m. (argot français) — celui qui savoure sans complexe. En anglais : Enjoyer, Connoisseur.',
       overviewHeading: 'Entre gens de goût.<br>Traité avec rigueur.',
@@ -86,7 +92,7 @@
       installHeading: 'Quatre gestes.<br>Aucune trace.',
       installSub: 'Solo hors-ligne sur PC. Vos fichiers de sauvegarde restent 100 % intacts même après désinstallation.',
       step1: 'Fermez GTA VI. Vérifiez que <span class="mono-chip">VISE 1.0.1+</span> est actif dans <span class="mono-chip">Tequila 0.7.1</span>.',
-      step2: 'Lancez <span class="mono-chip">Kiffeurs-Setup.exe</span> (ou extrayez <span class="mono-chip">Kiffeurs.zip</span> et ouvrez <span class="mono-chip">Installer.cmd</span>).',
+      step2: 'Lancez <span class="mono-chip">Kiffeurs-Setup-v1.0.0.exe</span> (ou extrayez <span class="mono-chip">Kiffeurs.zip</span> et ouvrez <span class="mono-chip">Installer.cmd</span>).',
       step3: 'Démarrez le jeu par le bouton JOUER du lanceur pour charger les 29 modèles 3D <span class="mono-chip">.zdr</span>.',
       step4: 'Appuyez sur <span class="mono-chip">F11</span> avec Lucia à pied — ou lancez <span class="mono-chip">Kiffeurs.exe</span> sur un second écran.',
       dlBtn: 'Télécharger v1.0.0',
@@ -108,6 +114,7 @@
       footerAbout: 'Suite pédicure, 29 bijoux de pied 3D originaux sculptés dans Blender, manucures et application compagnon second écran pour Lucia dans GTA VI solo hors-ligne.',
       fColProj: 'PROJET',
       fReleases: 'Téléchargements',
+      fFilm: 'Film de lancement (YouTube)',
       fRepo: 'Dépôt GitHub',
       fSpec: 'Spécification',
       fColEco: 'ÉCOSYSTÈME',
@@ -127,6 +134,7 @@
       metaNone: 'Aucune'
     },
     en: {
+      navFilm: 'Film',
       navJewels: '3D Jewels',
       navManicures: 'Manicures',
       navCollection: 'Collection',
@@ -143,7 +151,12 @@
       heroTag: 'FOR THOSE WHO KNOW · NO JUDGMENT · JUST CRAFTSMANSHIP',
       heroLead: 'Toe polishes, 29 original Blender 3D jewels, 34 manicures, floor-level Boudoir camera and 4K DLSS 5 second-screen app for Lucia in GTA VI — zero save-file pollution.',
       heroCta1: 'Download v1.0.0',
+      heroCtaFilm: '▶ Watch launch film (0:56)',
       heroCta2: 'Explore all 110 pieces',
+      filmBadge: 'OFFICIAL FILM · YOUTUBE · 0:56',
+      filmBtn: 'Watch the film',
+      filmCap: 'OFFICIAL LAUNCH FILM · 29 3D JEWELS, IN-GAME F11 DRAWER &amp; 4K DLSS 5 COMPANION APP',
+      filmLink: 'Watch on YouTube ↗',
       plateHeroLeft: 'BOUDOIR · 35MM DIRECT FLASH · BEATING HEART &amp; HEART CHAIN (UNCROPPED 16:9)',
       dictAside: 'n. (French slang) — from kiffer, to savour without apology. Literally an Enjoyer or Connoisseur.',
       overviewHeading: 'For those who know.<br>Built with discipline.',
@@ -210,7 +223,7 @@
       installHeading: 'Four steps.<br>Zero trace.',
       installSub: 'Offline PC single-player. Your save files remain 100% vanilla even after uninstalling.',
       step1: 'Close GTA VI. Confirm <span class="mono-chip">VISE 1.0.1+</span> is active inside <span class="mono-chip">Tequila 0.7.1</span>.',
-      step2: 'Run <span class="mono-chip">Kiffeurs-Setup.exe</span> (or extract <span class="mono-chip">Kiffeurs.zip</span> and run <span class="mono-chip">Installer.cmd</span>).',
+      step2: 'Run <span class="mono-chip">Kiffeurs-Setup-v1.0.0.exe</span> (or extract <span class="mono-chip">Kiffeurs.zip</span> and run <span class="mono-chip">Installer.cmd</span>).',
       step3: 'Start the game via your launcher PLAY button so the 29 custom <span class="mono-chip">.zdr</span> 3D models load.',
       step4: 'Press <span class="mono-chip">F11</span> on foot as Lucia — or launch <span class="mono-chip">Kiffeurs.exe</span> on your second monitor.',
       dlBtn: 'Download v1.0.0',
@@ -232,6 +245,7 @@
       footerAbout: 'Pedicure suite, 29 original Blender 3D foot jewels, manicures and second-screen desktop companion for Lucia in offline GTA VI single-player.',
       fColProj: 'PROJECT',
       fReleases: 'Downloads',
+      fFilm: 'Launch Film (YouTube)',
       fRepo: 'GitHub Repository',
       fSpec: 'Specification',
       fColEco: 'ECOSYSTEM',
@@ -741,6 +755,20 @@
     btn.addEventListener('click', () => {
       activeStudio = btn.dataset.studio;
       renderStudio();
+    });
+  });
+
+  document.querySelectorAll('[data-youtube]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.youtube;
+      if (!id) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+      iframe.title = btn.getAttribute('aria-label') || 'KiFFEURS Launch Film';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.allowFullscreen = true;
+      btn.replaceWith(iframe);
     });
   });
 

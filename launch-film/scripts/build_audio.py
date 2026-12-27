@@ -1,5 +1,5 @@
 """Synthesize 3 bespoke luxury foley stems (48kHz stereo PCM) synced to beat_map.json,
-and master the combined soundtrack via motionmaxxing's official scripts/mix.py to -14.0 LUFS / -1.2 dBTP.
+and master the combined soundtrack via motionmaxxing's official scripts/mix.py to -14.0 LUFS / -2.0 dBTP WAV (<= -1.2 dBTP post-AAC).
 """
 import json, math, os, subprocess, sys, wave
 import numpy as np

@@ -2,12 +2,12 @@
 
 Ce dossier rassemble les miniatures d'accroche (**Nano Banana**) et la galerie de captures réelles watermarkées prêtes à poster sur GitHub, Reddit, Discord, X et les hébergeurs de mods (`< 2 Mo`, `<= 1600 px`).
 
-## 0. Série Canonique des 8 Promo Shots (`promo/hook/` & `promo/clean/`) — Style ShutterSix
+## 0. Série Canonique des 10 Promo Shots (`promo/hook/` & `promo/clean/`) — Style ShutterSix
 
-Générée par [`../outils/promo_shots.py`](../outils/promo_shots.py) en `1600×900` (`216 Ko – 653 Ko`, `< 1 Mo`) :
-- `promo/hook/` : avec titre d'accroche **Bebas Neue** bicolore + watermark discret bas-gauche — **prêt à glisser sur tous les mod hosts (`gta6-mods.fr`, `gta6mods.site`, `ViceMods`, `LibertyCity`, `gta6modding`, `gtaviki`, `gta6repo`), GitHub et réseaux.**
-- `promo/clean/` : mêmes visuels Harsh Flash sans le gros titre + watermark discret — pour galeries sobres et site web.
-- `promo/planche.jpg` : planche récapitulative `4×2` des 8 promo shots.
+Générée par [`../outils/promo_shots.py`](../outils/promo_shots.py) en `1600×900` (`189 Ko – 653 Ko`, `< 1 Mo`) :
+- `promo/hook/` : avec titre d'accroche **Bebas Neue** bicolore + watermark discret bas-gauche — **prêt à glisser sur les 7 mod hosts (`gta6-mods.fr`, `gta6mods.site`, `ViceMods`, `LibertyCity`, `gta6modding`, `gtaviki`, `gta6repo`), GitHub et réseaux.**
+- `promo/clean/` : mêmes visuels sans le gros titre + watermark discret — pour galeries sobres et site web.
+- `promo/planche.jpg` : planche récapitulative `5×2` des 10 promo shots.
 
 | # | Fichier | Accroche (`hook/`) | Fonction illustrée |
 | :---: | :--- | :--- | :--- |
@@ -17,8 +17,10 @@ Générée par [`../outils/promo_shots.py`](../outils/promo_shots.py) en `1600×
 | `04` | `04_say_it_you_looked.jpg` | `SAY IT. YOU LOOKED.` | *The Captive* (*Manchette cloutée*, *La Cage*, *Noir Latex*) & sûreté sauvegardes |
 | `05` | `05_bells_and_gold.jpg` | `TWENTY-TWO BELLS. NO SECRETS.` | Split *Ice Queen* / *Jingle Payal*, logique pieds nus & bracelet judiciaire respecté |
 | `06` | `06_in_game_drawer.jpg` | `PRESS F11. DON'T BLINK.` | Tiroir en jeu `F11` (7 onglets, 8 angles Boudoir, zoom ×2, lampe douce) |
-| `07` | `07_second_screen_app.jpg` | `SECOND SCREEN.` | Nouvelle app bureau Tauri (`app-en.jpg`) + pont photo ShutterSix 4K DLSS 5 |
+| `07` | `07_second_screen_app.jpg` | `SECOND SCREEN.` | App bureau Tauri (`app-en.jpg`, vraies photos en jeu) + pont photo ShutterSix 4K DLSS 5 |
 | `08` | `08_match_the_hands.jpg` | `MATCH THE HANDS. OBVIOUSLY.` | Main au flash + mosaïque 3×3 des 34 manucures réelles (`p4.jpg`) |
+| `09` | `09_29_jewels_sheet.jpg` | `ALL 29 MODELS.` | Planche studio intégrale des 29 modèles Blender `.zdr`/`.ztyp` (sans superposition) |
+| `10` | `10_guided_installer.jpg` | `ONE-CLICK SETUP.` | Installeur Windows guidé (`Kiffeurs-Setup-v1.0.0.exe`), détection auto VISE & guide hors-ligne |
 
 ---
 
@@ -66,8 +68,9 @@ Toutes tirées de vraies sessions GTA VI (`1.0.2.1` + Tequila `0.7.1` + VISE `1.
 | `06_custom_toe_rings_gold.jpg` | Planche macro en jeu des bagues dorées Blender (*Couronne*, *Serpent*, *Corde*…) | `both` |
 | `07_custom_ankle_chains.jpg` | Planche macro en jeu des chaînes de cheville (*Breloques*, *Chaîne Fine*, *Perles*) | `both` |
 | `08_manicure_closeup.jpg` | Gros plan en jeu sur la manucure et les bracelets de Lucia | `both` |
-| `09_29_blender_jewels_sheet.jpg` | Planche studio haute définition des 29 bijoux originaux Blender | `signature` |
-| `10_companion_app_desktop.jpg` | L'application de bureau `Kiffeurs.exe` (look *Culte du Pied* + barre photo DLSS 5) | `seal` |
+| `09_29_blender_jewels_sheet.jpg` | Planche studio haute définition des 29 bijoux originaux Blender (watermark en case vide bas-droite) | `signature` |
+| `10_companion_app_desktop.jpg` / `_fr.jpg` | L'application de bureau `Kiffeurs.exe` (vraies photos en jeu + barre photo DLSS 5, EN & FR) | natif |
+| `15_guided_installer_en.jpg` / `_fr.jpg` | L'installeur Windows guidé `Kiffeurs-Setup-v1.0.0.exe` (détection auto Tequila/VISE, EN & FR) | natif |
 | `11_harsh_flash_boudoir_both.jpg` / `_sig.jpg` | *Boudoir* au flash direct 35mm (*Rouge Adoration*, *Chaîne au Cœur* & *Cœur Battant*) | `both` / `signature` |
 | `12_harsh_flash_captive_both.jpg` | *La Captive* au flash direct 35mm (*Noir Latex*, *Manchette cloutée* & *La Cage*) | `both` |
 | `13_harsh_flash_clochettes_both.jpg` | *Clochettes* au flash direct 35mm (*Or Fétiche*, *Payal 22 grelots* & *Grelots*) | `both` |

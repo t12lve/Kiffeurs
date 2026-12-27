@@ -99,7 +99,7 @@ beat_map = {
     "landmarks": landmarks,
     "beats": beat_grid,
 }
-with open(OUT_BEAT, "w", encoding="utf-8") as f:
+with open(OUT_BEAT, "w", encoding="utf-8", newline="\n") as f:
     json.dump(beat_map, f, indent=2)
 print("Wrote locked beat_map.json:")
 for k, v in landmarks.items():

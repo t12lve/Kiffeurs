@@ -5,12 +5,16 @@
 **Vernis, bagues d'orteil, chaînes de cheville, manucures et pieds nus pour Lucia dans GTA VI.**  
 20 vernis d'orteils, 29 bijoux originaux sculptés dans Blender (23 bagues & 6 chaînes de cheville), 34 manucures, 13 looks signatures, caméras boudoir au ras du sol et appli compagnon second écran avec capture 4K ShutterSix DLSS 5 — pensé pour le solo hors-ligne sur PC.
 
-**Français** · [English](README.en.md) · [Spécification technique](docs/specs/kiffeurs.md) · [Formulaire Hébergeurs (GTA6-Mods…)](docs/UPLOAD_GTA6MODS.md) · [Pitchs Reddit / Discord / X](docs/MOD_PITCH.md) · [Visuels Promo & Watermark Auto](promo/README.md)
+**Français** · [English](README.en.md) · [Site 3D](https://t12lve.github.io/Kiffeurs/) · [Film de lancement (YouTube)](https://youtu.be/mwYJzYPtdhc) · [Spécification technique](docs/specs/kiffeurs.md) · [Formulaire Hébergeurs (GTA6-Mods…)](docs/UPLOAD_GTA6MODS.md) · [Pitchs Reddit / Discord / X](docs/MOD_PITCH.md) · [Visuels Promo & Watermark Auto](promo/README.md)
 
 `v1.0.0` · `GPL-3.0-or-later` · `GTA VI 1.0.2.1` · `Tequila 0.7.1 + VISE 1.0.1+` · `App Compagnon Tauri 2` · `Compatible ShutterSix DLSS 5` · `Zéro trace dans les sauvegardes` · `Zéro jugement`
 
 <p align="center">
-  <img src="promo/hook/01_for_those_who_know.jpg" alt="KiFFEURS — For Those Who Know. Polish, 29 Custom 3D Jewels & Companion App for Lucia." width="860">
+  <a href="https://youtu.be/mwYJzYPtdhc">
+    <img src="https://img.youtube.com/vi/mwYJzYPtdhc/maxresdefault.jpg" alt="KiFFEURS — Film officiel de lancement (GTA VI PC Mod)" width="820">
+  </a>
+  <br>
+  <em>▶ <a href="https://youtu.be/mwYJzYPtdhc">Regarder le film de lancement sur YouTube (0:56)</a> · <a href="https://t12lve.github.io/Kiffeurs/">Explorer les 29 bijoux en 3D sur le site</a></em>
 </p>
 
 </div>
@@ -42,15 +46,17 @@ Alimenté par une source unique bilingue ([`donnees/catalogue.json`](donnees/cat
 
 > **Logique pieds nus intelligente :** avec des talons, une bague d'orteil flotterait dans le vide — choisir une bague retire donc automatiquement les chaussures de Lucia, tandis qu'une chaîne de cheville laisse ses chaussures tranquilles. Un clic sur **« Tout comme avant »** lui rend instantanément sa tenue d'origine exacte, pièce pour pièce.
 
-| **29 bijoux 3D originaux sculptés dans Blender** | **13 looks signatures & 20 vernis en un clic** |
+| **Entre gens de goût, on se sait (*Boudoir*)** | **29 bijoux 3D originaux sculptés dans Blender** |
 | :---: | :---: |
-| ![29 Custom 3D Jewels](promo/hook/02_custom_3d_jewels.jpg) | ![One Click. 13 Looks.](promo/hook/03_one_click_looks.jpg) |
-| **Zéro jugement, zéro trace dans vos sauvegardes** | **Payal à 22 grelots, bagues & logique pieds nus** |
-| ![Say It. You Looked.](promo/hook/04_say_it_you_looked.jpg) | ![Twenty-Two Bells. No Secrets.](promo/hook/05_bells_and_gold.jpg) |
-| **Le tiroir `F11` en jeu (7 onglets, 8 angles Boudoir)** | **L'application compagnon second écran + 4K DLSS 5** |
-| ![Press F11. Don't Blink.](promo/hook/06_in_game_drawer.jpg) | ![Second Screen. 4K DLSS 5.](promo/hook/07_second_screen_app.jpg) |
-| **34 manucures assorties aux orteils** | **La planche complète des 8 visuels promo** |
-| ![Match The Hands. Obviously.](promo/hook/08_match_the_hands.jpg) | ![Planche complète des 8 promo shots](promo/planche.jpg) |
+| ![For Those Who Know](promo/hook/01_for_those_who_know.jpg) | ![29 Custom 3D Jewels](promo/hook/02_custom_3d_jewels.jpg) |
+| **13 looks signatures & 20 vernis en un clic** | **Zéro jugement, zéro trace dans vos sauvegardes** |
+| ![One Click. 13 Looks.](promo/hook/03_one_click_looks.jpg) | ![Say It. You Looked.](promo/hook/04_say_it_you_looked.jpg) |
+| **Payal à 22 grelots, bagues & logique pieds nus** | **Le tiroir `F11` en jeu (7 onglets, 8 angles Boudoir)** |
+| ![Twenty-Two Bells. No Secrets.](promo/hook/05_bells_and_gold.jpg) | ![Press F11. Don't Blink.](promo/hook/06_in_game_drawer.jpg) |
+| **L'application compagnon second écran + 4K DLSS 5** | **34 manucures assorties aux orteils** |
+| ![Second Screen. 4K DLSS 5.](promo/hook/07_second_screen_app.jpg) | ![Match The Hands. Obviously.](promo/hook/08_match_the_hands.jpg) |
+| **Les 29 modèles Blender en détail (`.zdr`/`.ztyp`)** | **Installeur Windows guidé + guide hors-ligne FR/EN** |
+| ![All 29 Models](promo/hook/09_29_jewels_sheet.jpg) | ![One-Click Setup](promo/hook/10_guided_installer.jpg) |
 
 ---
 
@@ -67,7 +73,7 @@ On ne pose pas un *Cœur Battant* au deuxième orteil pour le regarder depuis de
 ![Application compagnon Kiffeurs](docs/app.png)
 
 **`Kiffeurs.exe`** (Rust + Tauri 2) tourne à côté du jeu sur un second écran — ou en fenêtré sans bordure — synchronisée en direct (commandes avec accusé de réception `ack`, battement toutes les 4 s et mise à jour à chaque changement) :
-- **Aperçu illustré interactif :** le pied et la main réagissent en temps réel à vos couleurs de vernis, manucures bicolores, bagues et chevillères — même jeu fermé pour préparer vos looks.
+- **Vraies photos en jeu pour les 110 pièces :** chaque vernis, bague, chaîne de cheville, manucure et look affiche sa véritable photo prise en jeu — consultable même jeu fermé pour préparer vos essayages.
 - **Studio Photo 4K en un clic (`Prendre la photo`) :**
   - **Avec [ShutterSix](https://github.com/t12lve/ShutterSix) installé :** dialogue directement par tube nommé local avec ShutterSix pour déclencher une photo pleine qualité (**3840×2160**, avec **DLSS 5 Neural Rendering** activable à la demande), rangée dans votre dossier ShutterSix.
   - **Sans ShutterSix :** capture proprement la fenêtre du jeu en pleine définition dans `Images\Kiffeurs`.
@@ -100,7 +106,7 @@ On ne pose pas un *Cœur Battant* au deuxième orteil pour le regarder depuis de
 ## Installation
 
 1. **Fermez GTA VI.** Assurez-vous que **VISE (`v1.0.1` ou plus récent)** est installé dans votre lanceur **Tequila (`v0.7.1` moteur natif)**.
-2. Téléchargez **`Kiffeurs-Setup-v1.0.0.exe`** depuis la [dernière version](https://github.com/t12lve/Kiffeurs/releases/latest) et lancez-le. Il trouve votre lanceur, pose le mod et l'application, puis ouvre le guide. *(Il n'est pas signé : Windows peut afficher un avertissement.)*
+2. Téléchargez **`Kiffeurs-Setup-v1.0.0.exe`** (ou **`Kiffeurs-v1.0.0-Installer.zip`** sur les hébergeurs de mods) depuis la [dernière version](https://github.com/t12lve/Kiffeurs/releases/latest) et lancez-le. Il trouve votre lanceur, pose le mod et l'application, puis ouvre le guide. *(Il n'est pas signé : Windows peut afficher un avertissement ; empreintes dans `SHA256SUMS.txt`.)*
    - *Sans installeur :* décompressez `Kiffeurs.zip` et double-cliquez sur **`Installer.cmd`**.
 3. Lancez toujours le jeu par le bouton **JOUER** du lanceur (shaders déjà préparés). *(Les 29 bijoux étant des modèles 3D `.zdr`/`.ztyp`, le jeu les charge au démarrage.)*
 4. Appuyez sur **`F11`** (ou **`LB + Bas`**) avec Lucia — ou ouvrez **`Kiffeurs.exe`** sur le bureau.

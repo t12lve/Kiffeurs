@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>KiFFEURS YouTube Thumbnails A / B / C</title>
+<style>
+  @font-face {
+    font-family: 'Archivo';
+    src: url('../assets/fonts/Archivo.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'EditorialItalic';
+    src: url('../assets/fonts/PalatinoItalic.ttf') format('truetype');
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #0C0A0E;
+    font-family: 'Archivo', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .thumb {
+    display: none;
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #0C0A0E;
+  }
+  .thumb.active { display: block; }
+
+  .grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    z-index: 50;
+  }
+
+  /* =========================================================
+     THUMBNAIL A — "THE WINK" (Deadpan Luxury Shock / Curiosity)
+     ========================================================= */
+  #thumb-a .bg-photo {
+    position: absolute;
+    top: 0;
+    left: -58px;
+    width: 1380px;
+    height: 760px;
+    object-fit: cover;
+    object-position: 28% 58%;
+    transform: scale(1.14);
+    filter: contrast(1.13) saturate(1.18) brightness(1.06);
+  }
+  #thumb-a .vignette {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(96deg, rgba(12,10,14,0.06) 0%, rgba(12,10,14,0.10) 38%, rgba(12,10,14,0.84) 62%, rgba(12,10,14,0.97) 100%),
+      radial-gradient(ellipse 56% 68% at 30% 56%, rgba(255,210,145,0.16) 0%, transparent 65%),
+      linear-gradient(180deg, rgba(12,10,14,0.42) 0%, transparent 24%, transparent 74%, rgba(12,10,14,0.80) 100%);
+    z-index: 5;
+  }
+  #thumb-a .crimson-rim {
+    position: absolute;
+    right: -110px;
+    top: -60px;
+    width: 680px;
+    height: 680px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(190,22,36,0.36) 0%, rgba(191,15,153,0.11) 46%, transparent 70%);
+    z-index: 6;
+    pointer-events: none;
+  }
+  #thumb-a .copy-block {
+    position: absolute;
+    right: 58px;
+    top: 84px;
+    width: 555px;
+    text-align: right;
+    z-index: 15;
+  }
+  #thumb-a .gta-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: rgba(12,10,14,0.78);
+    border: 2px solid rgba(244,210,122,0.82);
+    color: #F7D986;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  }
+  #thumb-a .say-it {
+    font-family: 'EditorialItalic', Georgia, serif;
+    font-style: italic;
+    font-size: 56px;
+    color: #F2D17B;
+    line-height: 1.05;
+    margin-bottom: 8px;
+    text-shadow: 0 6px 26px rgba(0,0,0,0.92);
+  }
+  #thumb-a .big-head {
+    font-size: 124px;
+    font-weight: 900;
+    line-height: 0.90;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: #F7F4EE;
+    text-shadow: 0 12px 36px rgba(0,0,0,0.94);
+  }
+  #thumb-a .big-head .red {
+    color: #EE263E;
+    text-shadow: 0 10px 36px rgba(195,22,36,0.58), 0 8px 26px rgba(0,0,0,0.96);
+  }
+  #thumb-a .brand-corner {
+    position: absolute;
+    left: 48px;
+    top: 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 20;
+    filter: drop-shadow(0 8px 22px rgba(0,0,0,0.9));
+  }
+  #thumb-a .brand-corner .pied { height: 96px; width: auto; }
+  #thumb-a .brand-corner .mot  { height: 54px; width: auto; }
+
+  /* =========================================================
+     THUMBNAIL B — "HOROLOGY / 29 3D JEWELS" (Cartier x GTA VI)
+     ========================================================= */
+  #thumb-b .velvet-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.95) contrast(1.16);
+  }
+  #thumb-b .ingame-split {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 650px;
+    height: 720px;
+    overflow: hidden;
+    clip-path: polygon(16% 0%, 100% 0%, 100% 100%, 0% 100%);
+    z-index: 4;
+  }
+  #thumb-b .ingame-split img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 39% 68%;
+    transform: scale(1.26) translateX(22px) translateY(20px);
+    filter: contrast(1.13) saturate(1.16) brightness(1.06);
+  }
+  #thumb-b .split-edge {
+    position: absolute;
+    top: -40px;
+    left: 678px;
+    width: 6px;
+    height: 820px;
+    background: linear-gradient(180deg, rgba(217,166,46,0.2) 0%, #FFF0B8 35%, #E4B23A 65%, rgba(217,166,46,0.2) 100%);
+    transform: rotate(8.2deg);
+    box-shadow: 0 0 28px rgba(242,201,93,0.72), 0 0 60px rgba(0,0,0,0.9);
+    z-index: 9;
+  }
+  #thumb-b .ingame-vignette {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(12,10,14,0.62) 0%, transparent 24%, transparent 74%, rgba(12,10,14,0.82) 100%),
+      radial-gradient(ellipse 52% 58% at 28% 66%, rgba(242,201,93,0.26) 0%, transparent 65%);
+    z-index: 6;
+  }
+  #thumb-b .jewel-crown {
+    position: absolute;
+    left: 16px;
+    bottom: -14px;
+    width: 615px;
+    height: 615px;
+    object-fit: contain;
+    filter: drop-shadow(0 30px 36px rgba(0,0,0,0.94)) contrast(1.08) saturate(1.14) brightness(1.05);
+    transform: rotate(-5deg);
+    z-index: 12;
+  }
+  #thumb-b .header-left {
+    position: absolute;
+    left: 52px;
+    top: 40px;
+    z-index: 20;
+  }
+  #thumb-b .gta-tag {
+    display: inline-block;
+    padding: 9px 22px;
+    border-radius: 999px;
+    background: #C91624;
+    color: #FFFFFF;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 24px rgba(195,22,36,0.55);
+  }
+  #thumb-b .num-line {
+    font-size: 120px;
+    font-weight: 900;
+    line-height: 0.90;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: #F7F4EE;
+    text-shadow: 0 10px 32px rgba(0,0,0,0.96);
+  }
+  #thumb-b .num-line .gold {
+    background: linear-gradient(180deg, #FFF9DD 0%, #FAD46B 55%, #D9A226 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 8px 24px rgba(0,0,0,0.95));
+  }
+  #thumb-b .sub-kiffeurs {
+    position: absolute;
+    right: 48px;
+    top: 40px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    z-index: 20;
+    filter: drop-shadow(0 8px 22px rgba(0,0,0,0.94));
+  }
+  #thumb-b .sub-kiffeurs .pied { height: 84px; }
+  #thumb-b .sub-kiffeurs .mot  { height: 48px; }
+
+  /* =========================================================
+     THUMBNAIL C — "THE MOD ECOSYSTEM" (Sunlit Proof + F11 / 4K UI)
+     ========================================================= */
+  #thumb-c .bg-mariee {
+    position: absolute;
+    top: -12px;
+    left: -96px;
+    width: 1420px;
+    height: 760px;
+    object-fit: cover;
+    object-position: 42% 66%;
+    filter: contrast(1.12) saturate(1.14) brightness(1.06);
+  }
+  #thumb-c .vignette {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(98deg, rgba(12,10,14,0.88) 0%, rgba(12,10,14,0.44) 37%, rgba(12,10,14,0.04) 60%, rgba(12,10,14,0.68) 100%),
+      linear-gradient(180deg, rgba(12,10,14,0.74) 0%, rgba(12,10,14,0.16) 36%, transparent 66%, rgba(12,10,14,0.58) 100%);
+    z-index: 5;
+  }
+  #thumb-c .left-hero {
+    position: absolute;
+    left: 50px;
+    top: 42px;
+    z-index: 20;
+  }
+  #thumb-c .logo-lock {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+    filter: drop-shadow(0 10px 26px rgba(0,0,0,0.92));
+  }
+  #thumb-c .logo-lock .pied { height: 108px; }
+  #thumb-c .logo-lock .mot  { height: 64px; }
+
+  #thumb-c .headline-c {
+    font-size: 96px;
+    font-weight: 900;
+    line-height: 0.93;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+    color: #F7F4EE;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.96);
+    margin-bottom: 20px;
+  }
+  #thumb-c .headline-c .gold { color: #F7D166; }
+  #thumb-c .badges-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  #thumb-c .pill {
+    padding: 11px 22px;
+    border-radius: 10px;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.7);
+  }
+  #thumb-c .pill.red { background: #CC1528; color: #FFFFFF; }
+  #thumb-c .pill.dark {
+    background: rgba(18,20,24,0.90);
+    border: 2px solid rgba(247,209,102,0.78);
+    color: #F7F4EE;
+  }
+
+  #thumb-c .f11-panel {
+    position: absolute;
+    right: 36px;
+    top: 38px;
+    width: 392px;
+    background: rgba(22,24,27,0.95);
+    border: 1.5px solid rgba(255,255,255,0.16);
+    border-radius: 16px;
+    padding: 20px 20px 24px 20px;
+    box-shadow: 0 28px 65px rgba(0,0,0,0.86), 0 0 0 1px rgba(224,36,94,0.26);
+    z-index: 18;
+    color: #EEF0F3;
+  }
+  #thumb-c .f11-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.09);
+    margin-bottom: 14px;
+  }
+  #thumb-c .f11-top img { height: 34px; }
+  #thumb-c .f11-key {
+    padding: 5px 12px;
+    border-radius: 7px;
+    background: rgba(224,36,94,0.22);
+    border: 1.5px solid #E0245E;
+    color: #FF6B97;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+  #thumb-c .f11-preview {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    background: rgba(255,255,255,0.045);
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 14px;
+  }
+  #thumb-c .f11-preview img {
+    width: 92px;
+    height: 92px;
+    border-radius: 9px;
+    object-fit: cover;
+    object-position: 36% 70%;
+  }
+  #thumb-c .f11-preview .pt { font-size: 24px; font-weight: 800; color: #FFFFFF; margin-bottom: 4px; }
+  #thumb-c .f11-preview .ps { font-size: 16px; color: #B4BAC6; line-height: 1.3; }
+
+  #thumb-c .f11-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 16px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.045);
+    border-left: 4px solid #E0245E;
+    margin-bottom: 10px;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  #thumb-c .f11-row.hi {
+    background: rgba(224,36,94,0.20);
+    border: 1.5px solid rgba(255,255,255,0.82);
+    border-left: 5px solid #E0245E;
+  }
+  #thumb-c .f11-row .val { color: #FFFFFF; font-weight: 800; }
+  #thumb-c .f11-row .lbl { color: #CBD0DA; }
+  #thumb-c .f11-row.hi .lbl { color: #FFFFFF; }
+
+  #thumb-c .f11-cta {
+    margin-top: 14px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #D91B52 0%, #E0245E 100%);
+    color: #FFFFFF;
+    font-size: 22px;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 0.02em;
+    box-shadow: 0 8px 22px rgba(224,36,94,0.48);
+  }
+</style>
+</head>
+<body>
+
+  <!-- OPTION A: THE DEADPAN WINK -->
+  <section id="thumb-a" class="thumb">
+    <img class="bg-photo" src="../assets/captures/bij_5_floor.jpg" alt="">
+    <div class="vignette"></div>
+    <div class="crimson-rim"></div>
+    <div class="brand-corner">
+      <img class="pied" src="../../marque/pied.png" alt="">
+      <img class="mot" src="../../marque/mot.png" alt="">
+    </div>
+    <div class="copy-block">
+      <div class="gta-pill">GTA VI · PC MOD</div>
+      <div class="say-it">Say it.</div>
+      <div class="big-head">YOU<br><span class="red">LOOKED.</span></div>
+    </div>
+    <div class="grain"></div>
+  </section>
+
+  <!-- OPTION B: HOROLOGY / 29 3D JEWELS -->
+  <section id="thumb-b" class="thumb">
+    <img class="velvet-bg" src="../assets/plates/velvet_obsidian.jpg" alt="">
+    <div class="ingame-split">
+      <img src="../assets/captures/bij_4_lamp.jpg" alt="">
+    </div>
+    <div class="ingame-vignette"></div>
+    <div class="split-edge"></div>
+    <img class="jewel-crown" src="../assets/jewels/couronne/f0048.png" alt="">
+    <div class="header-left">
+      <div class="gta-tag">GTA VI · PC</div>
+      <div class="num-line"><span class="gold">29</span> 3D<br>JEWELS</div>
+    </div>
+    <div class="sub-kiffeurs">
+      <img class="pied" src="../../marque/pied.png" alt="">
+      <img class="mot" src="../../marque/mot.png" alt="">
+    </div>
+    <div class="grain"></div>
+  </section>
+
+  <!-- OPTION C: THE MOD ECOSYSTEM (SUNLIT PROOF + F11 / 4K) -->
+  <section id="thumb-c" class="thumb">
+    <img class="bg-mariee" src="../assets/captures/photo_mariee.jpg" alt="">
+    <div class="vignette"></div>
+    <div class="left-hero">
+      <div class="logo-lock">
+        <img class="pied" src="../../marque/pied.png" alt="">
+        <img class="mot" src="../../marque/mot.png" alt="">
+      </div>
+      <div class="headline-c">GTA VI<br><span class="gold">PC MOD</span></div>
+      <div class="badges-row">
+        <div class="pill red">29 3D JEWELS</div>
+        <div class="pill dark">4K · DLSS 5</div>
+      </div>
+    </div>
+    <div class="f11-panel">
+      <div class="f11-top">
+        <img src="../../marque/logo.png" alt="">
+        <div class="f11-key">F11</div>
+      </div>
+      <div class="f11-preview">
+        <img src="../assets/captures/bij_4_lamp.jpg" alt="">
+        <div>
+          <div class="pt">Soft lamp</div>
+          <div class="ps">For the close view. It turns her golden.</div>
+        </div>
+      </div>
+      <div class="f11-row"><span class="lbl">Look closer</span><span class="val">Close</span></div>
+      <div class="f11-row"><span class="lbl">Zoom</span><span class="val">×2</span></div>
+      <div class="f11-row hi"><span class="lbl">Soft lamp</span><span class="val">Yes</span></div>
+      <div class="f11-row"><span class="lbl">Barefoot</span><span class="val">Yes</span></div>
+      <div class="f11-cta">Take the photo · 4K</div>
+    </div>
+    <div class="grain"></div>
+  </section>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const which = (params.get('v') || 'a').toLowerCase();
+  const el = document.getElementById('thumb-' + which);
+  if (el) el.classList.add('active');
+</script>
+</body>
+</html>

@@ -34,6 +34,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#film" data-i18n="navFilm">Film</a>
         <a href="#bijoux" data-i18n="navJewels">Bijoux 3D</a>
         <a href="#manucures" data-i18n="navManicures">Manucures</a>
         <a href="#collection" data-i18n="navCollection">Collection</a>
@@ -52,6 +53,7 @@
     </div>
 
     <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#film" data-i18n="navFilm">Film</a>
       <a href="#bijoux" data-i18n="navJewels">Bijoux 3D</a>
       <a href="#manucures" data-i18n="navManicures">Manucures</a>
       <a href="#collection" data-i18n="navCollection">Collection</a>
@@ -92,21 +94,31 @@
             <p class="hero__lead" data-i18n="heroLead">Vernis d'orteils, 29 bijoux 3D façonnés dans Blender, 34 manucures, caméra Boudoir au ras du sol et app compagnon 4K DLSS 5 pour Lucia dans GTA VI — zéro trace dans vos sauvegardes.</p>
             <div class="hero__actions">
               <a class="pill pill--dark" href="https://github.com/t12lve/Kiffeurs/releases/latest" data-i18n="heroCta1">Télécharger v1.0.0</a>
-              <a class="pill pill--ghost-dark" href="#collection" data-i18n="heroCta2">Explorer les 110 pièces</a>
+              <a class="pill pill--ghost-dark" href="#film" data-i18n="heroCtaFilm">▶ Voir le film (0:56)</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- White Canvas: Full Uncropped 16:9 In-Game Frame + Hyer Right-Aligned 2x2 Feature Grid -->
-    <section class="band band--white">
+    <!-- White Canvas: Official Launch Film (Click-to-Play YouTube) + Hyer Right-Aligned 2x2 Feature Grid -->
+    <section class="band band--white" id="film">
       <div class="container">
-        <figure class="full-plate">
-          <img src="assets/flash-boudoir-16x9.jpg" alt="Look Boudoir — 35mm direct flash, vernis Rouge Adoration, bague Cœur Battant et chaîne au Cœur" width="1344" height="756">
-          <figcaption>
-            <span data-i18n="plateHeroLeft">BOUDOIR · 35MM DIRECT FLASH · CŒUR BATTANT &amp; CHAÎNE AU CŒUR (16:9 INTÉGRAL)</span>
-            <span>GTA VI 1.0.2.1 · VISE 1.0.1+</span>
+        <figure class="launch-film">
+          <div class="video-stage" id="launch-video-stage">
+            <button type="button" class="video-trigger" data-youtube="mwYJzYPtdhc" aria-label="Lire le film officiel de lancement KiFFEURS sur YouTube">
+              <img src="https://i.ytimg.com/vi/mwYJzYPtdhc/maxresdefault.jpg" width="1280" height="720" loading="eager" decoding="async" onerror="this.onerror=null;this.src='assets/flash-boudoir-16x9.jpg';" alt="KiFFEURS — Film officiel de lancement sur YouTube (GTA VI PC)">
+              <span class="video-scrim" aria-hidden="true"></span>
+              <span class="video-badge" data-i18n="filmBadge">FILM OFFICIEL · YOUTUBE · 0:56</span>
+              <span class="video-play">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20" /></svg>
+                <span data-i18n="filmBtn">Regarder le film</span>
+              </span>
+            </button>
+          </div>
+          <figcaption class="video-bar">
+            <span data-i18n="filmCap">FILM OFFICIEL DE LANCEMENT · 29 BIJOUX 3D, TIROIR F11 &amp; APP COMPAGNON 4K DLSS 5</span>
+            <a class="video-ext" href="https://youtu.be/mwYJzYPtdhc" target="_blank" rel="noopener noreferrer" data-i18n="filmLink">Voir sur YouTube ↗</a>
           </figcaption>
         </figure>
 
@@ -411,7 +423,7 @@
 
             <ol class="step-list">
               <li data-i18n="step1">Fermez GTA VI. Vérifiez que <span class="mono-chip">VISE 1.0.1+</span> est actif dans <span class="mono-chip">Tequila 0.7.1</span>.</li>
-              <li data-i18n="step2">Lancez <span class="mono-chip">Kiffeurs-Setup.exe</span> (ou extrayez <span class="mono-chip">Kiffeurs.zip</span> et ouvrez <span class="mono-chip">Installer.cmd</span>).</li>
+              <li data-i18n="step2">Lancez <span class="mono-chip">Kiffeurs-Setup-v1.0.0.exe</span> (ou extrayez <span class="mono-chip">Kiffeurs.zip</span> et ouvrez <span class="mono-chip">Installer.cmd</span>).</li>
               <li data-i18n="step3">Démarrez le jeu par le bouton JOUER du lanceur pour charger les 29 modèles 3D <span class="mono-chip">.zdr</span>.</li>
               <li data-i18n="step4">Appuyez sur <span class="mono-chip">F11</span> avec Lucia à pied — ou lancez <span class="mono-chip">Kiffeurs.exe</span> sur un second écran.</li>
             </ol>
@@ -500,6 +512,7 @@
           <h3 data-i18n="fColProj">PROJET</h3>
           <ul>
             <li><a href="https://github.com/t12lve/Kiffeurs/releases/latest" data-i18n="fReleases">Téléchargements</a></li>
+            <li><a href="https://youtu.be/mwYJzYPtdhc" target="_blank" rel="noopener noreferrer" data-i18n="fFilm">Film de lancement (YouTube)</a></li>
             <li><a href="https://github.com/t12lve/Kiffeurs" data-i18n="fRepo">Dépôt GitHub</a></li>
             <li><a href="https://github.com/t12lve/Kiffeurs/blob/main/docs/specs/kiffeurs.md" data-i18n="fSpec">Spécification</a></li>
           </ul>
