@@ -1,43 +1,58 @@
 # Kiffeurs
 
-Mode pédicure pour GTA VI, sur Lucia. Le dossier s'appelle `D:\Kiffeur`, l'application « Kiffeurs ».
+Vernis, bagues d'orteil, chaînes de cheville, mains et pieds nus pour Lucia, dans GTA VI. Solo hors ligne.
+Un tiroir dans le jeu (F11), et une app compagnon à côté. Français et anglais.
 
-État au 2026-12-26 : étape 0 (essai en jeu) réussie. Aucun code d'application encore écrit. Suite : étape 1, la ligne de commande.
+![Le tiroir](docs/tiroir.jpg)
+![L'app](docs/app.png)
+
+## Installer
+`dist\Kiffeurs\Installer.cmd`, jeu fermé. `Retirer.cmd` enlève tout. Mode d'emploi : `paquet\LISEZMOI.txt`.
+Le jeu se lance toujours par le bouton JOUER du lanceur (shaders déjà préparés).
 
 ## Où trouver quoi
-| Fichier | Contenu |
+| Dossier | Contenu |
 |---|---|
-| `PLAN.md` | Étapes, idées ajoutées, points ouverts |
-| `JOURNAL.md` | Ce qui a été fait et constaté, codes des pièces |
-| `essai\` | Sonde, scripts et photos de l'étape 0 |
-| `essai\data\` | Copie du profil Tequila pour les essais. Contient une copie de la sauvegarde : ne pas publier |
-| `docs\conversation.md` | Messages et réponses de la conversation d'origine |
-| `docs\vise\` | Documentation et extraits de source de VISE (licence MIT), copiés le 2026-12-26 |
-| `catalogue\` | `peds.json` et `characters.json`, tirés du jeu 1.0.2.1 par une session plus ancienne. Ne pas publier |
+| `mod\kiffeurs\` | Le mod VISE (Luau) et ses tests |
+| `companion\` | L'app : `app\` (Rust, Tauri 2), `ui\` (page), `tests\` |
+| `donnees\catalogue.json` | Source unique des 20 vernis, 6 bijoux, 8 bagues, 34 manucures et 10 looks |
+| `outils\` | Catalogue, images, bijoux Blender, tests, paquet |
+| `paquet\` | Installeur et mode d'emploi |
+| `essai\` | Lancement et essais sur la copie du profil. `essai\data\` contient une copie de sauvegarde : ne pas publier |
+| `marque\` | Logo |
+| `JOURNAL.md`, `PLAN.md` | Constats, puis ce qui reste |
+
+## Construire
+```powershell
+python outils\catalogue.py
+```
+```powershell
+sh outils/tester.sh
+```
+```powershell
+cargo build --release --manifest-path companion\Cargo.toml
+```
+```powershell
+node companion\tests\ui.smoke.mjs
+```
+```powershell
+python outils\empaqueter.py
+```
+
+## Comment ça marche
+- App vers jeu : `%LOCALAPPDATA%\VISE\custom_menu_cmd.json`, une demande à la fois. L'app la renvoie jusqu'à recevoir son numéro (`ack`).
+- Jeu vers app : clé `state` de `scripts\.data\kiffeurs.json`, toutes les 4 s et à chaque changement.
+- Photos : tube nommé de ShutterSix s'il est là (DLSS 5 au choix), sinon image de la fenêtre.
+- Kiffeurs n'écrit pas dans les sauvegardes : il garde le choix à part et le remet.
 
 ## Règles du projet
 - Lucia seulement. Les PNJ viendront plus tard.
-- Solo hors ligne.
-- Textes de l'application en français et en anglais.
-- Essais sur la copie du profil. Ne jamais écraser une sauvegarde, ni en copier une d'un lanceur à l'autre.
-- Si Lucia porte son bracelet électronique, ne pas toucher à l'emplacement `anklets`.
-- Garder le look d'origine avant tout changement, et savoir le remettre.
+- Essais sur la copie du profil. Ne jamais écraser une sauvegarde, ni en copier une d'un lanceur à l'autre. `garde.ps1` avant et après chaque lancement.
+- Ne pas empiéter sur ShutterSix : verrou `D:\_gta6_verrou`, 30 min au plus.
+- Ne jamais remplacer le bracelet électronique (71FA0D78, 843B3916).
 - ExtendedShops (PolyForm Strict) et Leonida Outfitters (tous droits réservés) : ne pas copier leur code.
-- Lire dans les fichiers du jeu une texture ou un modèle : seulement avec l'accord de l'utilisateur.
-- Tenir `JOURNAL.md` à jour pour qu'une autre session puisse reprendre.
+- Lire un modèle ou une texture dans les fichiers du jeu : seulement avec l'accord de l'utilisateur.
+- Ne pas lancer Blender s'il est déjà utilisé.
 
-## Refaire un essai
-```powershell
-D:\Kiffeur\essai\lancer.ps1
-```
-Le jeu attend Espace à l'accueil. Une fois en partie avec Lucia :
-```powershell
-python D:\Kiffeur\essai\sonde.py lire
-```
-```powershell
-python D:\Kiffeur\essai\sonde.py vite "toenails:0x44E21C90FE41A91E"
-```
-```powershell
-python D:\Kiffeur\essai\sonde.py origine
-```
-À la fin, retirer `E:\vodkaGTA\tequila\scripts\kiffeurs_sonde.luau`. `photo.py` utilise l'outil de `D:\ShutterSix\tools\shuttersix-mcp`.
+## Licences
+App : GPL-3.0-or-later (reprend du code de ShutterSix Companion, même auteur). Police Archivo : OFL. VISE : MIT.

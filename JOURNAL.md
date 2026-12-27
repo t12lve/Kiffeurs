@@ -45,3 +45,40 @@ Visage et coiffure après le retour ; poser une chevillère puis changer de vern
 ## 2026-12-26, après-midi : collecte références & modèles 3D libres
 - Collecte et audit indépendant (SHA-256, magic bytes, CRC ZIP, licences, anti-doublons) de **76 fichiers primaires validés** (**147 002 653 octets / 140,19 MiB**, 0 corrompu, 0 doublon) : 25 images de référence (`modeles\references\bijoux_pied_v2\`), 21 `.stl` de bagues/anneaux (`modeles\telechargements\bagues\`) et 30 archives `.zip` de chaînes/maillons/chevillères/manchettes/breloques (`modeles\telechargements\chaines_chevillieres\`).
 - Journal consolidé : [`docs/journal_telechargements_2026-12-26.md`](docs/journal_telechargements_2026-12-26.md).
+
+## 2026-12-27, nuit : le mod complet
+Jeu 1.0.2.1, Tequila 0.7.1, VISE 1.0.1 (le jeu signale VISE 1.1.0), moteur natif. Tout sur la copie du profil. Vraie sauvegarde contrôlée avant et après chaque lancement : 52 fichiers, 0 différence.
+
+### Fait
+- Mod VISE : tiroir à 7 rubriques, 6 angles de pieds et 2 de mains, zoom x1, x1,5, x2, lampe douce, pieds nus, taper du pied, surprise, retour à l'origine.
+- App compagnon Tauri, installeur, paquet.
+- 29 bijoux originaux faits dans Blender (`outils/bijoux.py`, planche `docs/bijoux_blender.png`). **Pas dans le jeu** : voir PLAN.
+
+### Constaté
+- Bagues : objet `prop_am_ped_ring_01a` attaché aux os Toe10 et Toe20. Avec des talons elles flottent : montrées pieds nus seulement. Elles tiennent pendant la marche.
+- Remuer les orteils : impossible, le jeu repose la peau au sol. Remplacé par « Taper du pied » (os Foot).
+- F5 à F10 sont pris par Tequila et VODKA : touche du tiroir F11.
+- Zoom : viser le milieu des deux pieds perd les orteils. Au-dessus de x1, la caméra vise un pied.
+- La première demande de l'app s'est perdue une fois au début d'une partie. Cause exacte non prouvée (lecture par VISE pendant l'écriture, probable). Corrigé par accusé de réception et renvoi.
+- ShutterSix répond avant la fin de l'écriture si elle dure plus de 8 s : l'app attend `mcp_last_capture.json`.
+- Un paquet ajouté pendant que le jeu tourne n'est pas pris : redémarrer. Un paquet déjà chargé se recharge à chaud.
+
+### Essais en jeu
+| Situation | Résultat |
+|---|---|
+| Fermer, relancer | vernis, bijou, bagues, mains, pieds nus reviennent seuls |
+| Changer de tenue (simulé) | remis en 0,8 s |
+| Mourir | le jeu rhabille à 11 s, Kiffeurs remet en 0,8 s |
+| Jason, puis Lucia | Kiffeurs attend, puis remet tout |
+| Voiture | attend, applique à la descente |
+| Partie sans Kiffeurs | vernis 70DAE552 et chaussures 31B30392 d'origine |
+| Looks depuis l'app | 8 sur 8, 3 à 4 s ; premier clic à froid 2,3 s |
+| Photo avec DLSS 5 | 3840 x 2160, 11 s |
+| Photo sans ShutterSix | 3840 x 2160, testée par `cargo test -- --ignored` |
+
+### Pannes
+- 01:21 : écran bleu du PC, avec le jeu et un Chrome sans fenêtre ouverts. Cause inconnue.
+- 02:08 : jeu fermé seul après un rechargement à chaud avec des pièces empruntées. Soupçon : tenues relâchées au déchargement. Elles ne le sont plus ; pas de nouvelle panne dans les 8 sessions suivantes.
+
+### Non testé
+Cinématique et mission ; sauvegarde manuelle puis rechargement dans la même session ; manette ; autres lieux avec les 34 manucures ; second moteur (`tequila.exe` à la racine) ; installation sur le vrai lanceur ; app en jeu plein écran exclusif.

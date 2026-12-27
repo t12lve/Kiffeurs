@@ -7,7 +7,7 @@ const SLOTS = { toe: C.vernis, ank: C.bijoux, ring: C.bagues, hand: C.mains }, T
 const VIEWS = ["off", "close", "top", "left", "right", "floor", "back", "hand", "fingers"], ZOOMS = [10, 15, 20], SKIN = "#d8a898";
 const OWN = { toe: "own", ank: "own", ring: "own", hand: "own", shoe: "own" };
 let door, set, link = { live: false, installed: true }, tab = "toe", hover = null;
-let want = { ...OWN }, sent = null; // what the player asked for, until the game has read it
+let want = { ...OWN }, sending = 0; // what the player asked for, until the game has read it
 let told = null, busy = false;
 
 const w = (key) => W[key][set.lang === "en" ? 1 : 0];
@@ -19,8 +19,10 @@ const button = (text, click, on) => { const b = el("button", { textContent: text
 // orders ------------------------------------------------------------------------------------------------------------
 async function order(fields) {
   if (!link.live) return;
-  try { sent = { seq: await door.call("order", { fields }), at: Date.now() }; told = null; }
-  catch { told = w("order_no"); }
+  sending++; told = null;
+  try { await door.call("order", { fields }); }
+  catch { told = w("order_no"); want = { ...OWN, ...link.state?.want }; }
+  sending--;
   draw();
 }
 function pick(change) {
@@ -153,12 +155,11 @@ async function shoot() {
   busy = false; draw();
 }
 
-// a letter that the game did not read within 5 s is lost: show again what the game says
+// what the game says, unless an order is still on its way
 function hear(news) {
   link = news;
   const s = link.state;
-  if (sent && (s?.ack === sent.seq || Date.now() - sent.at > 5000)) sent = null;
-  if (link.live && s?.want && !sent) want = { ...OWN, ...s.want };
+  if (link.live && s?.want && !sending) want = { ...OWN, ...s.want };
   draw();
 }
 

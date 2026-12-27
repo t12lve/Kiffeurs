@@ -57,17 +57,40 @@ pub async fn take(nr: bool, folder: PathBuf) -> Result<Value, String> {
         let before = shutter("get_state", json!({}), Duration::from_secs(4)).await?["dlss5"]["mode"].clone();
         let mode = if nr { "capture_only" } else { "off" };
         shutter("set_dlss5", json!({ "mode": mode }), Duration::from_secs(8)).await?;
+        let written = std::fs::metadata(manifest()).and_then(|m| m.modified()).ok();
         let shot = shutter("capture_raw", json!({ "timeout_ms": 15000, "dual_nr": false }), Duration::from_secs(40)).await;
         if before.is_string() && before != mode {
             shutter("set_dlss5", json!({ "mode": before }), Duration::from_secs(8)).await?;
         }
-        let shot = shot?;
-        let files: Vec<&str> = shot["files_written"].as_array().into_iter().flatten().filter_map(Value::as_str).collect();
-        let best = files.iter().find(|f| f.ends_with(".png")).or(files.first()).map(|f| f.to_string());
-        return Ok(json!({ "file": best, "by": "shuttersix", "nr": nr }));
+        let mut shot = shot?;
+        // a first picture can take 15 s to reach the disk: ShutterSix answers before, and writes this file at the end
+        let start = Instant::now();
+        while !shot["files_written"].is_array() {
+            if start.elapsed() > Duration::from_secs(45) {
+                return Err("timeout".into());
+            }
+            sleep(Duration::from_millis(200)).await;
+            if std::fs::metadata(manifest()).and_then(|m| m.modified()).ok() != written {
+                shot = std::fs::read(manifest()).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default();
+            }
+        }
+        let file = picture(&shot).ok_or("no_picture")?;
+        return Ok(json!({ "file": file, "by": "shuttersix", "nr": nr }));
     }
     let file = tauri::async_runtime::spawn_blocking(move || window_picture(folder)).await.map_err(|e| e.to_string())??;
     Ok(json!({ "file": file, "by": "window", "nr": false }))
+}
+
+/// Where ShutterSix describes its last picture.
+fn manifest() -> PathBuf {
+    PathBuf::from(std::env::var_os("LOCALAPPDATA").unwrap_or_default()).join(r"ShutterSix\mcp_last_capture.json")
+}
+
+/// The PNG of a picture, else its first file, with its folder.
+fn picture(shot: &Value) -> Option<PathBuf> {
+    let files: Vec<&str> = shot["files_written"].as_array()?.iter().filter_map(Value::as_str).collect();
+    let name = files.iter().find(|f| f.ends_with(".png")).or(files.first())?;
+    Some(PathBuf::from(shot["directory"].as_str().unwrap_or_default()).join(name))
 }
 
 unsafe extern "system" fn find(window: HWND, out: LPARAM) -> BOOL {
@@ -134,6 +157,13 @@ fn window_picture(folder: PathBuf) -> Result<String, String> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn the_picture_keeps_its_folder() {
+        let shot = serde_json::json!({ "directory": r"C:\Photos\a", "files_written": ["s.exr", "s.png"] });
+        assert_eq!(super::picture(&shot), Some(r"C:\Photos\a\s.png".into()));
+        assert_eq!(super::picture(&serde_json::json!({ "files_written": [] })), None);
+    }
+
     /// Needs the game on the screen: `cargo test -- --ignored`.
     #[test]
     #[ignore]
