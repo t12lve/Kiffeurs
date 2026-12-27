@@ -129,7 +129,7 @@ Essai en jeu de 12:03 à 12:50 sur ma copie du lanceur. Vraie sauvegarde contrô
 - Sans ReShade ni ShutterSix (seul `C:\WINDOWS\SYSTEM32\dxgi.dll` est chargé) : tiroir en anglais et en français, vernis, chaîne, bague, manucure, retour à l'origine et photo 4K de l'app fonctionnent. Photo de l'app : 4,3 s en version livrée, 36 s en version de développement.
 - Saleté de Lucia : `PERSCHAR::_RESET_PERSCHAR_DIRT` (`u32->`, D058819F) l'enlève, comme la douche. `PED::CLEAR_PED_ENV_DIRT` ne suffit pas. Voir `essai/propre.py`.
 - La même remise à zéro répétée toutes les 30 images, avec le temps figé, fait refuser des tenues (« not dressed (refused) », 12 lignes). Une seule fois : aucun refus.
-- À-coups « perf hitch » : surtout pendant mes compilations, processeur à 100 %. Au repos : 1 en 50 s, dont 25 s tiroir ouvert.
+- À-coups « perf hitch » : au moins 38 lignes, toutes attribuées à `vise-luau`, 473 ms au plus, processeur à 100 % (le jeu seul en prend 67 %). Tiroir ouvert, sans rien toucher : 1 en 50 s. Beaucoup tombent pendant la navigation dans le tiroir, mais aussi pendant une compilation. Tiroir fermé, ou navigation sans autre charge : pas mesuré. Cause non prouvée.
 - Installeur lancé depuis une console et retiré depuis l'autre : la clé de désinstallation reste dans la copie privée du registre de la première. Le vrai registre est propre. Installer et retirer depuis la même console.
 - VISE 1.1.0 (27 décembre) : son script de paquet écrit toujours `plugins/vise-luau.asi` et `"packages"`, que l'installeur cherche. Le mod n'a pas été essayé avec.
 
