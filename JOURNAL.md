@@ -115,3 +115,23 @@ Même jeu et même copie du profil. Accord de l'utilisateur pour lire deux fichi
 
 ### Panne
 - 10:46 : le jeu s'est arrêté seul (assertion `0xc000001d`, `tequila.exe+0x20c5a02`). Juste avant : environ 500 tenues demandées en deux minutes par l'outil de recherche, coupé en route, puis le mod rechargé à chaud. Cause probable, pas prouvée. Pas de nouvelle panne dans la session suivante (20 minutes, deux passages complets, un rechargement à chaud).
+
+## 2026-12-27, midi : installeur Windows et guide
+Essai en jeu de 12:03 à 12:50 sur ma copie du lanceur. Vraie sauvegarde contrôlée avant et après : 52 fichiers, 0 différence.
+
+### Fait
+- `installeur/Kiffeurs.iss` : pose le mod dans chaque moteur qui a VISE, l'app et le guide dans `%LOCALAPPDATA%\Programs\Kiffeurs`. Français et anglais ; la langue choisie devient celle du mod et de l'app. Page de fin : ouvrir le guide et laisser un tip, les deux cochés.
+- `guide/` : une page par langue, sans connexion. `outils/empaqueter.py` fait le zip, l'installeur et `SHA256SUMS.txt`.
+- Pas de ReShade : ni le mod ni l'app ne s'en servent.
+- 13 photos de looks refaites, pieds propres. Les 101 autres étaient déjà propres.
+
+### Constaté
+- Sans ReShade ni ShutterSix (seul `C:\WINDOWS\SYSTEM32\dxgi.dll` est chargé) : tiroir en anglais et en français, vernis, chaîne, bague, manucure, retour à l'origine et photo 4K de l'app fonctionnent. Photo de l'app : 4,3 s en version livrée, 36 s en version de développement.
+- Saleté de Lucia : `PERSCHAR::_RESET_PERSCHAR_DIRT` (`u32->`, D058819F) l'enlève, comme la douche. `PED::CLEAR_PED_ENV_DIRT` ne suffit pas. Voir `essai/propre.py`.
+- La même remise à zéro répétée toutes les 30 images, avec le temps figé, fait refuser des tenues (« not dressed (refused) », 12 lignes). Une seule fois : aucun refus.
+- À-coups « perf hitch » : surtout pendant mes compilations, processeur à 100 %. Au repos : 1 en 50 s, dont 25 s tiroir ouvert.
+- Installeur lancé depuis une console et retiré depuis l'autre : la clé de désinstallation reste dans la copie privée du registre de la première. Le vrai registre est propre. Installer et retirer depuis la même console.
+- VISE 1.1.0 (27 décembre) : son script de paquet écrit toujours `plugins/vise-luau.asi` et `"packages"`, que l'installeur cherche. Le mod n'a pas été essayé avec.
+
+### Non testé
+VISE 1.1.0 en jeu ; cinématiques, missions, manette ; sauvegarde manuelle puis rechargement ; cause de l'arrêt du jeu de 10:46 ; installation sur un autre PC. L'installeur n'est pas signé : Windows peut afficher un avertissement.

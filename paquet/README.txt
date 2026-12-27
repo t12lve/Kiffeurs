@@ -6,6 +6,8 @@ INSTALL
 2. Double-click Installer.cmd. VISE must already be in the Tequila launcher.
 3. Start the game with the launcher's PLAY button (JOUER in French).
 
+The full guide, with photos: guide\GUIDE.en.html
+
 IN THE GAME
 F11      open or close the drawer (you can change the key in Settings)
 Arrows   move                 Enter  choose

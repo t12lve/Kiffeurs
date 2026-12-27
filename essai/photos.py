@@ -10,7 +10,7 @@ CLE = {"toe": "vernis", "ank": "bijoux", "ring": "bagues", "hand": "mains", "loo
 NU = {"toe": "own", "ank": "none", "ring": "none", "hand": "own", "shoe": "none"}
 # camera (avant, cote, haut, fov, os) et carre pris dans l'image (centre x, centre y, cote / hauteur)
 VUE = {"toe": (".24,.02,.20,27", .39, .58, .72), "ring": (".24,.02,.20,22", .33, .56, .8), "ank": (".46,.10,.17,17,SKEL_L_Foot", .5, .40, .95), "droite": (".46,.0,.17,17,SKEL_R_Foot", .5, .40, .95),
-       "hand": (".20,26,1500", .635, .70, .60), "look": (".62,.35,.30,25,SKEL_L_Foot,1000", .3, .5, 1)} # look : a 8 h (studio.py 8), a l'ombre
+       "hand": (".20,26,1500", .635, .70, .60), "look": (".62,.35,.30,25,SKEL_L_Foot,20000", .3, .5, 1)} # look : a 12 h (studio.py 12), a l'ombre. propre.py lave les pieds
 slot = sys.argv[1]; C = json.load(open(r"D:\Kiffeur\donnees\catalogue.json", encoding="utf-8")); L = C[CLE[slot]]
 ids = [i for i in sys.argv[2:] if i != "suite"] or (["own"] if slot != "look" else []) + [i["id"] for i in L]
 if "suite" in sys.argv: ids = [i for i in ids if not os.path.exists(rf"{S}\{slot}_{i}.jpg")] # seulement celles qui manquent

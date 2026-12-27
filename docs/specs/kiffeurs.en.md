@@ -14,6 +14,7 @@ The tone is playful and sensual. It is open about loving feet. It stays suggesti
 - A desktop app "Kiffeurs" (Tauri 2): it drives the mod. It is optional.
 - 29 Kiffeurs jewels: 23 toe rings and 6 ankle chains, made in Blender, on the left foot.
 - The pictures of the app are photos taken in the game, one for each piece. No drawings.
+- A Windows installer (`installeur/Kiffeurs.iss`, Inno Setup 6) and a guide (`guide/`). It puts the mod in each engine that has VISE, and the app with the guide in `%LOCALAPPDATA%\Programs\Kiffeurs`. Kiffeurs does not need ReShade and does not install it.
 - Interface and documentation in English and in French.
 
 ## Safety rules

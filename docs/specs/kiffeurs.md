@@ -14,6 +14,7 @@ Le ton est joueur et sensuel. Il assume le goût des pieds. Il reste suggestif, 
 - Une app de bureau « Kiffeurs » (Tauri 2) : elle pilote le mod. Elle est facultative.
 - 29 bijoux Kiffeurs : 23 bagues d'orteil et 6 chaînes de cheville, faits dans Blender, au pied gauche.
 - Les images de l'app sont des photos prises dans le jeu, une par article. Aucun dessin.
+- Un installeur Windows (`installeur/Kiffeurs.iss`, Inno Setup 6) et un guide (`guide/`). Il pose le mod dans chaque moteur qui a VISE, et l'app avec le guide dans `%LOCALAPPDATA%\Programs\Kiffeurs`. Kiffeurs n'a pas besoin de ReShade et ne l'installe pas.
 - Interface et documentation en français et en anglais.
 
 ## Règles de sûreté

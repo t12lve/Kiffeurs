@@ -6,6 +6,8 @@ INSTALLER
 2. Double-cliquez sur Installer.cmd. VISE doit déjà être dans le lanceur Tequila.
 3. Lancez le jeu avec le bouton JOUER du lanceur.
 
+Le guide complet, avec des photos : guide\GUIDE.fr.html
+
 DANS LE JEU
 F11      ouvrir ou fermer le tiroir (touche à changer dans Réglages)
 Flèches  se déplacer          Entrée  choisir
