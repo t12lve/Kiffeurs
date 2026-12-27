@@ -49,7 +49,9 @@ def pierre(p, r, m, dehors):                                       # brillant a 
 P = lambda r, a, z=0: (r * sin(a), r * cos(a), z)                  # a = 0 : dessus de l'orteil
 cercle = lambda r, n=48, z=lambda a: 0, dr=lambda a: 0: [P(r + dr(2 * pi * i / n), 2 * pi * i / n, z(2 * pi * i / n)) for i in range(n)]
 dessus = lambda y, x=0, z=0: Matrix.Translation((x, y, z)) @ Matrix.Rotation(-pi / 2, 4, "X")   # motif couche sur l'orteil
-coeur = lambda s: [(s * .0625 * 16 * sin(t) ** 3, s * .0625 * (13 * cos(t) - 5 * cos(2 * t) - 2 * cos(3 * t) - cos(4 * t))) for t in (2 * pi * i / 32 for i in range(32))]
+def coeur(s):                                                      # carre sur la pointe, deux demi-cercles, pointe arrondie
+    c, q = 1.17 * s, .16 * s; h = c / math.sqrt(8); arc = lambda x, y, r, a, b, n: [(x + r * cos(a + (b - a) * i / n), 1.08 * (y + r * sin(a + (b - a) * i / n))) for i in range(n + 1)]
+    return arc(0, -2 * h + q * math.sqrt(2), q, -.75 * pi, -.25 * pi, 4) + arc(h, h, c / 2, -.25 * pi, .75 * pi, 14) + arc(-h, h, c / 2, .25 * pi, 1.25 * pi, 14)[1:]
 etoile = lambda s, b=5: [((s if i % 2 == 0 else s * .45) * sin(pi * i / b), (s if i % 2 == 0 else s * .45) * cos(pi * i / b)) for i in range(2 * b)]
 rond = lambda s, n=20, x=0, y=0: [(x + s * cos(2 * pi * i / n), y + s * sin(2 * pi * i / n)) for i in range(n)]
 def bandeau(r, l, ep, m, n=48, z=lambda a: 0):                     # anneau plat, bords arrondis
@@ -78,11 +80,11 @@ def fleur(r):
     tube(cercle(r + .0007), .0007, "argent")
     for i in range(6): t = 2 * pi * i / 6; plaque([(.0024 * cos(t) + .0017 * cos(u) * cos(t) - .0011 * sin(u) * sin(t), .0024 * sin(t) + .0017 * cos(u) * sin(t) + .0011 * sin(u) * cos(t)) for u in (2 * pi * j / 14 for j in range(14))], .0003, "perle", dessus(r + .0018))
     bille((0, r + .0024, 0), .0011, "or")
-def lune(r): tube(cercle(r + .0007), .0007, "argent"); plaque([(.0036 * cos(t), .0036 * sin(t)) for t in (.75 + (2 * pi - 1.5) * i / 24 for i in range(25))] + [(.0013 + .0027 * cos(t), .0027 * sin(t)) for t in (2 * pi - 1.13 - (2 * pi - 2.26) * i / 20 for i in range(21))], .0005, "argent", dessus(r + .0016)); pierre((.0016, r + .0022, 0), .0009, "glace", (0, 1, 0))
+def lune(r): tube(cercle(r + .0007), .0007, "argent"); plaque([(.0036 * cos(t), .0036 * sin(t)) for t in (.75 + (2 * pi - 1.5) * i / 24 for i in range(25))] + [(.0013 + .0027 * cos(t), .0027 * sin(t)) for t in (2 * pi - 1.13 - (2 * pi - 2.26) * i / 20 for i in range(21))], .0005, "argent", dessus(r + .0016)); serti((.0003, r + .0019, 0), .0012, "glace", "argent", (0, 1, 0))
 def etoile_(r): tube(cercle(r + .0007), .0007, "or"); plaque(etoile(.0038), .0005, "or", dessus(r + .0016)); [plaque(etoile(.0019), .0004, "or", Matrix.Rotation(-a, 4, "Z") @ dessus(r + .0014)) for a in (.62, -.62)]
-def serpent(r):
-    n = 90; t = [2 * pi * 1.45 * i / n - .55 for i in range(n + 1)]; tube([P(r + .001, a, .0046 * (i / n - .5) + .0006 * sin(a * 6)) for i, a in enumerate(t)], .0011, "or", False, rayons=[min(1, .15 + 2.5 * i / n) for i in range(n + 1)])
-    h = P(r + .0016, t[-1] + .1, .0024); bille(h, .0026, "or", (1.35, .7, 1)); [bille((h[0] + .0012, h[1] + .0013, h[2] + s), .00055, "rubis", seg=8) for s in (.0012, -.0012)]
+def serpent(r):                                                    # la tete finit sur le dessus de l'orteil, la queue dessous
+    n = 90; t = [2 * pi * (1 - 1.45 * (1 - i / n)) for i in range(n + 1)]; tube([P(r + .001, a, .0072 * (i / n - .5) + .0005 * sin(a * 6)) for i, a in enumerate(t)], .0011, "or", False, rayons=[min(1, .15 + 2.5 * i / n) for i in range(n + 1)])
+    x, y, z = .0012, r + .0016, .0036; bille((x, y, z), .002, "or", (1.6, .75, 1)); [bille((x + .0012, y + .0011, z + s), .00055, "rubis", seg=8) for s in (.001, -.001)]
 def vague(r): [tube(cercle(r + .0007, 72, lambda a, d=d: d + .0011 * sin(5 * a)), .0006, m) for d, m in ((-.0011, "or"), (0, "argent"), (.0011, "or"))]
 def infini(r): tube(cercle(r + .0007), .0007, "or"); tube([(.0052 * cos(t) / (1 + sin(t) ** 2), r + .0019 - .13 * (.0052 * cos(t)) ** 2 * 100, .0052 * sin(t) * cos(t) / (1 + sin(t) ** 2)) for t in (2 * pi * i / 48 for i in range(48))], .0007, "or")
 def grelots(r):
@@ -90,10 +92,11 @@ def grelots(r):
     for i in range(5):
         a = (i - 2) * .3; c = P(r + .0031, a); bille(c, .0014, "argent"); tube([Vector(P(r + .0014, a)) + Vector((0, 0, .0006 * cos(t))) + Vector(P(1, a)) * .0006 * sin(t) for t in (2 * pi * j / 10 for j in range(10))], .0002, "argent", cotes=0); bandeau_ = P(r + .0045, a); bille(bandeau_, .0003, "noir", seg=8)
 def chevron(r): z = lambda a: -.0042 * max(0, cos(a)) ** 6; [tube(cercle(r + .0007, 72, lambda a, d=d: z(a) + d), .0006, "or") for d in (.0009, -.0009)]; pierre((0, r + .0018, -.0042), .0011, "fuchsia", (0, 1, 0))
-def feuille(r):
-    tube([P(r + .0008, .5 + (2 * pi - 1) * i / 40, .003 * (i / 40 - .5)) for i in range(41)], .0008, "or", False)
+def feuille(r):                                                    # deux rameaux face a face, quatre paires de feuilles chacun
+    tube(cercle(r + .0007), .0007, "or"); L = .0027; f = [(L * (1 - cos(u)) / 2, .0008 * sin(u) * abs(sin(u)) ** .4) for u in (2 * pi * (j + .5) / 16 for j in range(16))]
     for s in (1, -1):
-        for k in range(4): t = s * (.45 - k * .2); q = Matrix.Rotation(-t, 4, "Z") @ dessus(r + .0011, 0, -s * .0015) @ Matrix.Rotation(s * (.7 if k % 2 else -.7), 4, "Z"); plaque([(.0021 * cos(u), .0009 * sin(u) * (1 - .5 * cos(u))) for u in (2 * pi * j / 14 for j in range(14))], .0002, "or", q)
+        for k in range(4):
+            for c in (1, -1): plaque(f, .00015, "or", Matrix.Rotation(-s * (.3 + .25 * k), 4, "Z") @ dessus(r + .0014) @ Matrix.Rotation((pi if s > 0 else 0) + c * .6, 4, "Z"), biseau=.00015)
 def couronne(r):
     bandeau(r, .0022, .001, "or", z=lambda a: -.0015)
     for i in range(10): a = 2 * pi * i / 10; tube([P(r + .0006, a + d, z) for d, z in ((-.3, -.0006), (0, .0036), (.3, -.0006))], .00045, "or", False); bille(P(r + .0006, a, .0041), .0008, "or", seg=8)
@@ -109,14 +112,16 @@ def maillons(n, l, g, m, tombe=0):                                 # maillons ov
 def pendant(t, bas, tombe=0): c = Vector(E(t, -tombe * max(0, cos(t)) ** 2 - .0012, .0004)); tube([c + Vector((0, .0011 * cos(a), -.0008 + .0014 * sin(a))) for a in (2 * pi * j / 12 for j in range(12))], .0003, "argent", cotes=1); return c - Vector((0, 0, bas))
 face = lambda p, t: Matrix.Translation(p) @ Matrix.Rotation(-t, 4, "Z") @ Matrix.Rotation(pi / 2, 4, "X") @ Matrix.Rotation(pi, 4, "Y")
 def ch_fine(_): maillons(76, .0024, .00045, "or")
-def ch_coeur(_): maillons(60, .003, .0006, "argent", .004); plaque(coeur(.0062), .0007, "argent", face(pendant(0, .0078, .004), 0)); plaque(coeur(.0036), .0011, "rubis", face(pendant(0, .0078, .004), 0))
+def ch_coeur(_): maillons(60, .003, .0006, "argent", .004); p = pendant(0, .0076, .004); plaque(coeur(.0062), .0007, "argent", face(p, 0)); plaque(coeur(.0036), .0011, "rubis", face(p, 0))
 def ch_perles(_): k = 56; [bille(E(2 * pi * i / k), .0021 if i % 7 else .0027, "perle" if i % 7 else "or", seg=10) for i in range(k)]
 def ch_breloques(_):
     maillons(60, .003, .0006, "or")
     for i in range(7):
-        t = (i - 3) * .42; p = pendant(t, .0058); q = face(p, t); s = i % 3
+        t = (i - 3) * .42; p = pendant(t, .0055); q = face(p, t); s = i % 3
         plaque([coeur(.0036), etoile(.0044), rond(.0034)][s], .0005, "or", q)
-def ch_grelots(_): bandeau_cheville(.004, .0012, "argent"); [bille(E(2 * pi * i / 22, -.0052, .001), .0024, "argent", seg=10) for i in range(22)]
+def ch_grelots(_):
+    bandeau_cheville(.004, .0012, "argent")
+    for i in range(22): t = 2 * pi * i / 22; bille(E(t, -.0056, .001), .0024, "argent", seg=10); tube([Vector(E(t, -.0026 + .0009 * sin(a), .001)) + Vector((cos(t), -sin(t), 0)) * .0009 * cos(a) for a in (2 * pi * j / 10 for j in range(10))], .00025, "argent", cotes=0)
 def bandeau_cheville(l, ep, m):
     n = 64; prof = [(ep, -l / 2 + ep * .4), (ep, l / 2 - ep * .4), (0, l / 2), (0, -l / 2)]; v = [E(2 * pi * i / n, b, a) for i in range(n) for a, b in prof]
     f = [(i * 4 + j, i * 4 + (j + 1) % 4, (i + 1) % n * 4 + (j + 1) % 4, (i + 1) % n * 4 + j) for i in range(n) for j in range(4)]
