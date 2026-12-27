@@ -56,12 +56,15 @@ return Catalog
 """]
     return "\n".join(o)
 
-c = json.loads((R / "donnees/catalogue.json").read_text(encoding="utf-8")); controle(c)
-sorties = {MOD: mod(c), APP: "// Fait par outils/catalogue.py. Ne pas modifier a la main.\nexport default " + json.dumps(c, ensure_ascii=False, indent=1) + ";\n"}
-mauvais = 0
-for p, t in sorties.items():
-    if "--verifier" in sys.argv:
-        ok = p.exists() and p.read_text(encoding="utf-8") == t; mauvais += not ok; print("a jour" if ok else "A REFAIRE", p.relative_to(R))
-    else:
-        p.parent.mkdir(parents=True, exist_ok=True); p.write_text(t, encoding="utf-8", newline="\n"); print("ecrit", p.relative_to(R))
-print({k: len(c[k]) for k in c}); sys.exit(1 if mauvais else 0)
+def main():
+    c = json.loads((R / "donnees/catalogue.json").read_text(encoding="utf-8")); controle(c)
+    sorties = {MOD: mod(c), APP: "// Fait par outils/catalogue.py. Ne pas modifier a la main.\nexport default " + json.dumps(c, ensure_ascii=False, indent=1) + ";\n"}
+    mauvais = 0
+    for p, t in sorties.items():
+        if "--verifier" in sys.argv:
+            ok = p.exists() and p.read_text(encoding="utf-8") == t; mauvais += not ok; print("a jour" if ok else "A REFAIRE", p.relative_to(R))
+        else:
+            p.parent.mkdir(parents=True, exist_ok=True); p.write_text(t, encoding="utf-8", newline="\n"); print("ecrit", p.relative_to(R))
+    print({k: len(c[k]) for k in c}); sys.exit(1 if mauvais else 0)
+
+if __name__ == "__main__": main()

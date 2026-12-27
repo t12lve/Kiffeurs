@@ -83,7 +83,9 @@ local function look_page()
     return { kind = "list", items = items }
 end
 
-local function next_view() View.show(if View.at == nil then 1 elseif View.at < #View.list then View.at + 1 else nil) end
+local function on_hands() return Panel.tabs[Panel.tab] == "hand" end
+local function next_view() View.show(View.after(View.at, on_hands())) end
+local function next_hand_view() View.show(View.after(View.at, true)) end
 
 local function surprise()
     local look = {}
@@ -160,7 +162,7 @@ local ok_first, first = pcall(vise.menu.poll_cmd)
 local waiting = if ok_first then fields(first) else nil
 if waiting then seen = waiting.seq end -- written before this session: not an order
 
-local ACTS = { view = next_view, unview = function() View.show(nil) end, wiggle = function() if Toes.ready() then Toes.toggle() end end,
+local ACTS = { view = function() View.show(View.after(View.at, false)) end, hands = next_hand_view, unview = function() View.show(nil) end, wiggle = function() if Toes.ready() then Toes.toggle() end end,
     surprise = surprise, restore = Closet.restore, auto = function() Closet.set_auto(true) end, manual = function() Closet.set_auto(false) end }
 local function mailbox()
     local ok, raw = pcall(vise.menu.poll_cmd)
@@ -211,6 +213,7 @@ vise.on_tick(function(dt)
         for i, action in { "tab_left", "tab_right" } do
             if Input.pressed(action) then Panel.tab = (Panel.tab - 1 + (if i == 1 then -1 else 1)) % #Panel.tabs + 1; Panel.first = 1; acted = true end
         end
+        if View.at and (View.list[View.at].hand == true) ~= on_hands() then View.show(View.after(nil, on_hands())) end
         for action, d in { up = { 0, -1 }, down = { 0, 1 }, left = { -1, 0 }, right = { 1, 0 } } do
             if Input.pressed(action) and Panel.move(d[1], d[2]) then at[Panel.tabs[Panel.tab]] = Panel.page.at; acted = true end
         end

@@ -1,5 +1,5 @@
 --!nocheck
--- A camera of our own, low and close to her feet, while the drawer is open. Call from vise.on_tick only.
+-- A camera of our own, close to her feet or her hand, while the drawer is open. Call from vise.on_tick only.
 local View = {}
 
 local N = vise.native.call
@@ -12,6 +12,8 @@ View.list = {
     { id = "right", turn = -78, far = 0.85, high = 0.16, aim = 0.03, fov = 28 },
     { id = "floor", turn = 28, far = 0.95, high = 0.03, aim = 0.02, fov = 24 },
     { id = "back", turn = 180, far = 0.95, high = 0.24, aim = 0.03, fov = 28 },
+    { id = "hand", turn = -60, far = 0.62, high = 0.06, aim = -0.06, fov = 28, hand = true },
+    { id = "fingers", turn = -100, far = 0.45, high = -0.12, aim = -0.08, fov = 28, hand = true },
 }
 View.at = nil -- index in View.list while our camera is on
 local cam = nil
@@ -29,10 +31,16 @@ end
 
 function View.show(index) View.at = index end
 
--- the point between the balls of her feet: right in any pose and with any heel
-local function toes_at(ped)
+-- the next angle of the feet or of the hand, then nil (the game's own camera)
+function View.after(index, hand)
+    for i = (index or 0) + 1, #View.list do if (View.list[i].hand == true) == hand then return i end end
+    return nil
+end
+
+-- the point between the balls of her feet (right in any pose and with any heel), or her right hand
+local function aim_at(ped, hand)
     local sx, sy, sz = 0, 0, 0
-    for _, name in { "SKEL_L_Toe0", "SKEL_R_Toe0" } do
+    for _, name in if hand then { "SKEL_R_Hand", "SKEL_R_Hand" } else { "SKEL_L_Toe0", "SKEL_R_Toe0" } do
         local ok, bone = quiet("ENTITY::GET_ENTITY_BONE_INDEX_BY_NAME", "h,u32->i32", ped, vise.joaat(name))
         if not ok or bone < 0 then return nil end
         local ok2, x, y, z = quiet("ENTITY::GET_WORLD_POSITION_OF_ENTITY_BONE", "h,i32->v3", ped, bone)
@@ -42,12 +50,12 @@ local function toes_at(ped)
     return sx, sy, sz
 end
 
--- keeps the camera on her feet; ped = nil closes it
+-- keeps the camera on her; ped = nil closes it
 function View.step(ped)
     if not View.at or not ped then if cam then View.close() end; return end
     local v = View.list[View.at]
     local ok2, fx, fy = quiet("ENTITY::GET_ENTITY_FORWARD_VECTOR", "h->v3", ped)
-    local x, y, z = toes_at(ped)
+    local x, y, z = aim_at(ped, v.hand)
     if not ok2 or not x then View.close(); return end
     local t = math.rad(v.turn)
     local dx, dy = fx * math.cos(t) - fy * math.sin(t), fx * math.sin(t) + fy * math.cos(t)

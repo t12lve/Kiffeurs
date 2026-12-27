@@ -22,3 +22,6 @@ essai/empreinte_vraie_sauvegarde.txt
 *.err
 docs/vise/
 docs/conversation.md
+essai/catalogue_essai.json
+essai/reperer.txt
+essai/objets.txt
