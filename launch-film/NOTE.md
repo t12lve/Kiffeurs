@@ -67,7 +67,7 @@
 - **G5 (`no page chrome`):** `GATE G5: PASS` — all 15 checks (`C1, C2, C3, C4, C5, C6, C7, D1, P1, T1, V1, V2, V3, V4, V5`) reported `PASS` with `0` warnings across 36 sampled timestamps.
 
 ### Visual Gates Judged by Eye (G1, G4 — No Script Number)
-- **G1 (`proof readable`):** Inspected on `look-final/sheet.jpg`, `look-final/heroes/hero_33.20s.png`, `hero_37.87s.png`, `hero_40.84s.png`, and measured via Chrome `getBoundingClientRect()`. Both the `F11` Boudoir drawer (`Soft lamp: Yes`, `Zoom ×2`, `Look closer: Close` at `scale 1.66`, `41.5–43px`) and `Kiffeurs.exe` (`Foot Cult` at `scale 1.80`, `Soft lamp`, `DLSS 5`, `ShutterSix 4K`, `Take the photo` at `scale 1.88`, `41–45px >= 0.04 H`) are camera-magnified, 100% unclipped, well-lit, and cleanly legible.
+- **G1 (`proof readable`):** Inspected on `look-final/sheet.jpg`, `look-final/heroes/hero_33.20s.png`, `hero_37.87s.png`, `hero_40.83s.png`, and measured via Chrome `getBoundingClientRect()`. Both the `F11` Boudoir drawer (`Soft lamp: Yes`, `Zoom ×2`, `Look closer: Close` at `scale 1.66`, `41.5–43px`) and `Kiffeurs.exe` (`Foot Cult` at `scale 1.80`, `Soft lamp`, `DLSS 5`, `ShutterSix 4K`, `Take the photo` at `scale 1.88`, `41–45px >= 0.04 H`) are camera-magnified, 100% unclipped, well-lit, and cleanly legible.
 - **G4 (`one hero per frame`):** Inspected across all 36 contact-sheet frames (`look-final/sheet.jpg`). Zero equal side-by-side panels; every shot isolates a single focal hero (text, 3D jewel, in-game proof, or magnified UI control).
 
 ### Determinism & Container (`Motion.selfTest` + `ffprobe`)

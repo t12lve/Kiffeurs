@@ -54,7 +54,7 @@ landmarks = {
     "T_COMPANION":  {"frame": 2158, "t": 35.9667,"bar": 19,  "note": "Bar 19 measured hi-hat & crystalline high-band entry (High 0.01->1.58->3.78) — Kiffeurs.exe Companion"},
     "T_SHUTTER":    {"frame": 2458, "t": 40.9667,"bar": 21.5,"note": "Pre-outro breath dip (41.10s sub dip) — TAKE PHOTO click & optical flash into 4K proof"},
     "T_VELVET":     {"frame": 2518, "t": 41.9667,"bar": 22,  "note": "Bar 22 measured transient — Act V shadowed obsidian velvet stage"},
-    "T_STORY":      {"frame": 2758, "t": 45.9667,"bar": 24,  "note": "Bar 24 measured chord turn — RESPECTS THE STORY"},
+    "T_STORY":      {"frame": 2728, "t": 45.4667,"bar": 23.75,"note": "Measured beat 91 (30*91 - 2) — balanced 3.50s turn to RESPECTS THE STORY"},
     "T_CONVERGE":   {"frame": 2938, "t": 48.9667,"bar": 25.5,"note": "Post-Bar-25 final harmonic cycle — The Velvet Convergence inward light"},
     "T_CHORD":      {"frame": 3118, "t": 51.9667,"bar": 27,  "note": "Bar 27 measured harmonic arrival — Official KiFFEURS hero lockup"},
     "T_FINAL_HIT":  {"frame": 3298, "t": 54.9667,"bar": 28.5,"note": "Measured final kick/bass strike (kflux=1.602) before 55.10s drum strip-out into chord decay"},

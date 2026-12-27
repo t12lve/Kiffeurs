@@ -117,14 +117,14 @@
       "flux": 1.4777
     },
     "T_STORY": {
-      "frame": 2758,
-      "t": 45.9667,
-      "bar": 24,
-      "note": "Bar 24 measured chord turn \u2014 RESPECTS THE STORY",
-      "nearest_measured_frame": 2758,
-      "nearest_measured_t": 45.9667,
+      "frame": 2728,
+      "t": 45.4667,
+      "bar": 23.75,
+      "note": "Measured beat 91 (30*91 - 2) \u2014 balanced 3.50s turn to RESPECTS THE STORY",
+      "nearest_measured_frame": 2728,
+      "nearest_measured_t": 45.4667,
       "delta_frames": 0,
-      "flux": 1.7615
+      "flux": 1.4771
     },
     "T_CONVERGE": {
       "frame": 2938,
