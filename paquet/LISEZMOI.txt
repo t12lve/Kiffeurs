@@ -1,0 +1,30 @@
+﻿KIFFEURS
+Vernis, bijoux et pieds nus pour Lucia. GTA VI, solo hors ligne.
+
+INSTALLER
+1. Fermez le jeu.
+2. Double-cliquez sur Installer.cmd. VISE doit déjà être dans le lanceur Tequila.
+3. Lancez le jeu avec le bouton JOUER du lanceur.
+
+DANS LE JEU
+F11      ouvrir ou fermer le tiroir (touche à changer dans Réglages)
+Flèches  se déplacer          Entrée  choisir
+Q et E   changer de rubrique  Espace  changer d'angle
+F        coup de cœur         Retour  fermer
+
+À CÔTÉ DU JEU
+Kiffeurs.exe fait la même chose depuis le bureau, et prend les photos.
+Avec le mod ShutterSix : photo en pleine qualité, DLSS 5 au choix, dans le dossier de ShutterSix.
+Sans lui : photo de la fenêtre du jeu, dans Images\Kiffeurs.
+
+BON À SAVOIR
+- Kiffeurs n'écrit pas dans vos sauvegardes. Il garde votre choix à part et le remet à chaque partie.
+- « Tout comme avant » rend à Lucia ce qu'elle portait.
+- Les bagues demandent des pieds nus : en choisir une retire les chaussures.
+- Le bracelet électronique du tribunal n'est jamais remplacé.
+- En voiture ou avec Jason, Kiffeurs attend.
+
+RETIRER
+Fermez le jeu, puis double-cliquez sur Retirer.cmd.
+
+Application sous licence GPL-3.0-or-later (LICENSE.txt). Police Archivo sous licence OFL.

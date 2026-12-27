@@ -1,0 +1,66 @@
+/* The colours of the drawer in the game (mod/kiffeurs/scripts/lib/panel.luau). One accent, flat areas, no effect. */
+@font-face { font-family: Archivo; src: url(fonts/Archivo.woff2) format("woff2"); font-weight: 100 900; }
+:root { --base: #16181b; --area: #1e2126; --up: #282c33; --on: #31363e; --ink: #e8eaef; --ink2: #a9afba; --ink3: #8b919d; --love: #e0245e; --gap: 8px; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--base); color: var(--ink); font: 14px/1.4 Archivo, sans-serif; user-select: none; }
+button { font: inherit; color: var(--ink); background: var(--area); border: 0; border-radius: 4px; min-height: 44px; min-width: 44px; padding: 0 16px; cursor: pointer; }
+button:hover:not(:disabled) { background: var(--up); }
+button:disabled { color: var(--ink3); cursor: default; }
+button:focus-visible, #grid:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+button[aria-pressed="true"], button[aria-selected="true"] { background: var(--on); box-shadow: inset 0 -3px var(--love); }
+.quiet { background: none; color: var(--ink2); }
+
+header { display: flex; align-items: center; gap: var(--gap); padding: 12px 24px; }
+header h1 { line-height: 0; }
+#link { flex: 1; padding-left: 24px; color: var(--ink2); }
+#link::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-radius: 50%; background: var(--ink3); }
+#link.live::before { background: #57b97b; }
+#link.work::before { background: var(--love); }
+
+main { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 24px; padding: 0 24px; min-height: 0; }
+#stage { display: flex; flex-direction: column; gap: 12px; min-height: 0; background: var(--area); border-radius: 6px; padding: 16px; }
+#art { flex: 1 1 0; min-height: 120px; max-height: 384px; width: 100%; object-fit: contain; }
+#said { min-height: 84px; }
+#said h2 { font-size: 22px; font-weight: 700; line-height: 1.2; }
+#said p { color: var(--ink2); padding-top: 4px; }
+#acts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-top: auto; }
+#acts button { background: var(--up); padding: 0 10px; }
+#acts button:hover:not(:disabled), #acts button[aria-pressed="true"] { background: var(--on); }
+
+#closet { display: flex; flex-direction: column; min-height: 0; }
+#tabs { display: flex; gap: 4px; padding-bottom: 12px; }
+#tabs button { background: none; color: var(--ink2); font-weight: 600; }
+#tabs button[aria-selected="true"] { color: var(--ink); background: none; }
+#grid { flex: 1; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); grid-auto-rows: 122px; gap: var(--gap); align-content: start; padding: 3px 12px 3px 3px; scrollbar-color: var(--on) transparent; }
+#grid.looks { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); grid-auto-rows: 74px; }
+.tile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 8px 6px; font-size: 13px; line-height: 1.2; color: var(--ink2); }
+.tile[aria-pressed="true"], .tile:hover { color: var(--ink); }
+.tile > span:last-of-type { min-height: 2.4em; display: grid; align-items: center; text-align: center; }
+.looks .tile { flex-direction: row; justify-content: flex-start; padding: 8px 16px; font-size: 15px; }
+.looks .tile > span:last-of-type { text-align: left; }
+.nail { position: relative; width: 34px; height: 46px; border-radius: 16px 16px 15px 15px; overflow: hidden; background: var(--c); }
+.nail::before { content: ""; position: absolute; inset: 0 0 58%; background: var(--t, transparent); }
+.nail::after { content: ""; position: absolute; left: 8px; top: 9px; width: 4px; height: 20px; border-radius: 2px; background: #fff; opacity: .5; }
+.nail.none { background: none; border: 2px solid var(--ink3); }
+.nail.none::after { left: 9px; top: 20px; width: 12px; height: 2px; opacity: 1; background: var(--ink3); }
+.looks .nail { width: 20px; height: 28px; border-radius: 10px; }
+.looks .nail::after { left: 5px; top: 6px; width: 2px; height: 11px; }
+.swatches { display: flex; flex: none; gap: 4px; width: 100px; }
+.plus { font-size: 26px; color: var(--ink2); }
+.toes { height: 46px; }
+.love { position: absolute; right: 8px; top: 8px; width: 14px; height: 14px; }
+
+footer { padding: 12px 24px 16px; display: grid; gap: var(--gap); }
+.row { display: flex; align-items: center; gap: var(--gap); }
+.row > div { display: flex; flex-wrap: wrap; gap: 4px; }
+.label { width: 64px; color: var(--ink3); }
+#views button, #tools button { padding: 0 12px; }
+#told { flex: 1; text-align: right; color: var(--ink2); padding: 0 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#shoot { background: #cf1f55; color: #fff; font-weight: 700; min-width: 150px; }
+#shoot:hover:not(:disabled) { background: #b81a4a; }
+#shoot:disabled { background: var(--area); color: var(--ink3); }
+#folder[hidden] { display: none; }
+@media (max-width: 1080px) { main { grid-template-columns: 290px minmax(0, 1fr); gap: 16px; } #views button, #tools button { padding: 0 9px; } }
+@media (max-height: 760px) { header { padding: 6px 24px; } #said { min-height: 64px; } #said h2 { font-size: 18px; } }
+@media (prefers-reduced-motion: no-preference) { button { transition: background-color .12s; } }

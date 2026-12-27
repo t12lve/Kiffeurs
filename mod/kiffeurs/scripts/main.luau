@@ -61,6 +61,12 @@ local function name_of(slot, id)
     return if it then Words.of(it) elseif id == "none" then Words.get("none") else Words.get("own")
 end
 
+local function keep_look()
+    if #mine >= LOOKS_MAX then return end
+    table.insert(mine, 1, { toe = Closet.want.toe, ank = Closet.want.ank, ring = Closet.want.ring, hand = Closet.want.hand })
+    vise.storage.set("looks", mine)
+end
+
 local function look_page()
     local items = {}
     local function add(look, name, say, fav, love)
@@ -76,10 +82,7 @@ local function look_page()
     end
     for _, look in Catalog.looks do add(look, Words.of(look), Words.of(look, "say")) end
     if #mine < LOOKS_MAX then
-        table.insert(items, { name = Words.get("look_keep"), say = Words.get("say_keep"), value = "+", pick = function()
-            table.insert(mine, 1, { toe = Closet.want.toe, ank = Closet.want.ank, ring = Closet.want.ring, hand = Closet.want.hand })
-            vise.storage.set("looks", mine)
-        end })
+        table.insert(items, { name = Words.get("look_keep"), say = Words.get("say_keep"), value = "+", pick = keep_look })
     end
     return { kind = "list", items = items }
 end
@@ -101,16 +104,21 @@ local function yes_no(v) return Words.get(if v then "on" else "off") end
 
 local function light(on) View.lamp = on; set.lamp = on; keep_settings() end
 
+local ZOOMS = { 1, 1.5, 2 }
+local function zoom(to) View.zoom = to; if not View.at then View.show(1) end end
+
 local function room_page()
     local items = {
         { name = Words.get("room_surprise"), say = Words.get("say_surprise"), pick = surprise },
         { name = Words.get("room_view"), say = Words.get("say_view"), value = Words.get(if View.at then "v_" .. View.list[View.at].id else "v_off"), pick = next_view },
+        { name = Words.get("room_zoom"), say = Words.get("say_zoom"), value = "x" .. View.zoom, on = View.zoom > 1,
+          pick = function() zoom(ZOOMS[table.find(ZOOMS, View.zoom) % #ZOOMS + 1]) end },
         { name = Words.get("room_lamp"), say = Words.get("say_lamp"), value = yes_no(View.lamp), on = View.lamp, pick = function() light(not View.lamp) end },
         { name = Words.get("room_bare"), say = Words.get("say_bare"), value = yes_no(Closet.want.shoe == "none"), on = Closet.want.shoe == "none",
           pick = function() Closet.choose("shoe", if Closet.want.shoe == "none" then "own" else "none") end },
         { name = Words.get("room_all"), say = Words.get("say_all"), pick = Closet.restore },
     }
-    if Toes.ready() then table.insert(items, 5, { name = Words.get("room_wiggle"), say = Words.get("say_wiggle"), value = yes_no(Toes.on), on = Toes.on, pick = Toes.toggle }) end
+    if Toes.ready() then table.insert(items, 6, { name = Words.get("room_wiggle"), say = Words.get("say_wiggle"), value = yes_no(Toes.on), on = Toes.on, pick = Toes.toggle }) end
     return { kind = "list", items = items }
 end
 
@@ -170,7 +178,7 @@ if waiting then seen = waiting.seq end -- written before this session: not an or
 
 local ACTS = { view = function() View.show(View.after(View.at, false)) end, hands = next_hand_view, unview = function() View.show(nil) end, wiggle = function() if Toes.ready() then Toes.toggle() end end,
     surprise = surprise, restore = Closet.restore, auto = function() Closet.set_auto(true) end, manual = function() Closet.set_auto(false) end,
-    lamp = function() light(true) end, dark = function() light(false) end }
+    keep = keep_look, lamp = function() light(true) end, dark = function() light(false) end }
 local function mailbox()
     local ok, raw = pcall(vise.menu.poll_cmd)
     local f = if ok then fields(raw) else nil
@@ -178,6 +186,8 @@ local function mailbox()
     seen, ack = f.seq, tonumber(f.seq)
     for _, slot in { "toe", "ank", "ring", "hand", "shoe" } do if f[slot] then Closet.choose(slot, f[slot]) end end
     if f.view then View.show_named(f.view) end
+    local z = tonumber(f.zoom)
+    if z and table.find(ZOOMS, z / 10) then zoom(z / 10) end -- 10, 15 or 20
     if f.act and ACTS[f.act] then ACTS[f.act]() end
     Closet.rev += 1
 end
@@ -187,9 +197,11 @@ local beat, told = 0, -1
 local function tell()
     beat += 1
     told = Closet.rev
+    local away = Dress.refusal()
+    if away ~= "jason" and away ~= "absent" then away = nil end
     vise.storage.set("state", {
-        v = VERSION, beat = beat, ack = ack, state = Closet.state, why = Closet.why or "", want = Closet.want, worn = Closet.worn,
-        auto = Closet.auto, view = if View.at then View.list[View.at].id else "", lamp = View.lamp, wiggle = Toes.on, toes = Toes.ready(), lucia = Closet.why ~= "jason" and Closet.why ~= "absent",
+        v = VERSION, beat = beat, ack = ack, state = Closet.state, why = Closet.why or away or "", want = Closet.want, worn = Closet.worn,
+        auto = Closet.auto, view = if View.at then View.list[View.at].id else "", zoom = View.zoom, lamp = View.lamp, wiggle = Toes.on, toes = Toes.ready(), lucia = away == nil,
     })
 end
 

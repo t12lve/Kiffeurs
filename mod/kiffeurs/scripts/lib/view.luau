@@ -17,8 +17,9 @@ View.list = {
     { id = "fingers", hand = "L", far = 0.36, tip = 0.05, fov = 30 },
 }
 View.at = nil -- index in View.list while our camera is on
+View.zoom = 1 -- 1, 1.5 or 2: how much closer the lens gets
 View.lamp = true -- a soft lamp above our camera: the nights are dark
-local GLOW = 1200 -- brightness one metre away; too weak to see in daylight
+local GLOW = 2600 -- brightness one metre away; too weak to see in daylight
 local cam = nil
 
 local function quiet(name, sig, ...) return pcall(N, name, sig, ...) end
@@ -59,6 +60,7 @@ local function feet(ped, v)
     local l, r = bone_at(ped, "SKEL_L_Toe0"), bone_at(ped, "SKEL_R_Toe0")
     if not ok or not l or not r then return nil end
     local t, at = math.rad(v.turn), (l + r) / 2
+    if View.zoom > 1 then at = if v.id == "right" then r else l end -- too close for both feet: the one with most of the rings
     local dx, dy = fx * math.cos(t) - fy * math.sin(t), fx * math.sin(t) + fy * math.cos(t)
     return at + vector.create(dx * v.far, dy * v.far, v.high), at + vector.create(0, 0, v.aim)
 end
@@ -79,20 +81,20 @@ function View.step(ped, drawer)
     local v = View.list[View.at]
     local from, to = (if v.hand then hand else feet)(ped, v)
     if not from then View.close(); return end
-    local look = to - from
+    local look, fov = to - from, v.fov / View.zoom
     if drawer then
         local side = vector.normalize(vector.cross(look, vector.create(0, 0, 1)))
-        to += side * vector.magnitude(look) * math.tan(math.rad(v.fov / 2)) * 16 / 9 * 0.24 -- the drawer takes 24 % of the width
+        to += side * vector.magnitude(look) * math.tan(math.rad(fov / 2)) * 16 / 9 * 0.24 -- the drawer takes 24 % of the width
     end
     if not cam then
-        local made, c = quiet("CAMERA::CREATE_CAMERA_WITH_PARAMS", "u32,v3,v3,f32,b,i32->i32", HASH, from.x, from.y, from.z, 0, 0, 0, v.fov, true, 2)
+        local made, c = quiet("CAMERA::CREATE_CAMERA_WITH_PARAMS", "u32,v3,v3,f32,b,i32->i32", HASH, from.x, from.y, from.z, 0, 0, 0, fov, true, 2)
         if not made or c == 0 then View.at = nil; vise.log("kiffeurs: no camera (" .. tostring(c) .. ")"); return end
         cam = c
         quiet("CAMERA::SET_CAM_ACTIVE", "i32,b->", cam, true)
         quiet("CAMERA::RENDER_SCRIPT_CAMS", "b,b,i32,b,b,i32->", true, true, 350, true, false, 0)
     end
     quiet("CAMERA::SET_CAM_COORD", "i32,v3,b->", cam, from.x, from.y, from.z, false)
-    quiet("CAMERA::SET_CAM_FOV", "i32,f32->", cam, v.fov)
+    quiet("CAMERA::SET_CAM_FOV", "i32,f32->", cam, fov)
     quiet("CAMERA::POINT_CAM_AT_COORD", "i32,v3->", cam, to.x, to.y, to.z)
     if View.lamp then
         local far = vector.magnitude(look)

@@ -21,6 +21,7 @@ local W = {
     room_view = { "Regarder de près", "Look closer" }, room_bare = { "Pieds nus", "Barefoot" },
     room_wiggle = { "Taper du pied", "Tap her foot" }, room_surprise = { "Surprenez-moi", "Surprise me" },
     room_all = { "Tout comme avant", "All as before" },
+    room_zoom = { "Zoom", "Zoom" }, say_zoom = { "Plus près. Encore.", "Closer. And closer." },
     room_lamp = { "Lampe douce", "Soft lamp" }, say_lamp = { "Pour la vue de près. Elle a l'air dorée.", "For the close view. It turns her golden." },
     say_view = { "Six angles, au ras du sol.", "Six angles, down at floor level." },
     say_bare = { "Les chaussures restent à l'entrée.", "Shoes stay at the door." },
