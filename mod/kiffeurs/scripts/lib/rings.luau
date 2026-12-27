@@ -7,7 +7,7 @@ local MODEL = "prop_am_ped_ring_01a"
 local LOAD_LIMIT, FIND_LIMIT, STEP = 3000, 4000, 50 -- ms
 -- a toe of the left foot, in the axes of its bone: x to the tip, y up, z to the big toe. The right foot is its mirror.
 local TOES = {
-    { bone = "Toe10", scale = 1.45, x = 0.020, y = -0.002, z = 0.002, turn = 90 },
+    { bone = "Toe10", scale = 1.42, x = 0.020, y = -0.003, z = 0.002, turn = 90 },
     { bone = "Toe20", scale = 0.95, x = 0.026, y = 0.005, z = 0.0465, turn = 80 },
     { bone = "Toe20", scale = 0.90, x = 0.021, y = 0.004, z = 0.0305, turn = 90 },
 }

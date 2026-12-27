@@ -17,6 +17,8 @@ View.list = {
     { id = "fingers", hand = "L", far = 0.36, tip = 0.05, fov = 30 },
 }
 View.at = nil -- index in View.list while our camera is on
+View.lamp = true -- a soft lamp above our camera: the nights are dark
+local GLOW = 1200 -- brightness one metre away; too weak to see in daylight
 local cam = nil
 
 local function quiet(name, sig, ...) return pcall(N, name, sig, ...) end
@@ -71,12 +73,17 @@ local function hand(ped, v)
     return at + back * v.far + along * v.far * 0.35, at
 end
 
--- keeps the camera on her; ped = nil closes it
-function View.step(ped)
+-- keeps the camera on her; ped = nil closes it. drawer = true: she stays in the part of the screen that the drawer leaves free
+function View.step(ped, drawer)
     if not View.at or not ped then if cam then View.close() end; return end
     local v = View.list[View.at]
     local from, to = (if v.hand then hand else feet)(ped, v)
     if not from then View.close(); return end
+    local look = to - from
+    if drawer then
+        local side = vector.normalize(vector.cross(look, vector.create(0, 0, 1)))
+        to += side * vector.magnitude(look) * math.tan(math.rad(v.fov / 2)) * 16 / 9 * 0.24 -- the drawer takes 24 % of the width
+    end
     if not cam then
         local made, c = quiet("CAMERA::CREATE_CAMERA_WITH_PARAMS", "u32,v3,v3,f32,b,i32->i32", HASH, from.x, from.y, from.z, 0, 0, 0, v.fov, true, 2)
         if not made or c == 0 then View.at = nil; vise.log("kiffeurs: no camera (" .. tostring(c) .. ")"); return end
@@ -87,6 +94,11 @@ function View.step(ped)
     quiet("CAMERA::SET_CAM_COORD", "i32,v3,b->", cam, from.x, from.y, from.z, false)
     quiet("CAMERA::SET_CAM_FOV", "i32,f32->", cam, v.fov)
     quiet("CAMERA::POINT_CAM_AT_COORD", "i32,v3->", cam, to.x, to.y, to.z)
+    if View.lamp then
+        local far = vector.magnitude(look)
+        local at = from + vector.create(0, 0, far * 0.4)
+        quiet("GRAPHICS::DRAW_LIGHT_WITH_RANGE", "v3,i32,i32,i32,f32,f32->", at.x, at.y, at.z, 255, 220, 196, 2.5, GLOW * far * far)
+    end
 end
 
 return View

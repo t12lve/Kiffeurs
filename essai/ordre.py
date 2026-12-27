@@ -7,7 +7,11 @@ def etat():
         except (ValueError, KeyError, OSError): time.sleep(.05)
 def ordre(k, limite=15):
     n = int(time.time() * 10) % 1000000000; os.makedirs(os.path.dirname(B), exist_ok=True)
-    json.dump({"menu_id": "kiffeurs", "k": "seq=%d;%s" % (n, k)}, open(B + ".tmp", "w")); os.replace(B + ".tmp", B); t = time.time()
+    json.dump({"menu_id": "kiffeurs", "k": "seq=%d;%s" % (n, k)}, open(B + ".tmp", "w"))
+    for _ in range(40):
+        try: os.replace(B + ".tmp", B); break
+        except PermissionError: time.sleep(.02) # le relais lit au meme instant
+    t = time.time()
     while time.time() - t < limite:
         s = etat()
         if s and s["ack"] == n and s["state"] != "working" and time.time() - t > .6 and s["state"] == "idle": return s

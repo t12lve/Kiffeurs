@@ -20,6 +20,7 @@ if type(set) ~= "table" then set = {} end
 if set.lang ~= "en" then set.lang = "fr" end
 if not table.find(KEYS, set.key) then set.key = KEYS[1] end
 Words.lang = set.lang
+View.lamp = set.lamp ~= false
 local loves = vise.storage.get("loves")
 if type(loves) ~= "table" then loves = {} end
 local mine = vise.storage.get("looks") -- the player's own looks: { toe, ank, ring, hand }
@@ -98,15 +99,18 @@ end
 
 local function yes_no(v) return Words.get(if v then "on" else "off") end
 
+local function light(on) View.lamp = on; set.lamp = on; keep_settings() end
+
 local function room_page()
     local items = {
         { name = Words.get("room_surprise"), say = Words.get("say_surprise"), pick = surprise },
         { name = Words.get("room_view"), say = Words.get("say_view"), value = Words.get(if View.at then "v_" .. View.list[View.at].id else "v_off"), pick = next_view },
+        { name = Words.get("room_lamp"), say = Words.get("say_lamp"), value = yes_no(View.lamp), on = View.lamp, pick = function() light(not View.lamp) end },
         { name = Words.get("room_bare"), say = Words.get("say_bare"), value = yes_no(Closet.want.shoe == "none"), on = Closet.want.shoe == "none",
           pick = function() Closet.choose("shoe", if Closet.want.shoe == "none" then "own" else "none") end },
         { name = Words.get("room_all"), say = Words.get("say_all"), pick = Closet.restore },
     }
-    if Toes.ready() then table.insert(items, 4, { name = Words.get("room_wiggle"), say = Words.get("say_wiggle"), value = yes_no(Toes.on), on = Toes.on, pick = Toes.toggle }) end
+    if Toes.ready() then table.insert(items, 5, { name = Words.get("room_wiggle"), say = Words.get("say_wiggle"), value = yes_no(Toes.on), on = Toes.on, pick = Toes.toggle }) end
     return { kind = "list", items = items }
 end
 
@@ -165,16 +169,14 @@ local waiting = if ok_first then fields(first) else nil
 if waiting then seen = waiting.seq end -- written before this session: not an order
 
 local ACTS = { view = function() View.show(View.after(View.at, false)) end, hands = next_hand_view, unview = function() View.show(nil) end, wiggle = function() if Toes.ready() then Toes.toggle() end end,
-    surprise = surprise, restore = Closet.restore, auto = function() Closet.set_auto(true) end, manual = function() Closet.set_auto(false) end }
+    surprise = surprise, restore = Closet.restore, auto = function() Closet.set_auto(true) end, manual = function() Closet.set_auto(false) end,
+    lamp = function() light(true) end, dark = function() light(false) end }
 local function mailbox()
     local ok, raw = pcall(vise.menu.poll_cmd)
     local f = if ok then fields(raw) else nil
     if not f or f.seq == seen then return end
     seen, ack = f.seq, tonumber(f.seq)
-    if f.toe or f.ank or f.ring or f.hand then
-        Closet.choose_all({ toe = f.toe or Closet.want.toe, ank = f.ank or Closet.want.ank, ring = f.ring or Closet.want.ring, hand = f.hand or Closet.want.hand })
-    end
-    if f.shoe then Closet.choose("shoe", f.shoe) end
+    for _, slot in { "toe", "ank", "ring", "hand", "shoe" } do if f[slot] then Closet.choose(slot, f[slot]) end end
     if f.view then View.show_named(f.view) end
     if f.act and ACTS[f.act] then ACTS[f.act]() end
     Closet.rev += 1
@@ -187,7 +189,7 @@ local function tell()
     told = Closet.rev
     vise.storage.set("state", {
         v = VERSION, beat = beat, ack = ack, state = Closet.state, why = Closet.why or "", want = Closet.want, worn = Closet.worn,
-        auto = Closet.auto, view = if View.at then View.list[View.at].id else "", wiggle = Toes.on, toes = Toes.ready(), lucia = Closet.why ~= "jason" and Closet.why ~= "absent",
+        auto = Closet.auto, view = if View.at then View.list[View.at].id else "", lamp = View.lamp, wiggle = Toes.on, toes = Toes.ready(), lucia = Closet.why ~= "jason" and Closet.why ~= "absent",
     })
 end
 
@@ -231,7 +233,7 @@ vise.on_tick(function(dt)
         Input.block_game()
     end
     local lucia = if (View.at or Toes.on) and Dress.refusal() == nil then Dress.me() else nil
-    View.step(lucia)
+    View.step(lucia, Panel.open)
     Toes.step(lucia, dt)
 end)
 
@@ -257,7 +259,7 @@ vise.on_tick(function(dt)
     ring_pause = 0.25
     local why = Dress.refusal()
     local ped = if why ~= "absent" and why ~= "jason" then Dress.me() else nil
-    local ok, id = pcall(Rings.step, ped, Catalog.find("ring", Closet.want.ring))
+    local ok, id = pcall(Rings.step, ped, if Closet.bare then Catalog.find("ring", Closet.want.ring) else nil)
     if ok then Closet.ringed(id) else ring_pause = 5; vise.log("kiffeurs: rings " .. tostring(id)) end
 end)
 

@@ -28,6 +28,7 @@ end
 -- toe rings are not a piece of her outfit: rings.luau puts them on, and "own" means no ring
 if not Catalog.find("ring", Closet.want.ring) then Closet.want.ring = "own" end
 Closet.worn.ring = "own"
+Closet.bare = false -- barefoot now: the rings only fit then
 
 local dirty, fails = false, 0
 -- a borrowed piece she may still wear from before this load: ask for its outfit again, so that it stays loaded
@@ -45,6 +46,7 @@ local function ours(slot, pieces) return pieces == put[slot] or (pieces ~= "" an
 -- a piece that we did not put there is hers: that is what "as before" gives back
 local function learn(worn)
     local changed = false
+    Closet.bare = worn.shoe == ""
     for _, slot in Dress.SLOTS do
         if not ours(slot, worn[slot]) and Closet.own[slot] ~= worn[slot] then Closet.own[slot] = worn[slot]; changed = true end
         local id = if ours(slot, worn[slot]) then (if worn[slot] == "" then "none" else Catalog.of_piece(slot, worn[slot])) else "own"
@@ -77,8 +79,10 @@ local function touch() dirty, fails, Closet.state, Closet.why = true, 0, "workin
 
 function Closet.choose(slot, id)
     if id ~= "own" and id ~= "none" and not Catalog.find(slot, id) then return false end
+    if id == "none" and slot == "ring" then id = "own" end
     if id == "none" and slot ~= "ank" and slot ~= "shoe" then return false end
     Closet.want[slot] = id
+    if slot == "ring" and id ~= "own" then Closet.want.shoe = "none" end
     touch()
     return true
 end
@@ -90,6 +94,7 @@ function Closet.choose_all(want)
         if id == "none" and slot == "ring" then id = "own" end
         if id == "own" or (id == "none" and slot == "ank") or Catalog.find(slot, id) then Closet.want[slot] = id end
     end
+    if Closet.want.ring ~= "own" then Closet.want.shoe = "none" end
     touch()
 end
 

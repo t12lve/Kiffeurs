@@ -28,13 +28,14 @@ T.test("every text exists in both languages", function()
     for key, w in Words.all do if not (#w == 2 and #w[1] > 0 and #w[2] > 0) then T.fail(key) end end
 end)
 
-T.test("toes stay within a natural angle and rest between two waves", function()
+T.test("a foot never goes below the ground, one foot at a time, with rests", function()
     local rest, most = 0, 0
-    for i = 0, 640 do
-        local a = Toes.angle(1, i / 100)
-        most = math.max(most, math.abs(a)); if a == 0 then rest += 1 end
+    for i = 0, 1360 do
+        local l, r = Toes.angle(1, i / 100), Toes.angle(2, i / 100)
+        T.truthy(l >= 0 and r >= 0 and l * r == 0)
+        most = math.max(most, l); if l == 0 and r == 0 then rest += 1 end
     end
-    T.truthy(most > 0.1 and most <= 0.33); T.truthy(rest > 200)
+    T.truthy(most > 0.2 and most <= 0.31); T.truthy(rest > 300)
 end)
 
 T.test("does nothing when the player is not Lucia", function()

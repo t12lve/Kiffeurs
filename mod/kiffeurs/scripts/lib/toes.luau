@@ -1,9 +1,11 @@
 --!nocheck
--- Lucia wiggles her toes: the big toe (Toe10) and the four others (Toe20) of each foot. Call from vise.on_tick only.
+-- Lucia taps her foot, toes up and heel down. Call from vise.on_tick only.
+-- The game puts the skin of her toes back on the ground after us, so the toes alone cannot move: the whole foot does.
 local Toes = { on = false }
 
-local BONES = { "SKEL_L_Toe10", "SKEL_L_Toe20", "SKEL_R_Toe10", "SKEL_R_Toe20" }
-local LIFT = 0.32 -- radians, at most
+local BONES = { "SKEL_L_Foot", "SKEL_R_Foot" }
+local LIFT = 0.30 -- radians, at most
+local TAP, TAPS, TURN = 0.7, 3, 3.4 -- seconds for a tap, taps in a row, seconds before the other foot
 local clock = 0
 
 function Toes.ready()
@@ -20,12 +22,10 @@ function Toes.toggle()
     if Toes.on then Toes.stop() else Toes.on, clock = true, 0 end
 end
 
--- slow waves, the big toe first, with a rest between two waves
-function Toes.angle(bone, t)
-    local late = if bone % 2 == 0 then 0.22 else 0
-    local side = if bone > 2 then 0.9 else 0
-    local phase = (t - late - side) % 3.2
-    return if phase > 1.6 then 0 else LIFT * math.sin(phase / 1.6 * math.pi * 2) * math.sin(phase / 1.6 * math.pi)
+-- how far a foot is lifted at a time: three soft taps, a rest, then the other foot. Never below the ground
+function Toes.angle(foot, t)
+    local phase = (t - (foot - 1) * TURN) % (TURN * #BONES)
+    return if phase > TAP * TAPS then 0 else LIFT * math.sin(phase / TAP * math.pi) ^ 2
 end
 
 function Toes.step(ped, dt)
@@ -40,7 +40,7 @@ function Toes.step(ped, dt)
     -- the poses end by themselves if this script stops
     local ok, done, why = pcall(vise.anim.pose.set_many, ped, rows, { additive = true, weight = 1, ttl_ms = 250 })
     if not (ok and done) then
-        vise.log("kiffeurs: toes " .. tostring(if ok then why else done))
+        vise.log("kiffeurs: feet " .. tostring(if ok then why else done))
         Toes.stop()
     end
 end
