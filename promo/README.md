@@ -2,6 +2,26 @@
 
 Ce dossier rassemble les miniatures d'accroche (**Nano Banana**) et la galerie de captures réelles watermarkées prêtes à poster sur GitHub, Reddit, Discord, X et les hébergeurs de mods (`< 2 Mo`, `<= 1600 px`).
 
+## 0. Série Canonique des 8 Promo Shots (`promo/hook/` & `promo/clean/`) — Style ShutterSix
+
+Générée par [`../outils/promo_shots.py`](../outils/promo_shots.py) en `1600×900` (`216 Ko – 653 Ko`, `< 1 Mo`) :
+- `promo/hook/` : avec titre d'accroche **Bebas Neue** bicolore + watermark discret bas-gauche — **prêt à glisser sur tous les mod hosts (`gta6-mods.fr`, `gta6mods.site`, `ViceMods`, `LibertyCity`, `gta6modding`, `gtaviki`, `gta6repo`), GitHub et réseaux.**
+- `promo/clean/` : mêmes visuels Harsh Flash sans le gros titre + watermark discret — pour galeries sobres et site web.
+- `promo/planche.jpg` : planche récapitulative `4×2` des 8 promo shots.
+
+| # | Fichier | Accroche (`hook/`) | Fonction illustrée |
+| :---: | :--- | :--- | :--- |
+| `01` | `01_for_those_who_know.jpg` | `FOR THOSE WHO KNOW.` | Identité *Kiffeur = Enjoyer*, look *Boudoir* HD Harsh Flash |
+| `02` | `02_custom_3d_jewels.jpg` | `29 CUSTOM 3D JEWELS.` | Gros plan `bij_5` Harsh Flash (3 bagues Blender portées ensemble) |
+| `03` | `03_one_click_looks.jpg` | `ONE CLICK. 13 LOOKS.` | Triptyque oblique *Boudoir* / *The Captive* / *Jingle Payal* |
+| `04` | `04_say_it_you_looked.jpg` | `SAY IT. YOU LOOKED.` | *The Captive* (*Manchette cloutée*, *La Cage*, *Noir Latex*) & sûreté sauvegardes |
+| `05` | `05_bells_and_gold.jpg` | `TWENTY-TWO BELLS. NO SECRETS.` | Split *Ice Queen* / *Jingle Payal*, logique pieds nus & bracelet judiciaire respecté |
+| `06` | `06_in_game_drawer.jpg` | `PRESS F11. DON'T BLINK.` | Tiroir en jeu `F11` (7 onglets, 8 angles Boudoir, zoom ×2, lampe douce) |
+| `07` | `07_second_screen_app.jpg` | `SECOND SCREEN.` | Nouvelle app bureau Tauri (`app-en.jpg`) + pont photo ShutterSix 4K DLSS 5 |
+| `08` | `08_match_the_hands.jpg` | `MATCH THE HANDS. OBVIOUSLY.` | Main au flash + mosaïque 3×3 des 34 manucures réelles (`p4.jpg`) |
+
+---
+
 ## 1. Miniatures Pro `16:9` & `1:1`
 
 ### A. Pack « Harsh Flash / Flash trop près » (`promo/miniatures_flash/`) — **Recommandé**

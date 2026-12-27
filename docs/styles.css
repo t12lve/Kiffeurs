@@ -510,6 +510,11 @@ button {
   color: var(--color-ink);
 }
 
+.band--parchment {
+  background-color: var(--color-parchment);
+  color: var(--color-ink);
+}
+
 .band--midnight {
   background-color: var(--color-midnight);
   color: var(--color-white);
@@ -885,7 +890,213 @@ button {
 }
 
 /* ==========================================================================
-   Interactive Catalogue — 110 Real Pieces (100% Uncropped 1:1 Photos + Swatches)
+   Dedicated Hands & 34 Manicures Showcase (0% Cropped Full-Hand + 6 Macros)
+   ========================================================================== */
+
+.hands-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: end;
+  margin-bottom: 48px;
+}
+
+.hands-kicker {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--color-crimson);
+}
+
+.hands-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.hands-stage__visual img {
+  width: 100%;
+  height: auto;
+  background-color: var(--color-midnight);
+}
+
+.hands-stage__side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.hands-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hands-copy {
+  padding-top: 20px;
+  border-top: 1px solid var(--color-pebble);
+}
+
+.hands-copy__tag {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  color: var(--color-crimson);
+}
+
+.hands-copy__title {
+  margin: 0 0 8px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+}
+
+.hands-copy__quote {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-ash);
+}
+
+.hands-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 18px 0;
+  border-top: 1px solid var(--color-pebble);
+  border-bottom: 1px solid var(--color-pebble);
+}
+
+.hands-facts span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  color: var(--color-ash);
+  margin-bottom: 4px;
+}
+
+.hands-facts strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.hands-macros-head {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  color: var(--color-ash);
+}
+
+.hands-macros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.macro-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 6px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.15s ease;
+}
+
+.macro-card:hover {
+  border-bottom-color: var(--color-crimson);
+}
+
+.macro-card img {
+  width: 100%;
+  height: auto;
+}
+
+.macro-card span {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+
+/* Matching Manicure Pairing Strip inside Look Inspector */
+.inspector__pair {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 12px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-pebble);
+}
+
+.inspector__pair[hidden] {
+  display: none;
+}
+
+.inspector__pair img {
+  width: 74px;
+  height: auto;
+}
+
+.inspector__pair-k {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  color: var(--color-crimson);
+  margin-bottom: 3px;
+}
+
+.inspector__pair-v {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin-bottom: 4px;
+}
+
+.inspector__pair-link {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-ash);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.inspector__pair-link:hover {
+  color: var(--color-ink);
+}
+
+.item-tile__head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.item-tile__dot {
+  width: 11px;
+  height: 11px;
+  border: 1px solid rgba(12, 9, 14, 0.22);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.item-tile__dot-half {
+  position: absolute;
+  inset: 0 0 0 50%;
+}
+
+/* ==========================================================================
+   Interactive Catalogue — 110 Real Pieces (100% Uncropped 1:1 Photos for All Tabs)
    ========================================================================== */
 
 .catalog-top {
@@ -1333,6 +1544,8 @@ button {
   .right-gravity,
   .dark-head,
   .vault-3d,
+  .hands-head,
+  .hands-stage,
   .studio-head,
   .studio-info,
   .install-grid {

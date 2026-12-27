@@ -4,6 +4,7 @@
   const I18N = {
     fr: {
       navJewels: 'Bijoux 3D',
+      navManicures: 'Manucures',
       navCollection: 'Collection',
       navStudio: 'Studio 4K',
       navInstall: 'Installer',
@@ -35,10 +36,30 @@
       card1Title: '29 bijoux 3D.<br>Sculptés sur mesure.',
       card1Body: "Aucune texture empruntée : chaque anneau, serpent, couronne, cœur battant, rang de perles, payal à 22 grelots et manchette cloutée est un vrai modèle .zdr/.ztyp épinglé aux phalanges et à la cheville de Lucia.",
       card1Cta: 'Voir les 29 modèles',
-      card2Kicker: 'EN JEU &amp; SECOND ÉCRAN',
-      card2Title: 'Tiroir F11.<br>Caméra Boudoir.',
-      card2Body: "Huit angles de vue (6 au ras du sol pour les pieds, 2 pour les mains), zoom optique ×1 / ×1,5 / ×2 recadré sur un seul pied, lampe douce chaude, logique pieds nus automatique et application compagnon Tauri 2.",
-      card2Cta: 'Découvrir le studio',
+      card2Kicker: 'ACCORDS PIEDS &amp; MAINS · 34 NAIL ARTS',
+      card2Title: '34 manucures.<br>Deux angles mains.',
+      card2Body: "Stiletto Rouge, Chrome Noir, Dentelle, French Tigre, Félin et Roses, French Baiser : assortissez les mains aux orteils en un clic et inspectez main droite ou main gauche en gros plan depuis l'onglet Boudoir.",
+      card2Cta: 'Voir les manucures',
+      handsKicker: 'LES MAINS · 34 MANUCURES &amp; 2 ANGLES CAMÉRA MAINS',
+      handsHeading: "Jusqu'au bout<br>des doigts.",
+      handsSub: "Parce qu'assortir les mains aux orteils est la base : trente-quatre manucures débloquées — stilettos, chromes, dentelles, motifs félins et french bicolores — visibles de près grâce aux angles dédiés Main droite et Main gauche.",
+      hvStiletto: 'Stiletto Rouge',
+      hvChrome: 'Chrome Noir',
+      hvFelin: 'Félin et Roses',
+      hvCarmin: 'Rouge Carmin',
+      hfCamK: 'ANGLES BOUDOIR',
+      hfCamV: 'Main droite · Main gauche',
+      hfMatchK: 'ACCORD LOOKS',
+      hfMatchV: 'Assortie aux 13 looks',
+      handsMacroLabel: 'GROS PLANS NAIL ART (CLIQUER POUR OUVRIR DANS LE CATALOGUE)',
+      hmDentelle: 'Dentelle',
+      hmTigre: 'French Tigre',
+      hmBaiser: 'French Baiser',
+      hmGothique: 'Lettres Gothiques',
+      hmLunes: 'Nuit de Lunes',
+      hmCroco: 'Croco Nacré',
+      pairLabel: 'MANUCURE ASSORTIE',
+      pairOpen: 'Voir cette manucure →',
       jewelLabel: 'ORFÈVRERIE 3D · ATTACHEMENT SKEL_L_TOE10 / TOE20 / CALF',
       jewelHeading: "23 bagues d'orteil.<br>6 chaînes &amp; manchettes.",
       jewelSub: "Faites tourner librement les 29 vrais modèles Blender en 3D temps réel, puis découvrez la planche intégrale et les captures en jeu sans aucun recadrage.",
@@ -46,8 +67,8 @@
       trip2Cap: 'LA CAPTIVE · 35MM DIRECT FLASH · LA CAGE &amp; MANCHETTE CLOUTÉE',
       trip3Cap: 'CLOCHETTES · 35MM DIRECT FLASH · GRELOTS &amp; PAYAL 22 GRELOTS',
       tripReineCap: 'REINE DES GLACES · 35MM DIRECT FLASH · TRIPLE ANNEAU &amp; CHAÎNE DORÉE',
-      catHeading: '110 pièces.<br>Zéro compromis.',
-      catSub: "Alimenté directement par donnees/catalogue.json. Chaque vignette affiche la photographie 1:1 intégrale prise en jeu.",
+      catHeading: '110 pièces.<br>Pieds &amp; mains.',
+      catSub: "Alimenté directement par donnees/catalogue.json. Chaque pièce — looks, manucures, vernis et bijoux — affiche sa vraie photographie 1:1 prise en jeu.",
       surpriseBtn: 'Surprenez-moi',
       tabLooks: 'Looks signatures',
       tabPolishes: "Vernis d'orteils",
@@ -58,6 +79,7 @@
       studioSub: "Pilotez tout depuis Kiffeurs.exe (Rust + Tauri 2) à côté du jeu, ajustez vos angles Boudoir au ras du sol et déclenchez vos clichés 4K via le pont ShutterSix.",
       stCompanion: 'App Compagnon',
       stDrawer: 'Tiroir F11 (en jeu)',
+      stHand: 'Vue Main (Boudoir)',
       stReine: 'Reine des Glaces',
       stMacro: 'Bagues au ras du sol',
       stMotel: 'Vice City (Lucia)',
@@ -105,6 +127,7 @@
     },
     en: {
       navJewels: '3D Jewels',
+      navManicures: 'Manicures',
       navCollection: 'Collection',
       navStudio: '4K Studio',
       navInstall: 'Install',
@@ -136,10 +159,30 @@
       card1Title: '29 3D jewels.<br>Sculpted to measure.',
       card1Body: 'Not recycled textures: every band, coiled serpent, crown, beating heart, string of pearls, 22-bell payal and studded cuff is an original .zdr/.ztyp mesh pinned to Lucia’s toes and ankle.',
       card1Cta: 'View all 29 models',
-      card2Kicker: 'IN-GAME &amp; SECOND SCREEN',
-      card2Title: 'F11 Drawer.<br>Boudoir Camera.',
-      card2Body: 'Eight inspection angles (6 floor-level foot angles, 2 hand angles), smart ×1 / ×1.5 / ×2 single-foot optical zoom, warm Soft Lamp, smart barefoot logic and Tauri 2 desktop companion.',
-      card2Cta: 'Explore the studio',
+      card2Kicker: 'MATCHING HANDS &amp; TOES · 34 NAIL ARTS',
+      card2Title: '34 manicures.<br>Two hand angles.',
+      card2Body: 'Red Stiletto, Black Chrome, Lace, Tiger French, Feline Roses, French Kiss: match Lucia’s hands to her toes in one click and inspect right or left hand up close from the Boudoir tab.',
+      card2Cta: 'Explore manicures',
+      handsKicker: 'THE HANDS · 34 MANICURES &amp; 2 DEDICATED HAND ANGLES',
+      handsHeading: 'Down to every<br>fingertip.',
+      handsSub: 'Because matching hands to toes is the baseline: thirty-four unlocked manicures — stilettos, black chrome, lace, feline prints and two-tone French tips — inspectable up close with dedicated Right Hand and Left Hand Boudoir cameras.',
+      hvStiletto: 'Red Stiletto',
+      hvChrome: 'Black Chrome',
+      hvFelin: 'Feline Roses',
+      hvCarmin: 'Carmine',
+      hfCamK: 'BOUDOIR ANGLES',
+      hfCamV: 'Right hand · Left hand',
+      hfMatchK: 'LOOK PAIRING',
+      hfMatchV: 'Matched to all 13 looks',
+      handsMacroLabel: 'NAIL ART MACROS (CLICK TO INSPECT IN CATALOGUE)',
+      hmDentelle: 'Lace',
+      hmTigre: 'Tiger French',
+      hmBaiser: 'French Kiss',
+      hmGothique: 'Gothic Letters',
+      hmLunes: 'Moon Night',
+      hmCroco: 'Pearl Croc',
+      pairLabel: 'PAIRED MANICURE',
+      pairOpen: 'View manicure →',
       jewelLabel: '3D GOLDSMITHING · SKEL_L_TOE10 / TOE20 / CALF ATTACHMENT',
       jewelHeading: '23 toe rings.<br>6 chains &amp; cuffs.',
       jewelSub: 'Spin all 29 original Blender 3D models live in WebGL, then browse the complete uncropped contact sheet and direct 16:9 in-game captures.',
@@ -147,8 +190,8 @@
       trip2Cap: 'THE CAPTIVE · 35MM DIRECT FLASH · THE CAGE &amp; STUDDED CUFF',
       trip3Cap: 'JINGLE · 35MM DIRECT FLASH · LITTLE BELLS &amp; 22-BELL PAYAL',
       tripReineCap: 'ICE QUEEN · 35MM DIRECT FLASH · TRIPLE RINGS &amp; GOLD ANKLET',
-      catHeading: '110 pieces.<br>Zero compromise.',
-      catSub: 'Powered directly by donnees/catalogue.json. Every tile displays the full uncropped 1:1 in-game photograph.',
+      catHeading: '110 pieces.<br>Toes &amp; hands.',
+      catSub: 'Powered directly by donnees/catalogue.json. Every piece — looks, manicures, toe polishes and jewels — displays its real uncropped 1:1 in-game photograph.',
       surpriseBtn: 'Surprise me',
       tabLooks: 'Signature looks',
       tabPolishes: 'Toe polishes',
@@ -159,6 +202,7 @@
       studioSub: 'Control everything from Kiffeurs.exe (Rust + Tauri 2) beside the game, frame floor-level Boudoir angles, and shoot 4K stills over the ShutterSix bridge.',
       stCompanion: 'Companion App',
       stDrawer: 'In-Game F11 Drawer',
+      stHand: 'Hand View (Boudoir)',
       stReine: 'Ice Queen (Daylight)',
       stMacro: 'Floor-Level Rings',
       stMotel: 'Vice City (Lucia)',
@@ -239,6 +283,21 @@
         desc: 'Open the drawer with F11 (or LB + D-pad Down), browse 20 polishes, 31 rings, 12 anklets, 34 manicures and 13 signature looks live beside Lucia, and tap Space to cycle Boudoir camera angles.'
       }
     },
+    hand: {
+      img: 'assets/hand-stiletto.jpg',
+      w: 1400,
+      h: 1002,
+      fr: {
+        title: 'Vue Main Boudoir — Stiletto Rouge',
+        tag: 'ANGLES MAIN DROITE &amp; MAIN GAUCHE · 34 MANUCURES · CADRAGE INTÉGRAL',
+        desc: "Deux angles dédiés aux mains dans l'onglet Boudoir (Main droite et Main gauche) pour admirer chaque détail des 34 manucures — stilettos, chrome noir, dentelle, motifs léopard et french bicolores."
+      },
+      en: {
+        title: 'Boudoir Hand Angle — Red Stiletto',
+        tag: 'RIGHT HAND &amp; LEFT HAND ANGLES · 34 MANICURES · UNCROPPED',
+        desc: 'Two dedicated hand angles inside the Boudoir tab (Right Hand and Left Hand) to inspect all 34 manicures up close — stilettos, black chrome, lace, feline roses and two-tone French tips.'
+      }
+    },
     reine: {
       img: 'assets/flash-reine-16x9.jpg',
       w: 1344,
@@ -286,6 +345,29 @@
     }
   };
 
+  const HAND_VIEWS = {
+    stiletto: {
+      img: 'assets/hand-stiletto.jpg',
+      fr: { tag: 'MANUCURE · ANGLE MAIN DROITE (BOUDOIR)', title: 'Stiletto Rouge', quote: '« Long, pointu, sans excuses. »' },
+      en: { tag: 'MANICURE · RIGHT HAND ANGLE (BOUDOIR)', title: 'Red Stiletto', quote: '“Long, sharp, unapologetic.”' }
+    },
+    chrome: {
+      img: 'assets/hand-chrome.jpg',
+      fr: { tag: 'MANUCURE · FINITION MÉTALLIQUE', title: 'Chrome Noir', quote: '« Votre reflet, à ses pieds. »' },
+      en: { tag: 'MANICURE · METALLIC FINISH', title: 'Black Chrome', quote: '“Your reflection, at her feet.”' }
+    },
+    felin: {
+      img: 'assets/hand-felin.jpg',
+      fr: { tag: 'MANUCURE · MOTIF LÉOPARD &amp; ROSES', title: 'Félin et Roses', quote: '« Elle ronronne. Parfois elle griffe. »' },
+      en: { tag: 'MANICURE · LEOPARD &amp; ROSES', title: 'Feline Roses', quote: '“She purrs. Sometimes she claws.”' }
+    },
+    carmin: {
+      img: 'assets/hand-carmin.jpg',
+      fr: { tag: 'MANUCURE · LAQUE BRILLANTE', title: 'Rouge Carmin', quote: '« Assorti aux orteils. Forcément. »' },
+      en: { tag: 'MANICURE · GLOSSY LACQUER', title: 'Carmine', quote: '“Matches her toes. Obviously.”' }
+    }
+  };
+
   const CAT = window.KIFFEURS_CATALOGUE;
   if (!CAT) return;
 
@@ -301,17 +383,25 @@
   let activeCat = 'looks';
   let activeIndex = 2; // La Mariée Pieds Nus
   let activeStudio = 'companion';
+  let activeHandView = 'stiletto';
 
   const els = {
     langBtns: document.querySelectorAll('[data-lang]'),
     menuToggle: document.getElementById('menuToggle'),
     mobileDrawer: document.getElementById('mobileDrawer'),
+    handViewBtns: document.querySelectorAll('[data-hand-view]'),
+    handHeroImg: document.getElementById('handHeroImg'),
+    handHeroTag: document.getElementById('handHeroTag'),
+    handHeroTitle: document.getElementById('handHeroTitle'),
+    handHeroQuote: document.getElementById('handHeroQuote'),
+    jumpHandBtns: document.querySelectorAll('[data-jump-hand]'),
     catTabs: document.querySelectorAll('[data-cat]'),
     grid: document.getElementById('catalogGrid'),
     previewImg: document.getElementById('previewImg'),
     previewTag: document.getElementById('previewTag'),
     previewTitle: document.getElementById('previewTitle'),
     previewQuote: document.getElementById('previewQuote'),
+    previewPair: document.getElementById('previewPair'),
     previewMeta: document.getElementById('previewMeta'),
     surpriseBtn: document.getElementById('surpriseBtn'),
     studioBtns: document.querySelectorAll('[data-studio]'),
@@ -364,8 +454,31 @@
     }
 
     els.previewMeta.innerHTML = '';
+    if (els.previewPair) {
+      els.previewPair.hidden = true;
+      els.previewPair.innerHTML = '';
+    }
 
     if (catKey === 'looks') {
+      const handObj = CAT.mains.find((x) => x.id === item.hand);
+      if (handObj && handObj.img && els.previewPair) {
+        els.previewPair.hidden = false;
+        const hImg = document.createElement('img');
+        hImg.src = handObj.img;
+        hImg.alt = handObj[lang];
+        hImg.width = 480;
+        hImg.height = 480;
+        const info = document.createElement('div');
+        info.innerHTML = `<span class="inspector__pair-k">${t('pairLabel')}</span><span class="inspector__pair-v">${handObj[lang]}</span>`;
+        const jump = document.createElement('button');
+        jump.type = 'button';
+        jump.className = 'inspector__pair-link';
+        jump.textContent = t('pairOpen');
+        jump.addEventListener('click', () => jumpToManicure(handObj.id));
+        info.appendChild(jump);
+        els.previewPair.appendChild(hImg);
+        els.previewPair.appendChild(info);
+      }
       const rows = [
         { label: t('metaToe'), val: lookupName('vernis', item.toe), col: lookupColor('vernis', item.toe) },
         { label: t('metaAnk'), val: lookupName('bijoux', item.ank) },
@@ -428,8 +541,8 @@
 
   function renderCatalog() {
     const list = CAT[activeCat];
-    const isSwatch = activeCat === 'vernis' || activeCat === 'mains';
-    els.grid.classList.toggle('catalog-grid--swatches', isSwatch);
+    const hasSwatch = activeCat === 'vernis' || activeCat === 'mains';
+    els.grid.classList.remove('catalog-grid--swatches');
     els.grid.innerHTML = '';
 
     list.forEach((item, idx) => {
@@ -438,18 +551,7 @@
       btn.className = 'item-tile';
       btn.setAttribute('aria-pressed', idx === activeIndex ? 'true' : 'false');
 
-      if (isSwatch) {
-        const sw = document.createElement('div');
-        sw.className = 'item-tile__swatch';
-        sw.style.backgroundColor = item.c;
-        if (item.c2) {
-          const sp = document.createElement('div');
-          sp.className = 'item-tile__swatch-split';
-          sp.style.backgroundColor = item.c2;
-          sw.appendChild(sp);
-        }
-        btn.appendChild(sw);
-      } else if (item.img) {
+      if (item.img) {
         const img = document.createElement('img');
         img.className = 'item-tile__img';
         img.src = item.img;
@@ -460,17 +562,32 @@
         btn.appendChild(img);
       }
 
+      const head = document.createElement('span');
+      head.className = 'item-tile__head';
+      if (hasSwatch && item.c) {
+        const dot = document.createElement('span');
+        dot.className = 'item-tile__dot';
+        dot.style.backgroundColor = item.c;
+        if (item.c2) {
+          const half = document.createElement('span');
+          half.className = 'item-tile__dot-half';
+          half.style.backgroundColor = item.c2;
+          dot.appendChild(half);
+        }
+        head.appendChild(dot);
+      }
       const name = document.createElement('span');
       name.className = 'item-tile__name';
       name.textContent = item[lang];
-      btn.appendChild(name);
+      head.appendChild(name);
+      btn.appendChild(head);
 
       const sub = document.createElement('span');
       sub.className = 'item-tile__sub';
       if (activeCat === 'bagues' || activeCat === 'bijoux') {
         sub.textContent = item.blender ? 'BLENDER 3D' : 'GTA VI';
-      } else if (isSwatch) {
-        sub.textContent = item.c;
+      } else if (hasSwatch) {
+        sub.textContent = item.c2 ? `${item.c} / ${item.c2}` : item.c;
       } else {
         sub.textContent = pad2(idx + 1);
       }
@@ -488,6 +605,33 @@
     });
 
     renderPreview(activeCat, activeIndex);
+  }
+
+  function renderHandHero() {
+    const entry = HAND_VIEWS[activeHandView];
+    if (!entry || !els.handHeroImg) return;
+    const copy = entry[lang];
+    els.handHeroImg.src = entry.img;
+    els.handHeroImg.alt = copy.title;
+    if (els.handHeroTag) els.handHeroTag.innerHTML = copy.tag;
+    if (els.handHeroTitle) els.handHeroTitle.textContent = copy.title;
+    if (els.handHeroQuote) els.handHeroQuote.textContent = copy.quote;
+    els.handViewBtns.forEach((b) => {
+      b.setAttribute('aria-selected', b.dataset.handView === activeHandView ? 'true' : 'false');
+    });
+  }
+
+  function jumpToManicure(handId) {
+    const idx = CAT.mains.findIndex((x) => x.id === handId);
+    if (idx < 0) return;
+    activeCat = 'mains';
+    activeIndex = idx;
+    els.catTabs.forEach((b) => {
+      b.setAttribute('aria-selected', b.dataset.cat === 'mains' ? 'true' : 'false');
+    });
+    renderCatalog();
+    const sec = document.getElementById('collection');
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function renderStudio() {
@@ -528,10 +672,24 @@
       if (I18N[lang][key]) el.innerHTML = I18N[lang][key];
     });
 
+    renderHandHero();
     renderCatalog();
     renderStudio();
     window.dispatchEvent(new CustomEvent('kiffeurs:lang', { detail: lang }));
   }
+
+  els.handViewBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeHandView = btn.dataset.handView;
+      renderHandHero();
+    });
+  });
+
+  els.jumpHandBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      jumpToManicure(btn.dataset.jumpHand);
+    });
+  });
 
   els.langBtns.forEach((b) => {
     b.addEventListener('click', () => {

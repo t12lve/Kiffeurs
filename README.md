@@ -10,7 +10,7 @@
 `v1.0.0` · `GPL-3.0-or-later` · `GTA VI 1.0.2.1` · `Tequila 0.7.1 + VISE 1.0.1+` · `App Compagnon Tauri 2` · `Compatible ShutterSix DLSS 5` · `Zéro trace dans les sauvegardes` · `Zéro jugement`
 
 <p align="center">
-  <img src="promo/miniatures_flash/flash_01_boudoir_16x9.jpg" alt="KiFFEURS — 29 Blender Jewels, 20 Polishes, 13 Looks. For Those Who Know." width="860">
+  <img src="promo/hook/01_for_those_who_know.jpg" alt="KiFFEURS — For Those Who Know. Polish, 29 Custom 3D Jewels & Companion App for Lucia." width="860">
 </p>
 
 </div>
@@ -42,15 +42,15 @@ Alimenté par une source unique bilingue ([`donnees/catalogue.json`](donnees/cat
 
 > **Logique pieds nus intelligente :** avec des talons, une bague d'orteil flotterait dans le vide — choisir une bague retire donc automatiquement les chaussures de Lucia, tandis qu'une chaîne de cheville laisse ses chaussures tranquilles. Un clic sur **« Tout comme avant »** lui rend instantanément sa tenue d'origine exacte, pièce pour pièce.
 
-| **Triptyque Harsh Flash — *Boudoir*, *La Captive* & *Clochettes*** | ***Boudoir* au flash direct — *Rouge Adoration*, *Chaîne au Cœur* & *Cœur Battant*** |
+| **29 bijoux 3D originaux sculptés dans Blender** | **13 looks signatures & 20 vernis en un clic** |
 | :---: | :---: |
-| ![Triptyque Harsh Flash des 3 looks Blender](promo/miniatures_flash/flash_02_triptych_16x9.jpg) | ![Boudoir Harsh Flash watermarké](promo/screenshots/11_harsh_flash_boudoir_both.jpg) |
-| ***La Captive* — *Noir Latex*, *Manchette cloutée* & *La Cage*** | ***Clochettes* — *Or Fétiche*, *Payal 22 grelots* & *Bague Grelots*** |
-| ![La Captive Harsh Flash](promo/screenshots/12_harsh_flash_captive_both.jpg) | ![Clochettes Harsh Flash](promo/screenshots/13_harsh_flash_clochettes_both.jpg) |
-| ***Reine des Glaces* au flash direct — trio de bagues & chaîne or** | **Le tiroir `F11` en jeu (onglet `Bagues` avec aperçus 3D)** |
-| ![Reine des Glaces Harsh Flash](promo/screenshots/14_harsh_flash_reine_both.jpg) | ![Tiroir en jeu ouvert sur Bagues](promo/screenshots/02_drawer_rings_ingame.jpg) |
-| **Les 29 bijoux originaux façonnés dans Blender** | **Chaînes d'or, breloques et perles à la cheville (captures brutes)** |
-| ![Planche des 29 bijoux Blender](promo/screenshots/09_29_blender_jewels_sheet.jpg) | ![Chaînes de cheville en jeu](promo/screenshots/07_custom_ankle_chains.jpg) |
+| ![29 Custom 3D Jewels](promo/hook/02_custom_3d_jewels.jpg) | ![One Click. 13 Looks.](promo/hook/03_one_click_looks.jpg) |
+| **Zéro jugement, zéro trace dans vos sauvegardes** | **Payal à 22 grelots, bagues & logique pieds nus** |
+| ![Say It. You Looked.](promo/hook/04_say_it_you_looked.jpg) | ![Twenty-Two Bells. No Secrets.](promo/hook/05_bells_and_gold.jpg) |
+| **Le tiroir `F11` en jeu (7 onglets, 8 angles Boudoir)** | **L'application compagnon second écran + 4K DLSS 5** |
+| ![Press F11. Don't Blink.](promo/hook/06_in_game_drawer.jpg) | ![Second Screen. 4K DLSS 5.](promo/hook/07_second_screen_app.jpg) |
+| **34 manucures assorties aux orteils** | **La planche complète des 8 visuels promo** |
+| ![Match The Hands. Obviously.](promo/hook/08_match_the_hands.jpg) | ![Planche complète des 8 promo shots](promo/planche.jpg) |
 
 ---
 

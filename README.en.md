@@ -10,7 +10,7 @@
 `v1.0.0` · `GPL-3.0-or-later` · `GTA VI 1.0.2.1` · `Tequila 0.7.1 + VISE 1.0.1+` · `Tauri 2 Companion App` · `ShutterSix DLSS 5 Ready` · `Zero Save Pollution` · `Zero Judgment`
 
 <p align="center">
-  <img src="promo/miniatures_flash/flash_01_boudoir_16x9.jpg" alt="KiFFEURS — 29 Blender Jewels, 20 Polishes, 13 Looks. For Those Who Know." width="860">
+  <img src="promo/hook/01_for_those_who_know.jpg" alt="KiFFEURS — For Those Who Know. Polish, 29 Custom 3D Jewels & Companion App for Lucia." width="860">
 </p>
 
 </div>
@@ -43,15 +43,15 @@ Driven by a single bilingual source of truth ([`donnees/catalogue.json`](donnees
 
 > **Barefoot Smart Logic:** Toe rings float awkwardly inside high heels — so picking a ring automatically slips Lucia's shoes off, while picking an ankle chain leaves her current footwear untouched. Want her shoes back? One click on **"All as before"** restores every original piece down to the exact hash.
 
-| **Harsh Flash Triptych — *Boudoir*, *The Captive* & *Jingle*** | ***Boudoir* Direct Flash — *Worship Red*, *Heart Chain* & *Beating Heart*** |
+| **29 Original 3D Jewels Sculpted in Blender** | **13 Signature Looks & 20 Toe Polishes in One Click** |
 | :---: | :---: |
-| ![Harsh Flash Triptych of 3 Blender looks](promo/miniatures_flash/flash_02_triptych_16x9.jpg) | ![Boudoir Harsh Flash watermarked](promo/screenshots/11_harsh_flash_boudoir_both.jpg) |
-| ***The Captive* — *Latex Black*, *Studded Cuff* & *The Cage*** | ***Jingle* — *Fetish Gold*, *22-Bell Payal* & *Little Bells*** |
-| ![The Captive Harsh Flash](promo/screenshots/12_harsh_flash_captive_both.jpg) | ![Jingle Harsh Flash](promo/screenshots/13_harsh_flash_clochettes_both.jpg) |
-| ***Ice Queen* Direct Flash — Trio Rings & Gold Double Chain** | **In-Game `F11` Drawer (`Rings` Tab with 3D Previews)** |
-| ![Ice Queen Harsh Flash](promo/screenshots/14_harsh_flash_reine_both.jpg) | ![In-game drawer on Toe Rings tab](promo/screenshots/02_drawer_rings_ingame.jpg) |
-| **29 Original Jewels Sculpted in Blender** | **Custom Gold & Pearl Ankle Chains in Motion (Raw In-Game)** |
-| ![29 Blender jewels sheet](promo/screenshots/09_29_blender_jewels_sheet.jpg) | ![Custom ankle chains on Lucia](promo/screenshots/07_custom_ankle_chains.jpg) |
+| ![29 Custom 3D Jewels](promo/hook/02_custom_3d_jewels.jpg) | ![One Click. 13 Looks.](promo/hook/03_one_click_looks.jpg) |
+| **Zero Judgment, Zero Save-File Pollution** | **22-Bell Payal, Rings & Smart Barefoot Logic** |
+| ![Say It. You Looked.](promo/hook/04_say_it_you_looked.jpg) | ![Twenty-Two Bells. No Secrets.](promo/hook/05_bells_and_gold.jpg) |
+| **In-Game `F11` Drawer (7 Tabs, 8 Boudoir Angles)** | **Second-Screen Tauri App + 4K ShutterSix DLSS 5** |
+| ![Press F11. Don't Blink.](promo/hook/06_in_game_drawer.jpg) | ![Second Screen. 4K DLSS 5.](promo/hook/07_second_screen_app.jpg) |
+| **34 Matching Manicures** | **Full 8-Shot Promo Contact Sheet** |
+| ![Match The Hands. Obviously.](promo/hook/08_match_the_hands.jpg) | ![Full 8-Shot Promo Sheet](promo/planche.jpg) |
 
 ---
 
