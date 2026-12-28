@@ -89,11 +89,22 @@ Name: "bureau"; Description: "{cm:Desktop}"; Components: app
 ; une mise a jour repart d'un dossier propre
 Type: filesandordirs; Name: "{app}\packages\kiffeurs"; Check: AvecVise('')
 Type: filesandordirs; Name: "{app}\native\packages\kiffeurs"; Check: AvecVise('native')
+Type: filesandordirs; Name: "{app}\mods\textures\kiffeurs_feet"; Check: AvecViseTex('')
+Type: filesandordirs; Name: "{app}\native\mods\textures\kiffeurs_feet"; Check: AvecViseTex('native')
+
+[UninstallDelete]
+Type: filesandordirs; Name: "{app}\mods\textures\kiffeurs_feet"
+Type: filesandordirs; Name: "{app}\native\mods\textures\kiffeurs_feet"
 
 [Files]
 ; le lanceur a deux moteurs : le mod va dans chacun de ceux qui ont VISE
-Source: "..\mod\kiffeurs\*"; Excludes: "\tests"; DestDir: "{app}\packages\kiffeurs"; Components: mod; Check: AvecVise(''); Flags: ignoreversion recursesubdirs
-Source: "..\mod\kiffeurs\*"; Excludes: "\tests"; DestDir: "{app}\native\packages\kiffeurs"; Components: mod; Check: AvecVise('native'); Flags: ignoreversion recursesubdirs
+Source: "..\mod\kiffeurs\*"; Excludes: "\tests,\textures"; DestDir: "{app}\packages\kiffeurs"; Components: mod; Check: AvecVise(''); Flags: ignoreversion recursesubdirs
+Source: "..\mod\kiffeurs\*"; Excludes: "\tests,\textures"; DestDir: "{app}\native\packages\kiffeurs"; Components: mod; Check: AvecVise('native'); Flags: ignoreversion recursesubdirs
+; textures HD par defaut (Studio Propre) si vise-textures.asi est present
+Source: "..\mod\kiffeurs\textures\clean\*"; DestDir: "{app}\mods\textures\kiffeurs_feet"; Components: mod; Check: AvecViseTex(''); Flags: ignoreversion recursesubdirs skipifsourcedoesntexist
+Source: "..\mod\kiffeurs\textures\clean\*"; DestDir: "{app}\native\mods\textures\kiffeurs_feet"; Components: mod; Check: AvecViseTex('native'); Flags: ignoreversion recursesubdirs skipifsourcedoesntexist
+; bibliotheque complete des packs .dgtex pour l'app compagnon (changement de pack en un clic)
+Source: "..\mod\kiffeurs\textures\*"; DestDir: "{#Chez}\textures"; Components: app; Flags: ignoreversion recursesubdirs skipifsourcedoesntexist
 ; l'anglais choisi ici est aussi celui du mod et de l'app, si le joueur n'a encore rien regle
 Source: "mod_en.json"; DestDir: "{app}\scripts\.data"; DestName: "kiffeurs.json"; Languages: en; Components: mod; Check: AvecVise(''); Flags: onlyifdoesntexist uninsneveruninstall
 Source: "mod_en.json"; DestDir: "{app}\native\scripts\.data"; DestName: "kiffeurs.json"; Languages: en; Components: mod; Check: AvecVise('native'); Flags: onlyifdoesntexist uninsneveruninstall
@@ -142,9 +153,153 @@ begin
   Result := MoteurVise(AddBackslash(WizardDirValue) + Sous);
 end;
 
+function AvecViseTex(Sous: string): Boolean;
+var
+  D: string;
+begin
+  D := AddBackslash(AddBackslash(WizardDirValue) + Sous);
+  Result := MoteurVise(D) and FileExists(D + 'plugins\vise-textures.asi');
+end;
+
 function EstLanceur(Dossier: string): Boolean;
 begin
   Result := (Dossier <> '') and (MoteurVise(Dossier) or MoteurVise(AddBackslash(Dossier) + 'native'));
+end;
+
+function HexVal(C: Char): Integer;
+begin
+  if (C >= '0') and (C <= '9') then Result := Ord(C) - Ord('0')
+  else if (C >= 'a') and (C <= 'f') then Result := Ord(C) - Ord('a') + 10
+  else if (C >= 'A') and (C <= 'F') then Result := Ord(C) - Ord('A') + 10
+  else Result := -1;
+end;
+
+function EstCheminAbsolu(G: string): Boolean;
+var
+  C: Char;
+  P: Integer;
+begin
+  Result := False;
+  if Length(G) < 3 then Exit;
+  C := G[1];
+  if (((C >= 'A') and (C <= 'Z')) or ((C >= 'a') and (C <= 'z'))) and (G[2] = ':') and ((G[3] = '\') or (G[3] = '/')) then
+  begin
+    Result := True;
+    Exit;
+  end;
+  if (G[1] = '\') and (G[2] = '\') then
+  begin
+    P := Pos('\', Copy(G, 3, Length(G) - 2));
+    Result := (P > 1) and (2 + P < Length(G));
+  end;
+end;
+
+procedure SauteBlancs(const S: string; var I: Integer);
+begin
+  while (I <= Length(S)) and ((S[I] = ' ') or (S[I] = #9) or (S[I] = #10) or (S[I] = #13)) do Inc(I);
+end;
+
+function LitChaineJson(const S: string; var I: Integer; var Val: string): Boolean;
+var
+  H0, H1, H2, H3: Integer;
+begin
+  Result := False;
+  Val := '';
+  if (I > Length(S)) or (S[I] <> '"') then Exit;
+  Inc(I);
+  while I <= Length(S) do
+  begin
+    if S[I] = '"' then
+    begin
+      Inc(I);
+      Result := True;
+      Exit;
+    end;
+    if (S[I] = '\') and (I < Length(S)) then
+    begin
+      if S[I + 1] = '\' then begin Val := Val + '\'; I := I + 2; end
+      else if S[I + 1] = '"' then begin Val := Val + '"'; I := I + 2; end
+      else if S[I + 1] = '/' then begin Val := Val + '/'; I := I + 2; end
+      else if S[I + 1] = 'n' then begin Val := Val + #10; I := I + 2; end
+      else if S[I + 1] = 'r' then begin Val := Val + #13; I := I + 2; end
+      else if S[I + 1] = 't' then begin Val := Val + #9; I := I + 2; end
+      else if (S[I + 1] = 'u') and (I + 5 <= Length(S)) then
+      begin
+        H0 := HexVal(S[I + 2]); H1 := HexVal(S[I + 3]);
+        H2 := HexVal(S[I + 4]); H3 := HexVal(S[I + 5]);
+        if (H0 >= 0) and (H1 >= 0) and (H2 >= 0) and (H3 >= 0) then
+          Val := Val + Chr(H0 * 4096 + H1 * 256 + H2 * 16 + H3);
+        I := I + 6;
+      end
+      else begin Val := Val + S[I + 1]; I := I + 2; end;
+    end
+    else
+    begin
+      Val := Val + S[I];
+      Inc(I);
+    end;
+  end;
+  Val := '';
+end;
+
+{ lit une valeur texte dans launcher-config.json (ex. paths.larpExe ou paths.gameDir) }
+function SelonTequilaCle(Cle: string): string;
+var
+  S, Tok, Val, Secours: string;
+  I, Prof: Integer;
+  DansPaths: Boolean;
+begin
+  Result := '';
+  Secours := '';
+  S := Lit(ExpandConstant('{userappdata}\app.tequila.launcher\launcher-config.json'));
+  I := 1;
+  Prof := 0;
+  DansPaths := False;
+  while I <= Length(S) do
+  begin
+    SauteBlancs(S, I);
+    if I > Length(S) then Break;
+    if S[I] = '{' then
+    begin
+      Inc(Prof);
+      Inc(I);
+    end
+    else if S[I] = '}' then
+    begin
+      if DansPaths and (Prof = 2) then DansPaths := False;
+      if Prof > 0 then Dec(Prof);
+      Inc(I);
+    end
+    else if S[I] = '"' then
+    begin
+      if not LitChaineJson(S, I, Tok) then Break;
+      SauteBlancs(S, I);
+      if (I <= Length(S)) and (S[I] = ':') then
+      begin
+        Inc(I);
+        SauteBlancs(S, I);
+        if (Prof = 1) and (Tok = 'paths') and (I <= Length(S)) and (S[I] = '{') then
+        begin
+          DansPaths := True;
+          Inc(Prof);
+          Inc(I);
+        end
+        else if (I <= Length(S)) and (S[I] = '"') then
+        begin
+          if not LitChaineJson(S, I, Val) then Break;
+          if DansPaths and (Prof = 2) and (Tok = Cle) then
+          begin
+            Result := Val;
+            Exit;
+          end;
+          if (Prof = 1) and (Tok = Cle) and (Secours = '') then Secours := Val;
+        end;
+      end;
+    end
+    else
+      Inc(I);
+  end;
+  Result := Secours;
 end;
 
 { le lanceur Tequila note lui-meme ou est son moteur }
@@ -152,14 +307,8 @@ function SelonTequila(): string;
 var
   S: string;
 begin
-  S := Lit(ExpandConstant('{userappdata}\app.tequila.launcher\launcher-config.json'));
-  Result := '';
-  if Pos('"larpExe"', S) = 0 then Exit;
-  Delete(S, 1, Pos('"larpExe"', S) + 8);
-  Delete(S, 1, Pos('"', S));
-  S := Copy(S, 1, Pos('"', S) - 1);
-  StringChangeEx(S, '\\', '\', True);
-  Result := ExtractFileDir(S);
+  S := SelonTequilaCle('larpExe');
+  if S <> '' then Result := ExtractFileDir(S) else Result := '';
 end;
 
 function SelonWindows(Racine: Integer): string;
@@ -315,6 +464,26 @@ end;
 function PrepareToInstall(var NeedsRestart: Boolean): string;
 begin
   Result := Souci(WizardDirValue);
+end;
+
+{ garantit game-dir.txt a la racine du lanceur si vise-textures.asi est present et qu'il manque }
+procedure CurStepChanged(CurStep: TSetupStep);
+var
+  Rac, G, Gd: string;
+  NeedGd: Boolean;
+begin
+  if CurStep <> ssPostInstall then Exit;
+  if not WizardIsComponentSelected('mod') then Exit;
+  Rac := AddBackslash(WizardDirValue);
+  if DirExists(Rac + 'data\ttdb') then Exit;
+  Gd := Rac + 'game-dir.txt';
+  if FileExists(Gd) then Exit;
+  NeedGd := (AvecViseTex('') and not FileExists(Gd))
+         or (AvecViseTex('native') and not FileExists(Rac + 'native\game-dir.txt'));
+  if not NeedGd then Exit;
+  G := Trim(SelonTequilaCle('gameDir'));
+  if EstCheminAbsolu(G) and DirExists(AddBackslash(G) + 'data\ttdb') then
+    SaveStringToFile(Gd, UTF8Encode(G), False);
 end;
 
 function InitializeUninstall(): Boolean;

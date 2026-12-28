@@ -1,5 +1,10 @@
-﻿KIFFEURS
+﻿KIFFEURS v1.1.0
 Polish, jewels and bare feet for Lucia. GTA VI, offline story mode.
+
+WHAT'S NEW IN v1.1.0
+- New "Feet" tab (8 sections total) in the F11 drawer and in Kiffeurs.exe.
+- 4 HD .dgtex foot texture packs (Clean Studio, Ultra Detail, Sandy Beach, Dirty Soles) + Vanilla restore via vise-textures.asi (VISE 1.2.0+ recommended) on DirectStorage/Classic runners (Tequila Classic, LMB, Darner, Anachronic).
+- Live toggles in the Feet tab (barefoot, clean feet, satin sheen, wet feet) work on all runners, including Tequila Native.
 
 INSTALL
 1. Close the game.

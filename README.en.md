@@ -7,7 +7,7 @@
 
 [Français](README.md) · **English** · [3D Showcase Site](https://t12lve.github.io/Kiffeurs/) · [Launch Film (YouTube)](https://youtu.be/mwYJzYPtdhc) · [Technical Specification](docs/specs/kiffeurs.en.md) · [Mod Host Upload Kit](docs/UPLOAD_GTA6MODS.md) · [Social & Reddit Pitches](docs/MOD_PITCH.md) · [Promo & Auto-Watermark Guide](promo/README.md)
 
-`v1.0.0` · `GPL-3.0-or-later` · `GTA VI 1.0.2.1` · `Tequila 0.7.1 + VISE 1.0.1+` · `Tauri 2 Companion App` · `ShutterSix DLSS 5 Ready` · `Zero Save Pollution` · `Zero Judgment`
+`v1.1.0` · `GPL-3.0-or-later` · `GTA VI 1.0.2.1` · `Tequila + VISE 1.2.0+ (.dgtex HD)` · `Tauri 2 Companion App` · `ShutterSix DLSS 5 Ready` · `Zero Save Pollution` · `Zero Judgment`
 
 <p align="center">
   <a href="https://youtu.be/mwYJzYPtdhc">
@@ -32,6 +32,37 @@ Look: someone was going to build a proper pedicure and foot-jewelry mod for Luci
 
 ---
 
+## What's New in v1.1.0 — "Feet" Tab & 4 HD `.dgtex` Texture Packs
+
+**v1.1.0** adds an **8th dedicated `Feet` (`Pieds`) tab** to both the in-game `F11` drawer (**8 tabs** total, up from 7) and the **`Kiffeurs.exe`** desktop companion app (with **5 smooth 3D preview cards**).
+
+- **4 live-verified HD `.dgtex` foot texture packs** targeting Lucia's 4 verified foot keys (`684784BDAAF9DD3C` albedo, `5091E86DE6196BC3` normal, `9BAF566E90F2368A` `1024×1024` material/AO/roughness, `B7A892D94937FDF0` BC5 detail normal) + 1-click return to **`Vanilla`** (`stock`):
+  1. **Clean Studio** (`clean`) — smooth, natural skin tone with refined nails and cuticles.
+  2. **Ultra Detail** (`deep`) — enhanced micro-skin relief, ankle/heel creases, and cuticle definition.
+  3. **Sandy Beach** (`sand`) — Vice Beach sand dusting across toes and ridges.
+  4. **Dirty Soles** (`dirty`) — grounded urban grime concentrated beneath soles, arches, and heels.
+- **Instant live skin toggles** *(work on **ALL** runners, Native & Classic)*: **`Barefoot`** (on/off with shoes), **`Clean`**, **`Satin Sheen`** (`0.45`), **`Wet Feet`** (`0.90`), plus **`All as before`** for full restore.
+- **Wet-skin fix:** removed `_SET_PED_VISUAL_WETNESS_RANGE(-2, 2)` after live testing because it greyed out Lucia's skin.
+
+| Before / After — HD Packs: `Clean Studio` & `Ultra Detail` |
+| :---: |
+| ![Before / After: Clean Studio and Ultra Detail](promo/before_after/01_avant_apres_detail_packs.jpg) |
+
+| Before / After — HD Packs: `Sandy Beach` & `Dirty Soles` |
+| :---: |
+| ![Before / After: Sandy Beach and Dirty Soles](promo/before_after/02_avant_apres_sand_dirty.jpg) |
+
+| Live F11 Modes (`Feet` Tab, 8 Tabs) & Dry vs. Wet Body Comparison |
+| :---: |
+| ![Live Modes Feet Tab and In-Game UI](promo/before_after/03_modes_live_et_tiroir.jpg) |
+
+> **Honest Limitations & Transparency (`v1.1.0`)**
+> 1. **No 3D foot-shape mesh editor / morph sliders:** v1.1.0 enhances skin surface, normal, roughness, and cuticle detail via `.dgtex` textures and game natives rather than reshaping Lucia's rigged 3D foot geometry.
+> 2. **Runner requirement for `.dgtex` HD packs:** `vise-textures.asi` (VISE `1.2.0+` recommended) requires a DirectStorage or file-reading runner (**Tequila Classic**, **LMB**, **Darner**, **Anachronic**). **Tequila Native** currently stubs `XCRDAPI.dll!DStorageGetFactory`, so only the **live `Feet` tab modes** work on Tequila Native until Native exposes DirectStorage.
+> 3. **Minor GTA VI native quirks:** **`Wet Feet`** also adds a light wet sheen on shoulders (inherent to `_SET_PED_WETNESS_AMOUNT`), and **`Dirty Soles`** concentrates grime under the soles and heels (3D ground contact, subtle from above while standing).
+
+---
+
 ## Everything Kiffeurs Does
 
 ### 1. The Complete Wardrobe (`110` Curated Entries + `29` Custom 3D Models)
@@ -52,7 +83,7 @@ Driven by a single bilingual source of truth ([`donnees/catalogue.json`](donnees
 | ![For Those Who Know](promo/hook/01_for_those_who_know.jpg) | ![29 Custom 3D Jewels](promo/hook/02_custom_3d_jewels.jpg) |
 | **13 Signature Looks & 20 Toe Polishes in One Click** | **Zero Judgment, Zero Save-File Pollution** |
 | ![One Click. 13 Looks.](promo/hook/03_one_click_looks.jpg) | ![Say It. You Looked.](promo/hook/04_say_it_you_looked.jpg) |
-| **22-Bell Payal, Rings & Smart Barefoot Logic** | **In-Game `F11` Drawer (7 Tabs, 8 Boudoir Angles)** |
+| **22-Bell Payal, Rings & Smart Barefoot Logic** | **In-Game `F11` Drawer (8 Tabs, 8 Boudoir Angles)** |
 | ![Twenty-Two Bells. No Secrets.](promo/hook/05_bells_and_gold.jpg) | ![Press F11. Don't Blink.](promo/hook/06_in_game_drawer.jpg) |
 | **Second-Screen Tauri App + 4K ShutterSix DLSS 5** | **34 Matching Manicures** |
 | ![Second Screen. 4K DLSS 5.](promo/hook/07_second_screen_app.jpg) | ![Match The Hands. Obviously.](promo/hook/08_match_the_hands.jpg) |
@@ -97,7 +128,7 @@ You didn't put a *Beating Heart* ring on her second toe just to squint at it fro
 | **Open / Close Kiffeurs Drawer** | **`F11`** *(rebindable in Settings; clears `F5–F10` used by Tequila)* | **`LB + D-pad Down`** |
 | Navigate tiles | `Arrow Keys` | `D-pad` |
 | Apply polish / jewel / look | `Enter` | `A` |
-| Previous / Next section (`7` tabs) | `Q` / `E` | `LB` / `RB` |
+| Previous / Next section (`8` tabs) | `Q` / `E` | `LB` / `RB` |
 | Cycle inspection camera angle | `Space` | `X` |
 | Toggle Favourite (`Coup de cœur`) | `F` | `Y` |
 | Close drawer | `Backspace` | `B` |
@@ -108,8 +139,8 @@ You didn't put a *Beating Heart* ring on her second toe just to squint at it fro
 
 ## Installation
 
-1. **Close GTA VI.** Make sure **VISE (`v1.0.1` or newer)** is installed in your **Tequila (`v0.7.1` Native)** launcher.
-2. Download **`Kiffeurs-Setup-v1.0.0.exe`** (or **`Kiffeurs-v1.0.0-Installer.zip`** on mod hosting sites) from the [latest release](https://github.com/t12lve/Kiffeurs/releases/latest) and run it. It finds your launcher, installs the mod and the app, then opens the guide. *(It is not signed: Windows may show a warning; verify via `SHA256SUMS.txt`.)*
+1. **Close GTA VI.** Make sure **VISE (`v1.2.0+` recommended for HD `.dgtex` packs, `v1.0.1+` minimum)** is installed in your **Tequila** launcher (`.dgtex` packs require a DirectStorage / file-reading runner such as **Tequila Classic**, **LMB**, **Darner**, or **Anachronic**; on **Tequila Native**, only the instant live `Feet` tab modes are active).
+2. Download **`Kiffeurs-Setup-v1.1.0.exe`** (or **`Kiffeurs-v1.1.0-Installer.zip`** on mod hosting sites) from the [latest release](https://github.com/t12lve/Kiffeurs/releases/latest) and run it. It finds your launcher, installs the mod and the app, then opens the guide. *(It is not signed: Windows may show a warning; verify via `SHA256SUMS.txt`.)*
    - *Without the installer:* extract `Kiffeurs.zip` and double-click **`Installer.cmd`**.
 3. Start GTA VI using the launcher's **PLAY** (`JOUER`) button so precompiled shaders load properly. *(Note: because the 29 custom jewels are streamed `.zdr`/`.ztyp` 3D models, the game loads them on startup.)*
 4. Press **`F11`** (or **`LB + D-pad Down`**) as Lucia — or launch **`Kiffeurs.exe`** from your desktop.
@@ -143,7 +174,7 @@ sh outils/tester.sh
 # 3. Build the Tauri 2 companion executable
 cargo build --release --manifest-path companion\Cargo.toml
 
-# 4. Run the 15-check bilingual UI & accessibility smoke test
+# 4. Run the 17-check bilingual UI & accessibility smoke test
 node companion\tests\ui.smoke.mjs
 
 # 5. Assemble dist\Kiffeurs and dist\Kiffeurs.zip

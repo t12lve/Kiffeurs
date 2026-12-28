@@ -4,7 +4,9 @@ from pathlib import Path
 R = Path(__file__).resolve().parent.parent; D = R / "dist/Kiffeurs"
 if D.exists(): shutil.rmtree(D)
 shutil.copytree(R / "paquet", D)
-shutil.copytree(R / "mod/kiffeurs", D / "mod/kiffeurs", ignore=shutil.ignore_patterns("tests"))
+shutil.copytree(R / "mod/kiffeurs", D / "mod/kiffeurs", ignore=shutil.ignore_patterns("tests", "textures"))
+if (R / "mod/kiffeurs/textures").is_dir():
+    shutil.copytree(R / "mod/kiffeurs/textures", D / "textures")
 shutil.copy(R / "companion/target/release/kiffeurs.exe", D / "Kiffeurs.exe")
 shutil.copy(R / "companion/LICENSE", D / "LICENSE.txt")
 shutil.copy(R / "companion/ui/fonts/OFL-Archivo.txt", D / "OFL-Archivo.txt")

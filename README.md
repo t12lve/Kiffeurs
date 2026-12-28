@@ -7,7 +7,7 @@
 
 **Français** · [English](README.en.md) · [Site 3D](https://t12lve.github.io/Kiffeurs/) · [Film de lancement (YouTube)](https://youtu.be/mwYJzYPtdhc) · [Spécification technique](docs/specs/kiffeurs.md) · [Formulaire Hébergeurs (GTA6-Mods…)](docs/UPLOAD_GTA6MODS.md) · [Pitchs Reddit / Discord / X](docs/MOD_PITCH.md) · [Visuels Promo & Watermark Auto](promo/README.md)
 
-`v1.0.0` · `GPL-3.0-or-later` · `GTA VI 1.0.2.1` · `Tequila 0.7.1 + VISE 1.0.1+` · `App Compagnon Tauri 2` · `Compatible ShutterSix DLSS 5` · `Zéro trace dans les sauvegardes` · `Zéro jugement`
+`v1.1.0` · `GPL-3.0-or-later` · `GTA VI 1.0.2.1` · `Tequila + VISE 1.2.0+ (.dgtex HD)` · `App Compagnon Tauri 2` · `Compatible ShutterSix DLSS 5` · `Zéro trace dans les sauvegardes` · `Zéro jugement`
 
 <p align="center">
   <a href="https://youtu.be/mwYJzYPtdhc">
@@ -31,6 +31,37 @@ On ne va pas faire semblant : quelqu'un allait finir par faire un vrai mod pédi
 
 ---
 
+## Nouveautés v1.1.0 — Onglet « Pieds » & 4 packs de textures HD `.dgtex`
+
+La **v1.1.0** ajoute un **8e onglet dédié `Pieds`** dans le tiroir `F11` en jeu (**8 onglets** au lieu de 7) ainsi que dans l'application compagnon **`Kiffeurs.exe`** (avec **5 cartes d'aperçu 3D fluides**).
+
+- **4 packs de textures HD `.dgtex` vérifiés en jeu** sur les 4 clés de pieds de Lucia (`684784BDAAF9DD3C` albédo, `5091E86DE6196BC3` normale, `9BAF566E90F2368A` matériau / AO / rugosité `1024×1024`, `B7A892D94937FDF0` normale de détail BC5) + retour en 1 clic vers **`Jeu d'origine`** (`stock`) :
+  1. **Studio Propre** (`clean`) — rendu peau lissée et naturelle, ongles et cuticules affinés.
+  2. **Ultra Détail** (`deep`) — micro-reliefs de peau, plis de cheville/talon et définition des cuticules renforcés.
+  3. **Plage Sablée** (`sand`) — grains de sable de Vice Beach visibles sur les orteils et les arêtes.
+  4. **Pieds Sales** (`dirty`) — salissure urbaine ciblée sous la plante, la voûte et les talons (contact au sol 3D).
+- **Bascules peau instantanées** *(fonctionnent sur **tous** les lanceurs, Native & Classic)* : **`Pieds nus`** (on/off avec chaussures), **`Pieds propres`**, **`Peau satinée`** (`0.45`), **`Pieds humides`** (`0.90`) et **`Tout comme avant`** pour tout restaurer instantanément.
+- **Correctif rendu mouillé :** l'appel `_SET_PED_VISUAL_WETNESS_RANGE(-2, 2)` a été retiré après tests en jeu car il grisait la peau de Lucia.
+
+| Avant / Après — Packs HD `Studio Propre` & `Ultra Détail` |
+| :---: |
+| ![Avant / Après : Studio Propre et Ultra Détail](promo/before_after/01_avant_apres_detail_packs.jpg) |
+
+| Avant / Après — Packs HD `Plage Sablée` & `Pieds Sales` |
+| :---: |
+| ![Avant / Après : Plage Sablée et Pieds Sales](promo/before_after/02_avant_apres_sand_dirty.jpg) |
+
+| Modes Live (Onglet `Pieds` F11, 8 onglets) & Comparaison Peau Sèche / Humide |
+| :---: |
+| ![Modes Live Onglet Pieds et Interface en jeu](promo/before_after/03_modes_live_et_tiroir.jpg) |
+
+> **Limites assumées & transparence (`v1.1.0`)**
+> 1. **Pas d'éditeur de forme 3D ni de curseurs morph :** la v1.1.0 affine la surface de peau, les normales, la rugosité et les cuticules via textures `.dgtex` et natives du jeu — elle ne remodèle pas le maillage 3D rigged des pieds de Lucia.
+> 2. **Prérequis lanceur pour les packs HD `.dgtex` :** `vise-textures.asi` (VISE `1.2.0+` recommandé) nécessite un lanceur exposant DirectStorage ou la lecture de fichiers (**Tequila Classic**, **LMB**, **Darner**, **Anachronic**). **Tequila Native** stubbe actuellement `XCRDAPI.dll!DStorageGetFactory`, donc seuls les **modes instantanés** de l'onglet `Pieds` fonctionnent sur Tequila Native tant que DirectStorage n'y est pas exposé.
+> 3. **Particularités natives de GTA VI :** **`Pieds humides`** ajoute aussi une légère brillance humide sur les épaules (inhérent à `_SET_PED_WETNESS_AMOUNT`), et **`Pieds Sales`** concentre la crasse sous la plante et les talons (discret vu de dessus debout, plus visible assis ou allongé).
+
+---
+
 ## Tout ce que Kiffeurs apporte
 
 ### 1. L'écrin complet (`110` pièces au catalogue + `29` modèles 3D originaux)
@@ -51,7 +82,7 @@ Alimenté par une source unique bilingue ([`donnees/catalogue.json`](donnees/cat
 | ![For Those Who Know](promo/hook/01_for_those_who_know.jpg) | ![29 Custom 3D Jewels](promo/hook/02_custom_3d_jewels.jpg) |
 | **13 looks signatures & 20 vernis en un clic** | **Zéro jugement, zéro trace dans vos sauvegardes** |
 | ![One Click. 13 Looks.](promo/hook/03_one_click_looks.jpg) | ![Say It. You Looked.](promo/hook/04_say_it_you_looked.jpg) |
-| **Payal à 22 grelots, bagues & logique pieds nus** | **Le tiroir `F11` en jeu (7 onglets, 8 angles Boudoir)** |
+| **Payal à 22 grelots, bagues & logique pieds nus** | **Le tiroir `F11` en jeu (8 onglets, 8 angles Boudoir)** |
 | ![Twenty-Two Bells. No Secrets.](promo/hook/05_bells_and_gold.jpg) | ![Press F11. Don't Blink.](promo/hook/06_in_game_drawer.jpg) |
 | **L'application compagnon second écran + 4K DLSS 5** | **34 manucures assorties aux orteils** |
 | ![Second Screen. 4K DLSS 5.](promo/hook/07_second_screen_app.jpg) | ![Match The Hands. Obviously.](promo/hook/08_match_the_hands.jpg) |
@@ -96,7 +127,7 @@ On ne pose pas un *Cœur Battant* au deuxième orteil pour le regarder depuis de
 | **Ouvrir / Fermer le tiroir Kiffeurs** | **`F11`** *(modifiable dans Réglages ; laisse `F5–F10` libres pour Tequila)* | **`LB + Flèche Bas`** |
 | Se déplacer dans la grille | `Flèches` | `Croix directionnelle` |
 | Poser le vernis / bijou / look | `Entrée` | `A` |
-| Changer de rubrique (`7` onglets) | `Q` et `E` | `LB` et `RB` |
+| Changer de rubrique (`8` onglets) | `Q` et `E` | `LB` et `RB` |
 | Changer d'angle caméra Boudoir | `Espace` | `X` |
 | Ajouter / retirer un Coup de cœur | `F` | `Y` |
 | Fermer le tiroir | `Retour arrière` (`Backspace`) | `B` |
@@ -105,8 +136,8 @@ On ne pose pas un *Cœur Battant* au deuxième orteil pour le regarder depuis de
 
 ## Installation
 
-1. **Fermez GTA VI.** Assurez-vous que **VISE (`v1.0.1` ou plus récent)** est installé dans votre lanceur **Tequila (`v0.7.1` moteur natif)**.
-2. Téléchargez **`Kiffeurs-Setup-v1.0.0.exe`** (ou **`Kiffeurs-v1.0.0-Installer.zip`** sur les hébergeurs de mods) depuis la [dernière version](https://github.com/t12lve/Kiffeurs/releases/latest) et lancez-le. Il trouve votre lanceur, pose le mod et l'application, puis ouvre le guide. *(Il n'est pas signé : Windows peut afficher un avertissement ; empreintes dans `SHA256SUMS.txt`.)*
+1. **Fermez GTA VI.** Assurez-vous que **VISE (`v1.2.0+` recommandé pour les packs HD `.dgtex`, `v1.0.1+` minimum)** est installé dans votre lanceur **Tequila** (les packs `.dgtex` nécessitent un lanceur DirectStorage / lecture fichier comme **Tequila Classic**, **LMB**, **Darner** ou **Anachronic** ; sur **Tequila Native**, seuls les modes instantanés de l'onglet `Pieds` sont actifs).
+2. Téléchargez **`Kiffeurs-Setup-v1.1.0.exe`** (ou **`Kiffeurs-v1.1.0-Installer.zip`** sur les hébergeurs de mods) depuis la [dernière version](https://github.com/t12lve/Kiffeurs/releases/latest) et lancez-le. Il trouve votre lanceur, pose le mod et l'application, puis ouvre le guide. *(Il n'est pas signé : Windows peut afficher un avertissement ; empreintes dans `SHA256SUMS.txt`.)*
    - *Sans installeur :* décompressez `Kiffeurs.zip` et double-cliquez sur **`Installer.cmd`**.
 3. Lancez toujours le jeu par le bouton **JOUER** du lanceur (shaders déjà préparés). *(Les 29 bijoux étant des modèles 3D `.zdr`/`.ztyp`, le jeu les charge au démarrage.)*
 4. Appuyez sur **`F11`** (ou **`LB + Bas`**) avec Lucia — ou ouvrez **`Kiffeurs.exe`** sur le bureau.
@@ -120,7 +151,7 @@ On ne pose pas un *Cœur Battant* au deuxième orteil pour le regarder depuis de
 | Dossier | Contenu |
 | :--- | :--- |
 | `mod\kiffeurs\` | Le mod VISE (Luau) et ses tests unitaires hors jeu |
-| `companion\` | L'application : `app\` (Rust, Tauri 2), `ui\` (interface), `tests\` (15 tests smoke Playwright FR/EN) |
+| `companion\` | L'application : `app\` (Rust, Tauri 2), `ui\` (interface), `tests\` (17 tests smoke Playwright FR/EN) |
 | `donnees\catalogue.json` | Source unique des 20 vernis, 12 chaînes, 31 bagues, 34 manucures et 13 looks |
 | `outils\` | Génération catalogue, icônes, bijoux Blender, watermark automatique (`watermark.py`), tests, paquet |
 | `paquet\` | Installeur PowerShell/CMD et modes d'emploi `LISEZMOI.txt` / `README.txt` |
@@ -140,7 +171,7 @@ sh outils/tester.sh
 # 3. Compiler l'application compagnon Tauri 2
 cargo build --release --manifest-path companion\Cargo.toml
 
-# 4. Vérifier les 15 tests d'interface, clavier, contraste et bilinguisme
+# 4. Vérifier les 17 tests d'interface, clavier, contraste et bilinguisme
 node companion\tests\ui.smoke.mjs
 
 # 5. Assembler dist\Kiffeurs et dist\Kiffeurs.zip

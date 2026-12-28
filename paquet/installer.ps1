@@ -5,10 +5,14 @@ $ErrorActionPreference = 'Stop'
 # français si Windows est en français, sinon anglais
 function Dire($fr, $en) { if ((Get-UICulture).TwoLetterISOLanguageName -eq 'fr') { $fr } else { $en } }
 try {
+    $config = Join-Path $env:APPDATA 'app.tequila.launcher\launcher-config.json'
+    $cfgObj = $null
+    if (Test-Path -LiteralPath $config) {
+        try { $cfgObj = Get-Content -LiteralPath $config -Raw -Encoding UTF8 | ConvertFrom-Json } catch {}
+    }
     if (-not $Lanceur) {
-        $config = Join-Path $env:APPDATA 'app.tequila.launcher\launcher-config.json'
-        if (-not (Test-Path -LiteralPath $config)) { throw (Dire "Lanceur Tequila introuvable. Ouvrez-le une fois, puis recommencez." "Tequila launcher not found. Open it once, then try again.") }
-        $Lanceur = Split-Path (Get-Content -LiteralPath $config -Raw -Encoding UTF8 | ConvertFrom-Json).paths.larpExe
+        if (-not $cfgObj -or -not $cfgObj.paths -or -not $cfgObj.paths.larpExe) { throw (Dire "Lanceur Tequila introuvable. Ouvrez-le une fois, puis recommencez." "Tequila launcher not found. Open it once, then try again.") }
+        $Lanceur = Split-Path $cfgObj.paths.larpExe
     }
     if (-not (Test-Path -LiteralPath (Join-Path $Lanceur 'tequila.exe'))) { throw (Dire "Pas de tequila.exe dans « $Lanceur »." "No tequila.exe in `"$Lanceur`".") }
     if (Get-Process tequila -ErrorAction SilentlyContinue) { throw (Dire "Le jeu tourne. Fermez-le, puis recommencez." "The game is running. Close it, then try again.") }
@@ -22,12 +26,40 @@ try {
         $fiche = Join-Path $la 'vise.mod.json'
         if (-not (Test-Path -LiteralPath $fiche) -or (Get-Content -LiteralPath $fiche -Raw | ConvertFrom-Json).id -ne 'kiffeurs') { throw (Dire "« $la » n'est pas Kiffeurs. Rien n'a été changé." "`"$la`" is not Kiffeurs. Nothing was changed.") }
     }
+    $moteursTex = @()
     foreach ($la in $places) {
+        $moteur = Split-Path (Split-Path $la)
+        $pieds = Join-Path $moteur 'mods\textures\kiffeurs_feet'
         if (Test-Path -LiteralPath $la) { Remove-Item -LiteralPath $la -Recurse -Force }
-        if ($Retirer) { Dire "Retiré : $la" "Removed: $la"; continue }
+        if ($Retirer) {
+            if (Test-Path -LiteralPath $pieds) { Remove-Item -LiteralPath $pieds -Recurse -Force }
+            Dire "Retiré : $la" "Removed: $la"; continue
+        }
         New-Item -ItemType Directory -Force (Split-Path $la) | Out-Null
         Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'mod\kiffeurs') $la -Recurse
+        $srcPieds = Join-Path $PSScriptRoot 'textures\clean'
+        if (-not (Test-Path -LiteralPath $srcPieds)) { $srcPieds = Join-Path $PSScriptRoot 'mod\kiffeurs\textures\clean' }
+        if (Test-Path -LiteralPath (Join-Path $moteur 'plugins\vise-textures.asi')) {
+            $moteursTex += $moteur
+            if (Test-Path -LiteralPath $srcPieds) {
+                if (Test-Path -LiteralPath $pieds) { Remove-Item -LiteralPath $pieds -Recurse -Force }
+                New-Item -ItemType Directory -Force (Split-Path $pieds) | Out-Null
+                Copy-Item -LiteralPath $srcPieds $pieds -Recurse
+            }
+        }
         Dire "Installé : $la" "Installed: $la"
+    }
+    # Pour les utilisateurs Tequila hors VODKA lançant tequila.exe directement (sans LARP_GAME_DIR),
+    # vise-textures.asi cherche game-dir.txt à la racine du lanceur. On ne l'écrit que s'il manque.
+    if (-not $Retirer -and $moteursTex.Count -gt 0 -and -not (Test-Path -LiteralPath (Join-Path $Lanceur 'data\ttdb') -PathType Container)) {
+        $gdFile = Join-Path $Lanceur 'game-dir.txt'
+        $manqueGd = (-not (Test-Path -LiteralPath $gdFile)) -and (@($moteursTex | Where-Object { (-not (Test-Path -LiteralPath (Join-Path $_ 'game-dir.txt'))) -and (-not (Test-Path -LiteralPath (Join-Path $_ 'data\ttdb') -PathType Container)) }).Count -gt 0)
+        if ($manqueGd -and $cfgObj -and $cfgObj.paths -and $cfgObj.paths.gameDir) {
+            $cfgGameDir = ([string]$cfgObj.paths.gameDir).Trim()
+            if ($cfgGameDir -match '^([A-Za-z]:[\\/]|\\\\[^\\]+[\\/][^\\]+)' -and (Test-Path -LiteralPath (Join-Path $cfgGameDir 'data\ttdb') -PathType Container)) {
+                [System.IO.File]::WriteAllText($gdFile, $cfgGameDir, (New-Object System.Text.UTF8Encoding($false)))
+            }
+        }
     }
     if ($Retirer) { Dire "Au prochain lancement, Lucia aura son look d'origine." "Next time you play, Lucia will have her own look back." } else { Dire "C'est prêt. Lancez le jeu avec JOUER, puis F11 en partie, ou ouvrez Kiffeurs.exe." "Ready. Start the game with the PLAY button, then press F11 in game, or open Kiffeurs.exe." }
 } catch { "$($_.Exception.Message)"; exit 1 }

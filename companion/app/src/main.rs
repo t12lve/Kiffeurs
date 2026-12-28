@@ -51,6 +51,23 @@ async fn order(app: State<'_, App>, fields: Map<String, Value>) -> Result<u64, S
 }
 
 #[tauri::command]
+async fn feet_pack(handle: AppHandle, app: State<'_, App>, preset: String) -> Result<Value, String> {
+    let feet = app.game.set_feet_pack(&preset)?;
+    let mut now = app.game.look();
+    let live = now["live"] == true;
+    if live {
+        let mut fields = Map::new();
+        fields.insert("pack".into(), Value::String(preset));
+        let _ = app.game.send(&fields).await;
+        now = app.game.look();
+    }
+    now["feet"] = feet.clone();
+    *app.seen.lock().unwrap() = now.clone();
+    let _ = handle.emit("link", now);
+    Ok(json!({ "feet": feet, "restart_needed": live }))
+}
+
+#[tauri::command]
 async fn photo(app: State<'_, App>, nr: bool) -> Result<Value, String> {
     let _turn = app.camera.lock().await;
     let shot = photo::take(nr, app.photos.clone()).await?;
@@ -108,7 +125,7 @@ fn main() {
                 let _ = window.set_focus();
             }
         }))
-        .invoke_handler(tauri::generate_handler![boot, order, photo, settings, open_photos])
+        .invoke_handler(tauri::generate_handler![boot, order, photo, settings, open_photos, feet_pack])
         .setup(|app| {
             let own = std::env::var_os("KIFFEURS_DATA_DIR").map(PathBuf::from);
             let dir = own.clone().unwrap_or(app.path().data_dir()?.join("Kiffeurs"));

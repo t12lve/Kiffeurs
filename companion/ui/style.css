@@ -34,6 +34,13 @@ main { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 24px; pa
 #tabs button[aria-selected="true"] { color: var(--ink); background: none; }
 #grid { flex: 1; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); grid-auto-rows: max-content; gap: var(--gap); align-content: start; padding: 3px 12px 3px 3px; scrollbar-color: var(--on) transparent; }
 #grid.looks { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+#grid.skin-panel { display: flex; flex-direction: column; gap: 18px; }
+.skin-sec { display: flex; flex-direction: column; gap: 8px; }
+.skin-sec h3 { font-size: 13px; font-weight: 600; color: var(--ink2); letter-spacing: .04em; text-transform: uppercase; }
+.skin-row { display: flex; flex-wrap: wrap; gap: var(--gap); }
+.skin-note { font-size: 13px; color: var(--ink2); }
+.skin-note.warn { color: #ff7096; font-weight: 600; }
+.skin-packs { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: var(--gap); }
 .tile { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 0 0 8px; overflow: hidden; font-size: 13px; line-height: 1.2; color: var(--ink2); }
 .tile[aria-pressed="true"], .tile:hover { color: var(--ink); }
 .tile > span:last-of-type { min-height: 2.4em; padding: 0 8px; display: grid; align-items: center; text-align: center; }

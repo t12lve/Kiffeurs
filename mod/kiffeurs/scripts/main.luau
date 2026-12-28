@@ -7,6 +7,7 @@ local Words = require("@/words")
 local View = require("@/view")
 local Toes = require("@/toes")
 local Rings = require("@/rings")
+local Skin = require("@/skin")
 local Panel = require("@/panel")
 local Input = require("ui_kit_input")
 local Game = require("ui_kit_game")
@@ -28,7 +29,7 @@ if type(mine) ~= "table" then mine = {} end
 local function keep_settings() vise.storage.set("settings", set) end
 
 -- pages -------------------------------------------------------------------------------------------------------------
-Panel.tabs = { "toe", "ank", "ring", "hand", "look", "room", "set" }
+Panel.tabs = { "toe", "ank", "ring", "hand", "skin", "look", "room", "set" }
 local PARTS = { "toe", "ank", "ring", "hand" }
 local at = {} -- tab -> cursor
 local build -- redraws the page after a change
@@ -107,6 +108,33 @@ local function light(on) View.lamp = on; set.lamp = on; keep_settings() end
 local ZOOMS = { 1, 1.5, 2 }
 local function zoom(to) View.zoom = to; if not View.at then View.show(1) end end
 
+local function restore_all()
+    Closet.restore()
+    Skin.reset()
+end
+
+local function skin_page()
+    local items = {
+        { name = Words.get("room_bare"), say = Words.get("say_bare"), value = yes_no(Closet.want.shoe == "none"), on = Closet.want.shoe == "none",
+          pick = function() Closet.choose("shoe", if Closet.want.shoe == "none" then "own" else "none") end },
+    }
+    for _, mode in Skin.MODES do
+        table.insert(items, {
+            name = Words.get("skin_" .. mode),
+            say = Words.get("say_skin_" .. mode),
+            on = Skin.want == mode,
+            pick = function() Skin.choose(mode) end,
+        })
+    end
+    table.insert(items, {
+        name = Words.get("skin_pack"),
+        say = Words.get("say_skin_pack"),
+        value = Words.get("pack_" .. Skin.pack),
+        on = Skin.pack ~= "stock",
+    })
+    return { kind = "list", items = items }
+end
+
 local function room_page()
     local items = {
         { name = Words.get("room_surprise"), say = Words.get("say_surprise"), pick = surprise },
@@ -116,7 +144,7 @@ local function room_page()
         { name = Words.get("room_lamp"), say = Words.get("say_lamp"), value = yes_no(View.lamp), on = View.lamp, pick = function() light(not View.lamp) end },
         { name = Words.get("room_bare"), say = Words.get("say_bare"), value = yes_no(Closet.want.shoe == "none"), on = Closet.want.shoe == "none",
           pick = function() Closet.choose("shoe", if Closet.want.shoe == "none" then "own" else "none") end },
-        { name = Words.get("room_all"), say = Words.get("say_all"), pick = Closet.restore },
+        { name = Words.get("room_all"), say = Words.get("say_all"), pick = restore_all },
     }
     if Toes.ready() then table.insert(items, 6, { name = Words.get("room_wiggle"), say = Words.get("say_wiggle"), value = yes_no(Toes.on), on = Toes.on, pick = Toes.toggle }) end
     return { kind = "list", items = items }
@@ -151,7 +179,7 @@ end
 
 function build()
     local key = Panel.tabs[Panel.tab]
-    local page = if key == "look" then look_page() elseif key == "room" then room_page() elseif key == "set" then set_page() else slot_page(key)
+    local page = if key == "skin" then skin_page() elseif key == "look" then look_page() elseif key == "room" then room_page() elseif key == "set" then set_page() else slot_page(key)
     page.at = math.clamp(at[key] or 1, 1, math.max(1, #page.items))
     Panel.page = page
     Panel.preview = preview()
@@ -177,7 +205,7 @@ local waiting = if ok_first then fields(first) else nil
 if waiting then seen = waiting.seq end -- written before this session: not an order
 
 local ACTS = { view = function() View.show(View.after(View.at, false)) end, hands = next_hand_view, unview = function() View.show(nil) end, wiggle = function() if Toes.ready() then Toes.toggle() end end,
-    surprise = surprise, restore = Closet.restore, auto = function() Closet.set_auto(true) end, manual = function() Closet.set_auto(false) end,
+    surprise = surprise, restore = restore_all, auto = function() Closet.set_auto(true) end, manual = function() Closet.set_auto(false) end,
     keep = keep_look, lamp = function() light(true) end, dark = function() light(false) end }
 local function mailbox()
     local ok, raw = pcall(vise.menu.poll_cmd)
@@ -185,6 +213,8 @@ local function mailbox()
     if not f or f.seq == seen then return end
     seen, ack = f.seq, tonumber(f.seq)
     for _, slot in { "toe", "ank", "ring", "hand", "shoe" } do if f[slot] then Closet.choose(slot, f[slot]) end end
+    if f.skin then Skin.choose(f.skin) end
+    if f.pack then Skin.choose_pack(f.pack) end
     if f.view then View.show_named(f.view) end
     local z = tonumber(f.zoom)
     if z and table.find(ZOOMS, z / 10) then zoom(z / 10) end -- 10, 15 or 20
@@ -196,11 +226,12 @@ end
 local beat, told = 0, -1
 local function tell()
     beat += 1
-    told = Closet.rev
+    told = Closet.rev + Skin.rev
     local away = Dress.refusal()
     if away ~= "jason" and away ~= "absent" then away = nil end
     vise.storage.set("state", {
         v = VERSION, beat = beat, ack = ack, state = Closet.state, why = Closet.why or away or "", want = Closet.want, worn = Closet.worn,
+        skin = Skin.want, skin_on = Skin.applied, pack = Skin.pack,
         auto = Closet.auto, view = if View.at then View.list[View.at].id else "", zoom = View.zoom, lamp = View.lamp, wiggle = Toes.on, toes = Toes.ready(), lucia = away == nil,
     })
 end
@@ -239,7 +270,7 @@ vise.on_tick(function(dt)
         if Input.pressed("extra") and it and it.fav then it.fav(); acted = true end
         if Input.pressed("alt") then next_view(); acted = true end
         if Input.pressed("back") then show(false) end
-        if acted or built ~= Closet.rev then built = Closet.rev; build() end
+        if acted or built ~= Closet.rev + Skin.rev then built = Closet.rev + Skin.rev; build() end
     elseif quiet_for > 0 then
         quiet_for -= dt
         Input.block_game()
@@ -250,16 +281,24 @@ vise.on_tick(function(dt)
 end)
 
 -- the worker: it may wait, so it has a tick handler of its own
-local pause = 0
+local pause, prev_state = 0, Closet.state
 vise.on_tick(function(dt)
     pause -= (if type(dt) == "number" and dt > 0 then dt else 1 / 60) * 1000
-    if pause > 0 and told == Closet.rev then return end
+    local why = Dress.refusal()
+    if why == nil and Closet.state == "idle" then
+        pcall(Skin.step, Dress.me(), false, Closet.auto)
+    end
+    if pause > 0 and told == Closet.rev + Skin.rev then return end
     if pause <= 0 or Closet.state == "idle" then
         local ok, wait = pcall(Closet.step)
         pause = if ok then wait else 3000
         if not ok then vise.log("kiffeurs: " .. tostring(wait)) end
     end
-    if told ~= Closet.rev then tell() end
+    if prev_state ~= "idle" and Closet.state == "idle" and (Closet.auto or Skin.applied ~= "own") then
+        Skin.reapply()
+    end
+    prev_state = Closet.state
+    if told ~= Closet.rev + Skin.rev then tell() end
 end)
 vise.timer.every(4000, tell)
 

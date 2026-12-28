@@ -128,14 +128,26 @@ function Panel.draw()
     rect(0, 0, 1, H0, INK, 0.14)
 
     if not image("wordmark", PAD, 22, 205, 44) then text(PAD, 26, "KIFFEURS", 30, INK, 2) end
-    -- sections
+    -- sections (auto-fitted so every tab stays inside the 468 px drawer in FR and EN)
+    local max_w, min_gap = W0 - PAD * 2, 6
+    local gaps = math.max(0, #Panel.tabs - 1)
+    local tab_sz, tab_w, total_w = 14, {}, 0
+    while true do
+        total_w = 0
+        for i, key in Panel.tabs do
+            local w = ui.measure_text_px(Words.get("tab_" .. key), tab_sz * s, 1) / s
+            tab_w[i] = w; total_w += w
+        end
+        if total_w + min_gap * gaps <= max_w or tab_sz <= 10 then break end
+        tab_sz -= 0.5
+    end
+    local tab_gap = if gaps > 0 then math.clamp((max_w - total_w) / gaps, 2, 18) else 0
     local x = PAD
     for i, key in Panel.tabs do
-        local t, here = Words.get("tab_" .. key), i == Panel.tab
-        local w = ui.measure_text_px(t, 14 * s, 1) / s
-        text(x, 92, t, 14, if here then INK else INK2, 1)
+        local t, here, w = Words.get("tab_" .. key), i == Panel.tab, tab_w[i]
+        text(x, 92, t, tab_sz, if here then INK else INK2, 1)
         if here then rect(x, 114, w, 3, ACCENT) end
-        x += w + 18
+        x += w + tab_gap
     end
     rect(PAD, 117, W0 - PAD * 2, 1, INK, 0.1)
 

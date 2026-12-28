@@ -1,5 +1,10 @@
-﻿KIFFEURS
+﻿KIFFEURS v1.1.0
 Vernis, bijoux et pieds nus pour Lucia. GTA VI, solo hors ligne.
+
+NOUVEAUTÉS v1.1.0
+- Nouvel onglet « Pieds » (8 rubriques au total) dans le tiroir F11 et dans Kiffeurs.exe.
+- 4 packs de textures HD .dgtex (Studio Propre, Ultra Détail, Plage Sablée, Pieds Sales) + retour au jeu d'origine via vise-textures.asi (VISE 1.2.0+ recommandé), sur les lanceurs compatibles DirectStorage/Classic (Tequila Classic, LMB, Darner, Anachronic).
+- Les réglages instantanés de l'onglet Pieds (pieds nus, pieds propres, peau satinée, pieds humides) fonctionnent sur tous les lanceurs, y compris Tequila Native.
 
 INSTALLER
 1. Fermez le jeu.

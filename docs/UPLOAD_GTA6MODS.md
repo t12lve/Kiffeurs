@@ -1,6 +1,6 @@
-# KiFFEURS v1.0.0 — Mod Host Upload Kit (EN + FR, Copy-Paste Field by Field)
+# KiFFEURS v1.1.0 — Mod Host Upload Kit (EN + FR, Copy-Paste Field by Field)
 
-Calibrated for all 7 **ShutterSix** mod hosters — **gta6-mods.fr**, **gta6mods.site**, **ViceMods**, **LibertyCity.net**, **gta6modding.net**, **gtaviki.com**, and **gta6repo.com** — with zero bare URLs, official YouTube launch film (`https://youtu.be/mwYJzYPtdhc`), 10-shot canonical gallery (`01`–`10`), and hoster-ready archives.
+Calibrated for all 7 **ShutterSix** mod hosters — **gta6-mods.fr**, **gta6mods.site**, **ViceMods**, **LibertyCity.net**, **gta6modding.net**, **gtaviki.com**, and **gta6repo.com** — with zero bare URLs, official YouTube launch film (`https://youtu.be/mwYJzYPtdhc`), 10-shot canonical gallery (`01`–`10`) + 3 verified v1.1.0 before/after boards (`promo/before_after/*.jpg`), and hoster-ready `v1.1.0` archives.
 
 ---
 
@@ -8,15 +8,15 @@ Calibrated for all 7 **ShutterSix** mod hosters — **gta6-mods.fr**, **gta6mods
 
 | Hoster | Archive / Download to Upload | Gallery to Upload | Video Field | Link Format | Automation / Sync |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **gta6-mods.fr** | `dist\Kiffeurs-v1.0.0-Installer.zip` (`10.68 MiB`) | `promo/hook/01..10.jpg` *(or pure non-AI Option A)* | `https://youtu.be/mwYJzYPtdhc` | Rich text / HTML clickable links (`0` bare URLs) | Manual upload |
-| **gta6mods.site** | `dist\Kiffeurs-v1.0.0-Installer.zip` *(or `Kiffeurs.zip`)* | `promo/hook/01..10.jpg` (`10/10`) | `https://youtu.be/mwYJzYPtdhc` | Markdown clickable links (`0` bare URLs) | Add `.gta6mods/mod.yml` + OIDC workflow after ID assigned |
-| **ViceMods** | Evergreen link `https://github.com/t12lve/Kiffeurs/releases/latest` *(or `Kiffeurs-v1.0.0-Installer.zip`)* | `promo/hook/01..10.jpg` (`10/10`) | `https://youtu.be/mwYJzYPtdhc` | Markdown clickable links (`0` bare URLs) | Enable **GitHub Release Sync** → `t12lve/Kiffeurs` |
-| **LibertyCity.net** | `dist\Kiffeurs-v1.0.0-Installer.zip` *(or `Kiffeurs.zip`)* | `promo/hook/01..10.jpg` (`10/10`) | `https://www.youtube.com/watch?v=mwYJzYPtdhc` | Trix rich-text clickable links + YouTube embed | Can wire `LIBERTYCITY_AGENT_KEY` CI once file ID assigned |
-| **gta6modding.net** | `dist\Kiffeurs-v1.0.0-Installer.zip` (`10.68 MiB`) | `promo/hook/01..10.jpg` (`10/10`) | `https://youtu.be/mwYJzYPtdhc` | BBCode `[URL=...]Label[/URL]` (`0` bare URLs) | Manual update |
+| **gta6-mods.fr** | `dist\Kiffeurs-v1.1.0-Installer.zip` (`13.25 MiB`) | `promo/hook/01..10.jpg` + `promo/before_after/*.jpg` | `https://youtu.be/mwYJzYPtdhc` | Rich text / HTML clickable links (`0` bare URLs) | Manual upload |
+| **gta6mods.site** | `dist\Kiffeurs-v1.1.0-Installer.zip` *(auto-synced via OIDC)* | `promo/hook/01..10.jpg` + before/after where slots allow | `https://youtu.be/mwYJzYPtdhc` | Markdown clickable links (`0` bare URLs) | GitHub Actions OIDC (`.gta6mods/mod.yml` `mod: 41`) |
+| **ViceMods** | Evergreen link `https://github.com/t12lve/Kiffeurs/releases/latest` *(or `Kiffeurs-v1.1.0-Installer.zip`)* | `promo/hook/01..10.jpg` + before/after | `https://youtu.be/mwYJzYPtdhc` | Markdown clickable links (`0` bare URLs) | Enable **GitHub Release Sync** → `t12lve/Kiffeurs` |
+| **LibertyCity.net** | `dist\Kiffeurs-v1.1.0-Installer.zip` *(or `Kiffeurs.zip`)* | `promo/hook/01..10.jpg` + `promo/before_after/*.jpg` | `https://www.youtube.com/watch?v=mwYJzYPtdhc` | Trix rich-text clickable links + YouTube embed | Can wire `LIBERTYCITY_AGENT_KEY` CI once file ID assigned |
+| **gta6modding.net** | `dist\Kiffeurs-v1.1.0-Installer.zip` (`13.25 MiB`) | `promo/hook/01..10.jpg` + `promo/before_after/*.jpg` | `https://youtu.be/mwYJzYPtdhc` | BBCode `[URL=...]Label[/URL]` (`0` bare URLs) | Manual update |
 | **gtaviki.com** | Evergreen link `https://github.com/t12lve/Kiffeurs/releases/latest` | Top `6/6` (`promo/hook/01..06.jpg`) + YouTube | `https://youtu.be/mwYJzYPtdhc` | Markdown / HTML clickable links (`0` bare URLs) | Evergreen `/releases/latest` (no site sync) |
-| **gta6repo.com** | Auto-sync from GitHub Release `v1.0.0` *(or `Kiffeurs-v1.0.0-Installer.zip`)* | `promo/hook/01..10.jpg` (`10/10`) + YouTube | `https://youtu.be/mwYJzYPtdhc` | Markdown clickable links (`0` bare URLs) | Link to `@t12lve` (**Verified Creator** + **GitHub Auto-Sync**) |
+| **gta6repo.com** | Auto-sync from GitHub Release `v1.1.0` *(or `Kiffeurs-v1.1.0-Installer.zip`)* | `promo/hook/01..10.jpg` + `promo/before_after/*.jpg` + YouTube | `https://youtu.be/mwYJzYPtdhc` | Markdown clickable links (`0` bare URLs) | `@t12lve` (**Verified Creator** + **GitHub Auto-Sync**) |
 
-> **Why `Kiffeurs-v1.0.0-Installer.zip`?** Mod hosters reject raw `.exe` uploads (`.zip`/`.rar`/`.7z` only). Wrapping `Kiffeurs-Setup-v1.0.0.exe` + `LISEZMOI.txt` + `README.txt` + `LICENSE.txt` inside `Kiffeurs-v1.0.0-Installer.zip` (`10.68 MiB`) gives players the guided Windows installer (which auto-detects Tequila/VISE, installs the mod, companion app, Start Menu shortcut, and offline EN/FR HTML guide) while staying smaller than the portable `Kiffeurs.zip` (`16.80 MiB`).
+> **Why `Kiffeurs-v1.1.0-Installer.zip`?** Mod hosters reject raw `.exe` uploads (`.zip`/`.rar`/`.7z` only). Wrapping `Kiffeurs-Setup-v1.1.0.exe` + `LISEZMOI.txt` + `README.txt` + `LICENSE.txt` inside `Kiffeurs-v1.1.0-Installer.zip` gives players the guided Windows installer (which auto-detects Tequila/VISE, installs the mod, companion app, Start Menu shortcut, and offline EN/FR HTML guide) while staying smaller than the portable `Kiffeurs.zip`.
 
 ---
 
@@ -26,13 +26,13 @@ Calibrated for all 7 **ShutterSix** mod hosters — **gta6-mods.fr**, **gta6mods
   `Kiffeurs — Lucia Pedicure, 29 Custom 3D Toe Rings & Anklets, Manicures & Companion App`
 - **Titre du Mod (FR — `gta6-mods.fr`, `gta6modding.net`):**
   `Kiffeurs — Pédicure, 29 Bagues d'Orteil & Chaînes 3D, Manucures & App Compagnon pour Lucia`
-- **Version:** `1.0.0`
+- **Version:** `1.1.0`
 - **YouTube Video (short):** `https://youtu.be/mwYJzYPtdhc`
 - **YouTube Video (full, for strict validators):** `https://www.youtube.com/watch?v=mwYJzYPtdhc`
 - **Category:** `Player` / `Character` / `Clothing & Accessories` *(or `Scripts & Tools` if accessories aren't listed)*
 - **Mod Type:** `Script / VISE Package` *(or `Other`)*
-- **Requires VISE?** **YES** (`VISE v1.0.1+` on `Tequila v0.7.1+`, offline single-player). *ReShade is NOT required. ShutterSix is optional (unlocks 4K DLSS 5 capture from the companion app).*
-- **Tags:** `Lucia`, `Pedicure`, `Jewelry`, `Toe Rings`, `Anklets`, `Manicure`, `Barefoot`, `Companion App`, `VISE`, `ShutterSix`
+- **Requires VISE?** **YES** (`VISE v1.2.0+` recommended for HD `.dgtex` foot texture packs on DirectStorage/Classic runners; `v1.0.1+` minimum for live modes on all runners including Tequila Native). *ReShade is NOT required. ShutterSix is optional (unlocks 4K DLSS 5 capture from the companion app).*
+- **Tags:** `Lucia`, `Pedicure`, `Foot Detail`, `HD Textures`, `Jewelry`, `Toe Rings`, `Anklets`, `Manicure`, `Barefoot`, `Companion App`, `VISE`, `ShutterSix`
 
 ### `.gta6mods/mod.yml` Template (once your `mod:` ID is assigned on `gta6mods.site`)
 ```yaml
@@ -56,6 +56,12 @@ In French slang, *"kiffer"* means to genuinely savour and appreciate something w
 
 Someone was going to build this mod eventually. We just decided fellow enjoyers deserved real engineering instead of `"No known kit"` errors, disappearing pieces, or corrupted story saves. **Zero judgment. Zero telemetry. Pure craftsmanship.**
 
+### What's New in v1.1.0 — Dedicated "Feet" Tab & 4 HD `.dgtex` Texture Packs
+- **New 8th tab `Feet` (`Pieds`)** in both the in-game `F11` drawer (**8 tabs** total, up from 7) and the `Kiffeurs.exe` companion app (with **5 smooth 3D preview cards**).
+- **4 live-verified HD `.dgtex` foot texture packs** targeting Lucia's 4 verified foot keys (`684784BDAAF9DD3C` albedo, `5091E86DE6196BC3` normal, `9BAF566E90F2368A` `1024×1024` material/AO/roughness, `B7A892D94937FDF0` BC5 detail normal) + 1-click return to **Vanilla** (`stock`): **Clean Studio** (`clean`), **Ultra Detail** (`deep`), **Sandy Beach** (`sand`), and **Dirty Soles** (`dirty`).
+- **Instant live skin toggles** *(work on ALL runners, Native & Classic)*: **Barefoot** (on/off with shoes), **Clean**, **Satin Sheen** (`0.45`), **Wet Feet** (`0.90`), plus **All as before** full restore.
+- **Wet-skin fix:** removed `_SET_PED_VISUAL_WETNESS_RANGE(-2, 2)` after live testing because it greyed out Lucia's skin.
+
 ### What You Get in One Click
 - **20 Toe Polishes** — From *Bare Morning*, *Warm Sand*, and *Crumpled Sheets* to *Worship Red*, *Fetish Gold*, *Crushed Raspberry*, *Forbidden Fuchsia*, and *Latex Black* (each with its own bilingual flavour line).
 - **29 Original 3D Foot Jewels Sculpted in Blender** — Real `.zdr`/`.ztyp` 3D meshes pinned straight to Lucia's toe (`Toe10`, `Toe20`) and `Calf` bones that stay locked in place while she walks:
@@ -72,13 +78,15 @@ Someone was going to build this mod eventually. We just decided fellow enjoyers 
 
 ### Controls (Bilingual EN / FR)
 - **`F11`** *(or Controller `LB + D-pad Down`)* — Open / Close Kiffeurs Drawer *(rebindable in Settings to `K`, `J`, or `End`)*
-- **`Arrows` / `D-pad`** — Navigate · **`Enter` / `A`** — Apply · **`Q` & `E` / `LB` & `RB`** — Switch Tab (`7` tabs)
+- **`Arrows` / `D-pad`** — Navigate · **`Enter` / `A`** — Apply · **`Q` & `E` / `LB` & `RB`** — Switch Tab (`8` tabs)
 - **`Space` / `X`** — Cycle Boudoir Camera Angle · **`F` / `Y`** — Favourite · **`Backspace` / `B`** — Close
 *(The Windows installer sets both the mod and app to your chosen language automatically. You can also switch anytime in-game via `Réglages > Langue`, or top-right in the app.)*
 
-### Requirements & Transparency
-- **Tested on:** GTA VI PC `1.0.2.1`, Tequila `0.7.1` (Native), **[VISE](https://github.com/letilav0/VISE) `1.0.1+`**. ReShade is **not** required.
-- **Not tested yet:** VISE `1.1.0`, controller bindings in-game, missions/cutscenes, and manual save + reload within the same session.
+### Requirements & Honest Limitations (`v1.1.0`)
+- **Tested on:** GTA VI PC `1.0.2.1`, **Tequila Classic + [VISE](https://github.com/letilav0/VISE) `1.2.0`** (HD `.dgtex` packs verified live) and Tequila Native (live modes). ReShade is **not** required.
+- **No 3D foot-shape mesh editor / morph sliders:** v1.1.0 enhances skin surface, normal, roughness, and cuticle detail via `.dgtex` textures and game natives rather than reshaping Lucia's rigged 3D foot geometry.
+- **Runner requirement for `.dgtex` HD packs:** `vise-textures.asi` (VISE `1.2.0+` recommended) requires a DirectStorage or file-reading runner (**Tequila Classic**, **LMB**, **Darner**, **Anachronic**). **Tequila Native** currently stubs `XCRDAPI.dll!DStorageGetFactory`, so only the instant live `Feet` tab modes work on Tequila Native until Native exposes DirectStorage.
+- **Minor GTA VI native quirks:** **Wet Feet** also adds a light wet sheen on shoulders (inherent to `_SET_PED_WETNESS_AMOUNT`), and **Dirty Soles** concentrates grime under soles and heels (3D ground contact, subtle from above while standing).
 - **Offline single-player only.** Free & open-source (`GPL-3.0-or-later`), zero network calls, zero telemetry.
 
 **Links:** [Official Launch Film (YouTube)](https://youtu.be/mwYJzYPtdhc) · [Interactive 3D Website](https://t12lve.github.io/Kiffeurs/) · [GitHub Repo & SHA-256 Checksums](https://github.com/t12lve/Kiffeurs/releases/latest) · [ShutterSix](https://github.com/t12lve/ShutterSix) · [VISE (MIT)](https://github.com/letilav0/VISE)
@@ -97,6 +105,12 @@ Vernis d'orteils, 29 bagues d'orteil & chaînes de cheville 3D sculptées dans B
 ### Pourquoi Kiffeurs ? *(Entre gens de goût, on se sait)* 😉
 On ne va pas se mentir : quelqu'un allait finir par le faire. Plutôt que des menus bancals qui plantent sur `« No known kit »`, des pièces qui sautent au premier changement de tenue ou des bidouilles qui polluent les sauvegardes, on a préféré offrir aux kiffeurs de la vraie ingénierie. **Zéro jugement, zéro télémétrie, 100 % artisanat.**
 
+### Nouveautés v1.1.0 — Onglet « Pieds » & 4 packs HD `.dgtex`
+- **Nouvel 8e onglet `Pieds`** dans le tiroir `F11` en jeu (**8 onglets** au lieu de 7) et dans l'application compagnon `Kiffeurs.exe` (**5 cartes d'aperçu 3D fluides**).
+- **4 packs de textures HD `.dgtex` vérifiés en jeu** sur les 4 clés de pieds de Lucia (`684784BDAAF9DD3C` albédo, `5091E86DE6196BC3` normale, `9BAF566E90F2368A` matériau/AO/rugosité `1024×1024`, `B7A892D94937FDF0` normale de détail BC5) + retour en 1 clic vers **Jeu d'origine** (`stock`) : **Studio Propre** (`clean`), **Ultra Détail** (`deep`), **Plage Sablée** (`sand`) et **Pieds Sales** (`dirty`).
+- **Bascules peau instantanées** *(fonctionnent sur TOUS les lanceurs, Native & Classic)* : **Pieds nus** (on/off avec chaussures), **Pieds propres**, **Peau satinée** (`0.45`), **Pieds humides** (`0.90`) et **Tout comme avant**.
+- **Correctif peau humide :** `_SET_PED_VISUAL_WETNESS_RANGE(-2, 2)` a été retiré après tests en jeu car il grisait la peau de Lucia.
+
 ### Tout ce que vous débloquez en un clic
 - **20 Vernis d'orteils** — De *Nu au réveil*, *Sable Chaud* et *Blanc Draps Froissés* jusqu'à *Rouge Adoration*, *Or Fétiche*, *Framboise Écrasée*, *Fuchsia Interdit* et *Noir Latex* (chacun avec son petit mot complice).
 - **29 Bijoux 3D originaux sculptés dans Blender** — De vrais modèles `.zdr`/`.ztyp` attachés aux phalanges (`Toe10`, `Toe20`) et à la cheville (`Calf`) de Lucia, qui tiennent parfaitement pendant la marche :
@@ -113,12 +127,14 @@ On ne va pas se mentir : quelqu'un allait finir par le faire. Plutôt que des me
 
 ### Commandes (FR / EN)
 - **`F11`** *(ou Manette `LB + Flèche Bas`)* — Ouvrir / Fermer le tiroir *(modifiable dans Réglages : `K`, `J` ou `Fin`)*
-- **`Flèches` / `Croix`** — Naviguer · **`Entrée` / `A`** — Choisir · **`Q` et `E` / `LB` et `RB`** — Changer d'onglet (`7` onglets)
+- **`Flèches` / `Croix`** — Naviguer · **`Entrée` / `A`** — Choisir · **`Q` et `E` / `LB` et `RB`** — Changer d'onglet (`8` onglets)
 - **`Espace` / `X`** — Changer d'angle Boudoir · **`F` / `Y`** — Coup de cœur · **`Retour arrière` / `B`** — Fermer
 
-### Prérequis & Transparence
-- **Testé sur :** GTA VI PC `1.0.2.1`, Tequila `0.7.1` (moteur natif), **[VISE](https://github.com/letilav0/VISE) `1.0.1+`**. ReShade n'est **pas** nécessaire.
-- **Pas encore testé :** VISE `1.1.0`, la manette en jeu, les missions/cinématiques, et une sauvegarde manuelle suivie d'un rechargement dans la même session.
+### Prérequis & Limites assumées (`v1.1.0`)
+- **Testé sur :** GTA VI PC `1.0.2.1`, **Tequila Classic + [VISE](https://github.com/letilav0/VISE) `1.2.0`** (packs HD `.dgtex` vérifiés en jeu) et Tequila Native (modes instantanés). ReShade n'est **pas** nécessaire.
+- **Pas d'éditeur de forme 3D ni de curseurs morph :** la v1.1.0 affine la surface de peau, les normales, la rugosité et les cuticules via `.dgtex` et natives du jeu, sans remodeler le maillage 3D rigged des pieds de Lucia.
+- **Prérequis lanceur pour les packs HD `.dgtex` :** `vise-textures.asi` (VISE `1.2.0+` recommandé) exige un lanceur DirectStorage ou lecture de fichiers (**Tequila Classic**, **LMB**, **Darner**, **Anachronic**). **Tequila Native** stubbe actuellement `XCRDAPI.dll!DStorageGetFactory` : seuls les modes live de l'onglet `Pieds` y fonctionnent tant que DirectStorage n'est pas exposé.
+- **Particularités natives de GTA VI :** **Pieds humides** ajoute aussi une légère brillance humide sur les épaules (inhérent à `_SET_PED_WETNESS_AMOUNT`), et **Pieds Sales** concentre la crasse sous la plante et les talons (contact au sol 3D, discret vu de dessus debout).
 - **Solo hors-ligne uniquement.** Gratuit & open-source (`GPL-3.0-or-later`), zéro réseau, zéro télémétrie.
 
 **Liens :** [Film officiel de lancement (YouTube)](https://youtu.be/mwYJzYPtdhc) · [Site vitrine 3D interactif](https://t12lve.github.io/Kiffeurs/) · [GitHub & Empreintes SHA-256](https://github.com/t12lve/Kiffeurs/releases/latest) · [ShutterSix](https://github.com/t12lve/ShutterSix) · [VISE (MIT)](https://github.com/letilav0/VISE)
@@ -136,6 +152,13 @@ On ne va pas se mentir : quelqu'un allait finir par le faire. Plutôt que des me
 [B]POURQUOI KIFFEURS ? (Entre gens de goût, on se sait ;)[/B]
 Quelqu'un allait finir par faire un vrai mod pédicure et bijoux de pied pour Lucia. Plutôt que des menus qui plantent sur « No known kit » ou des bidouilles qui touchent aux sauvegardes, on a appliqué la même rigueur que [URL='https://github.com/t12lve/ShutterSix']ShutterSix[/URL]. Zéro jugement, zéro télémétrie, 100 % artisanat.
 
+[B]NOUVEAUTÉS v1.1.0 (ONGLET PIEDS & 4 PACKS HD .DGTEX) :[/B]
+[LIST]
+[*][B]Nouvel 8e onglet Pieds[/B] dans le tiroir F11 (8 onglets au total) et dans l'app compagnon Kiffeurs.exe (5 cartes d'aperçu 3D fluides).
+[*][B]4 packs HD .dgtex[/B] sur les 4 clés vérifiées de Lucia (684784BDAAF9DD3C, 5091E86DE6196BC3, 9BAF566E90F2368A, B7A892D94937FDF0) + retour Jeu d'origine : Studio Propre (clean), Ultra Détail (deep), Plage Sablée (sand) et Pieds Sales (dirty).
+[*][B]Modes instantanés (tous lanceurs Native & Classic) :[/B] Pieds nus (on/off), Pieds propres, Peau satinée (0.45), Pieds humides (0.90) et Tout comme avant. Correctif : _SET_PED_VISUAL_WETNESS_RANGE(-2, 2) retiré (grisait la peau).
+[/LIST]
+
 [B]TOUT CE QUE VOUS DÉBLOQUEZ EN UN CLIC :[/B]
 [LIST]
 [*][B]20 Vernis d'orteils[/B] — Nu au réveil, Rouge Adoration, Or Fétiche, Blanc Draps Froissés, Framboise Écrasée, Fuchsia Interdit, Noir Latex…
@@ -147,13 +170,20 @@ Quelqu'un allait finir par faire un vrai mod pédicure et bijoux de pied pour Lu
 [*][B]100 % Sûr pour vos sauvegardes[/B] — Zéro écriture dans les .sav, ne remplace jamais le bracelet électronique de l'histoire, attend en voiture ou avec Jason.
 [/LIST]
 
+[B]LIMITES ASSUMÉES & TRANSPARENCE (v1.1.0) :[/B]
+[LIST]
+[*]Pas d'éditeur de forme 3D ni de curseurs morph (surface de peau, normales, rugosité et cuticules via .dgtex et natives du jeu).
+[*]Les packs HD .dgtex exigent vise-textures.asi (VISE 1.2.0+ recommandé) sur un lanceur DirectStorage / lecture fichier (Tequila Classic, LMB, Darner, Anachronic) ; sur Tequila Native (DStorageGetFactory stubbé), seuls les modes instantanés fonctionnent.
+[*]Pieds humides ajoute une légère brillance sur les épaules (inhérent à _SET_PED_WETNESS_AMOUNT) ; Pieds Sales concentre la crasse sous la plante et les talons.
+[/LIST]
+
 [B]INSTALLATION (2 OPTIONS) :[/B]
 [LIST=1]
-[*][B]Installeur Windows guidé (Recommandé) :[/B] Fermez GTA VI, décompressez [ICODE]Kiffeurs-v1.0.0-Installer.zip[/ICODE] et lancez [ICODE]Kiffeurs-Setup-v1.0.0.exe[/ICODE]. Il détecte votre lanceur Tequila + [URL='https://github.com/letilav0/VISE']VISE[/URL], installe le mod, l'app et ouvre le guide illustré hors-ligne.
+[*][B]Installeur Windows guidé (Recommandé) :[/B] Fermez GTA VI, décompressez [ICODE]Kiffeurs-v1.1.0-Installer.zip[/ICODE] et lancez [ICODE]Kiffeurs-Setup-v1.1.0.exe[/ICODE]. Il détecte votre lanceur Tequila + [URL='https://github.com/letilav0/VISE']VISE[/URL], installe le mod, l'app et ouvre le guide illustré hors-ligne.
 [*][B]Archive portable :[/B] Décompressez [ICODE]Kiffeurs.zip[/ICODE] et double-cliquez sur [ICODE]Installer.cmd[/ICODE] ([ICODE]Retirer.cmd[/ICODE] pour désinstaller).
 [/LIST]
 
-[B]Solo hors-ligne uniquement[/B] · Open-source (GPL-3.0-or-later) · Nécessite GTA VI 1.0.2.1, Tequila 0.7.1 et [URL='https://github.com/letilav0/VISE']VISE 1.0.1+[/URL].
+[B]Solo hors-ligne uniquement[/B] · Open-source (GPL-3.0-or-later) · Nécessite GTA VI 1.0.2.1 et [URL='https://github.com/letilav0/VISE']VISE 1.2.0+[/URL] (recommandé pour les packs .dgtex).
 ```
 
 ---
@@ -162,14 +192,15 @@ Quelqu'un allait finir par faire un vrai mod pédicure et bijoux de pied pour Lu
 
 ### English
 ```text
-TWO EASY WAYS TO INSTALL (GTA VI 1.0.2.1 + Tequila 0.7.1 + VISE 1.0.1+ — No ReShade required):
+TWO EASY WAYS TO INSTALL (GTA VI 1.0.2.1 + VISE 1.2.0+ recommended for .dgtex packs — No ReShade required):
 
 Option A — Guided Windows Installer (Recommended):
 1. Close GTA VI.
-2. Extract Kiffeurs-v1.0.0-Installer.zip and run Kiffeurs-Setup-v1.0.0.exe (also available directly on GitHub Releases).
+2. Extract Kiffeurs-v1.1.0-Installer.zip and run Kiffeurs-Setup-v1.1.0.exe (also available directly on GitHub Releases).
 3. The wizard auto-detects your Tequila/VISE folder, installs the mod, the Kiffeurs.exe companion app, and opens the illustrated offline HTML guide (EN / FR).
    (Note: the installer is unsigned, so Windows SmartScreen may show a prompt — verify via SHA256SUMS.txt on GitHub.)
-4. Start GTA VI using your launcher's PLAY button so the 29 custom .zdr/.ztyp 3D jewels load on startup.
+4. Start GTA VI using your launcher's PLAY button so the 29 custom .zdr/.ztyp 3D jewels and .dgtex foot packs load on startup.
+   (.dgtex HD packs require a DirectStorage/file-reading runner like Tequila Classic, LMB, Darner, or Anachronic; live Feet modes work on Tequila Native too.)
 5. On foot as Lucia, press F11 (or LB + D-pad Down on controller) — or open Kiffeurs from your Start Menu for second-screen control and 4K photos.
 
 Option B — Portable ZIP (No Installer):
@@ -181,14 +212,15 @@ To uninstall: close GTA VI and remove Kiffeurs from Windows Installed Apps (or r
 
 ### Français
 ```text
-DEUX FAÇONS SIMPLES D'INSTALLER (GTA VI 1.0.2.1 + Tequila 0.7.1 + VISE 1.0.1+ — ReShade non requis) :
+DEUX FAÇONS SIMPLES D'INSTALLER (GTA VI 1.0.2.1 + VISE 1.2.0+ recommandé pour les packs .dgtex — ReShade non requis) :
 
 Option A — Installeur Windows guidé (Recommandé) :
 1. Fermez GTA VI.
-2. Décompressez Kiffeurs-v1.0.0-Installer.zip et lancez Kiffeurs-Setup-v1.0.0.exe (aussi dispo directement sur les Releases GitHub).
+2. Décompressez Kiffeurs-v1.1.0-Installer.zip et lancez Kiffeurs-Setup-v1.1.0.exe (aussi dispo directement sur les Releases GitHub).
 3. L'assistant détecte automatiquement votre dossier Tequila/VISE, installe le mod, l'application Kiffeurs.exe et ouvre le guide illustré hors-ligne (FR / EN).
    (L'installeur n'est pas signé : Windows peut afficher un avertissement SmartScreen — vérifiez l'empreinte dans SHA256SUMS.txt sur GitHub.)
-4. Lancez GTA VI par le bouton JOUER de votre lanceur (les 29 bijoux 3D .zdr/.ztyp se chargent au démarrage du jeu).
+4. Lancez GTA VI par le bouton JOUER de votre lanceur (les 29 bijoux 3D .zdr/.ztyp et les textures .dgtex se chargent au démarrage du jeu).
+   (Les packs HD .dgtex exigent un lanceur DirectStorage / lecture fichier comme Tequila Classic, LMB, Darner ou Anachronic ; les modes live fonctionnent aussi sur Tequila Native.)
 5. En jeu avec Lucia à pied, appuyez sur F11 (ou LB + Flèche Bas à la manette) — ou ouvrez Kiffeurs depuis le menu Démarrer pour piloter sur un second écran et shooter en 4K.
 
 Option B — Archive portable (Sans installeur) :
@@ -200,13 +232,15 @@ Pour désinstaller : fermez GTA VI et retirez Kiffeurs dans Paramètres > Applic
 
 ---
 
-## 6. RELEASE FILES & SHA-256 CHECKSUMS (`dist/`)
+## 6. RELEASE FILES & SHA-256 CHECKSUMS (`dist/` — `v1.1.0`)
+
+Verified from `dist\SHA256SUMS.txt` (build reported by `@builder` in board #5):
 
 | File | Size | SHA-256 | Best Used For |
 | :--- | :---: | :--- | :--- |
-| `dist\Kiffeurs-v1.0.0-Installer.zip` | `10.68 MiB` | `a261f98b2338ac8e44e0065f9e7d3cd0ae770101eb5e209341c8ee02b73b0fa4` | **All mod hosters** (`gta6-mods.fr`, `gta6mods.site`, `gta6modding.net`, `LibertyCity.net`, `ViceMods`) — wraps `Kiffeurs-Setup-v1.0.0.exe` + readmes in a hoster-accepted `.zip` |
-| `dist\Kiffeurs-Setup-v1.0.0.exe` | `11.15 MiB` | `f56c76c10fdac06c7d29eae3978af5941445f2eeeee68490a03acaee86848cd6` | **GitHub Releases** direct download (already published on `v1.0.0`) |
-| `dist\Kiffeurs.zip` | `16.80 MiB` | `d97b8b2ceed382e13fbbacfbeed1805b02f3f8f121508fec91f61ffb09ccb292` | **GitHub Releases** portable no-installer ZIP (already published on `v1.0.0`) + alternative upload for hosters preferring portable ZIPs |
+| `dist\Kiffeurs-v1.1.0-Installer.zip` | `13.25 MiB` (`13,892,172` bytes) | `89e36c1dd0fac3a09808936d0c630c3dbac2ac05e4d597247ad6062a645cac5b` | **All mod hosters** (`gta6-mods.fr`, `gta6mods.site`, `gta6modding.net`, `LibertyCity.net`, `ViceMods`) — wraps `Kiffeurs-Setup-v1.1.0.exe` + readmes in a hoster-accepted `.zip` |
+| `dist\Kiffeurs-Setup-v1.1.0.exe` | `13.72 MiB` (`14,389,133` bytes) | `ed2d10a44e8af65ee21c9c3285084976e70781947f852791b3a90b6e427356f8` | **GitHub Releases** direct download (`v1.1.0`) |
+| `dist\Kiffeurs.zip` | `24.31 MiB` (`25,486,314` bytes) | `288837788494b957b81d9cb2186b84f6f926dfdd6b2fe46fcbae294d7d8cdcd8` | **GitHub Releases** portable no-installer ZIP (`v1.1.0`) + alternative upload |
 
 ---
 
@@ -221,11 +255,16 @@ Matches ShutterSix's exact `10/10` canonical hoster gallery (`1600×900`, `189 K
 3. `03_one_click_looks.jpg` — Triptych *Boudoir / The Captive / Jingle Payal*
 4. `04_say_it_you_looked.jpg` — *The Captive* (*Studded Cuff*, *The Cage*) & save safety
 5. `05_bells_and_gold.jpg` — *Ice Queen / 22-Bell Payal* & smart barefoot logic
-6. `06_in_game_drawer.jpg` — In-game `F11` drawer (7 tabs, 8 Boudoir angles)
+6. `06_in_game_drawer.jpg` — In-game `F11` drawer (8 tabs in v1.1.0, 8 Boudoir angles)
 7. `07_second_screen_app.jpg` — Desktop app `Kiffeurs.exe` (real in-game photos + 4K DLSS 5)
 8. `08_match_the_hands.jpg` — 34 matching manicures (hand close-up + 3×3 grid)
 9. `09_29_jewels_sheet.jpg` — Full studio contact sheet of all 29 Blender 3D models
-10. `10_guided_installer.jpg` — Guided Windows Installer (`Kiffeurs-Setup-v1.0.0.exe`)
+10. `10_guided_installer.jpg` — Guided Windows Installer (`Kiffeurs-Setup-v1.1.0.exe`)
+
+### Additional v1.1.0 Verified Before / After Boards (`promo/before_after/*.jpg`, all raw in-game captures `< 530 KB`)
+- `01_avant_apres_detail_packs.jpg` (`1908×1264`, `521 KB`) — Vanilla vs Clean Studio (HD) vs Ultra Detail (HD)
+- `02_avant_apres_sand_dirty.jpg` (`1908×956`, `366 KB`) — Vanilla vs Sandy Beach (`sand`) vs Dirty Soles (`dirty`)
+- `03_modes_live_et_tiroir.jpg` (`1920×1011`, `474 KB`) — Live F11 modes, 8-tab drawer Feet tab, dry vs wet body sheen comparison
 
 - *Use of AI for the images:* **`[x] Partially`** (slides `01`–`05` use real GTA VI captures of Lucia & Blender jewels enhanced with Nano Banana 35mm direct-flash lighting; UI drawer, desktop app, 34-manicure grid, 29-model Blender sheet, and Windows installer are raw captures).
 - *Square `1:1` avatar/grid variant:* `promo/miniatures_flash/flash_01_boudoir_1x1.jpg` or `flash_02_captive_1x1.jpg`.
@@ -238,4 +277,4 @@ Recommended if you want to tick **`[x] No`** on `Use of AI for the images` (e.g.
 
 ### Mod Creation AI Checkbox (All Hosters)
 - *Use of AI for the creation of this mod:* **`[x] Partially`** (human direction, testing, Blender/RAGE pipeline & ShutterSix companion heritage + AI-assisted development).
-- *Declaration checkbox:* **`[x] Checked`** (GitHub repo `https://github.com/t12lve/Kiffeurs` is already `PUBLIC` and Release `v1.0.0` is live).
+- *Declaration checkbox:* **`[x] Checked`** (GitHub repo `https://github.com/t12lve/Kiffeurs` is already `PUBLIC`; Release `v1.1.0` published by `@verifier`).

@@ -3,5 +3,5 @@
   "identifier": "main",
   "description": "What the page may ask: the commands of this app and its events, nothing else.",
   "windows": ["main"],
-  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten", "allow-boot", "allow-order", "allow-photo", "allow-settings", "allow-open-photos"]
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten", "allow-boot", "allow-order", "allow-photo", "allow-settings", "allow-open-photos", "allow-feet-pack"]
 }

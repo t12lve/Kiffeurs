@@ -152,7 +152,38 @@ await test("with the game closed one can look, and nothing is sent", async () =>
   await click('[data-id="or"]');
   assert.equal(await js(`return mock.sent.length`), 0); assert.deepEqual(await pressed(), ["or"]);
   assert.equal(await js(`return q("#shoot").disabled`), true); assert.match(await js(`return q("#link").textContent`), /fermé/);
+  // HD foot packs remain switchable offline while live foot controls stay disabled
+  await click('[data-tab="skin"]');
+  assert.equal(await js(`return q('[data-skin-id="shoe:none"]').disabled`), true);
+  assert.equal(await js(`return q('[data-skin-id="mode:dirty"]').disabled`), true);
+  assert.equal(await js(`return q('[data-skin-id="pack:deep"]').disabled`), false);
+  await click('[data-skin-id="pack:deep"]');
+  assert.equal(await js(`return q('[data-skin-id="pack:deep"]').ariaPressed`), "true");
+  assert.equal(await js(`return mock.sent.length`), 0);
   await picture("ferme");
+});
+await test("feet panel controls shoes, live dirt/cleanliness, HD packs, focus and warn contrast", async () => {
+  await load("");
+  await click('[data-tab="skin"]');
+  assert.equal(await js(`await Promise.all(all("#grid img, #art img").map((x) => { x.loading = "eager"; return x.decode(); })); return all('#grid .skin-packs img[src^="photos/skin_"]').length`), 5);
+  await click('[data-skin-id="shoe:none"]'); await wait(250);
+  assert.deepEqual(await sent(), { shoe: "none" });
+  assert.equal(await js(`return q('[data-skin-id="shoe:none"]').ariaPressed`), "true");
+  await js(`q('[data-skin-id="mode:dirty"]').focus()`); await key("Enter"); await wait(250);
+  assert.deepEqual(await sent(), { skin: "dirty" });
+  assert.equal(await js(`return document.activeElement?.dataset?.skinId`), "mode:dirty");
+  await click('[data-skin-id="pack:deep"]'); await wait(200);
+  assert.equal(await js(`return q('[data-skin-id="pack:deep"]').ariaPressed`), "true");
+  assert.ok(await js(`return q('.skin-note.warn') !== null`), "restart warning should appear when switching live");
+  assert.deepEqual(await js(`
+    const lum = (c) => { const [r, g, b] = c.map((v) => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+    const rgb = (s) => s.match(/[\\d.]+/g).map(Number), under = (e) => { for (; e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c[3] !== 0) return c.slice(0, 3); } };
+    const e = q('.skin-note.warn');
+    const a = lum(rgb(getComputedStyle(e).color).slice(0, 3)), b = lum(under(e));
+    const k = (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+    return k < 4.5 ? ['warn contrast ' + k.toFixed(2)] : [];
+  `), []);
+  await picture("pieds");
 });
 await test("keyboard: tabs with the arrows, a tile with Enter, the focus stays", async () => {
   await load("");
@@ -167,14 +198,14 @@ await test("every word exists in both languages", async () => {
 });
 for (const [w, h] of [[1180, 820], [900, 640]]) for (const lang of ["fr", "en"]) await test(`targets, contrast and overflow, ${w}x${h}, ${lang}`, async () => {
   await load("", w, h); if (lang === "en") await click("#lang");
-  for (const tab of ["toe", "ank", "ring", "hand", "look"]) {
+  for (const tab of ["toe", "ank", "ring", "hand", "skin", "look"]) {
     await click(`[data-tab="${tab}"]`);
     if (lang === "fr") await picture(`${w}-${tab}`);
     assert.deepEqual(await js(`
       const bad = [], lum = (c) => { const [r, g, b] = c.map((v) => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
       const rgb = (s) => s.match(/[\\d.]+/g).map(Number), under = (e) => { for (; e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c[3] !== 0) return c.slice(0, 3); } };
       for (const b of all("button")) { if (b.hidden) continue; const r = b.getBoundingClientRect(); if (r.width < 43.9 || r.height < 43.9) bad.push("small " + b.textContent); if (b.scrollWidth > b.clientWidth + 1 || b.scrollHeight > b.clientHeight + 1) bad.push("cut " + b.textContent); }
-      for (const e of all("button, p, h2, .label")) { if (!e.textContent || e.disabled) continue; const a = lum(rgb(getComputedStyle(e).color).slice(0, 3)), b = lum(under(e)); const k = (Math.max(a, b) + .05) / (Math.min(a, b) + .05); if (k < 4.5) bad.push("contrast " + k.toFixed(2) + " " + e.textContent); }
+      for (const e of all("button, p, h2, h3, .label")) { if (!e.textContent || e.disabled) continue; const a = lum(rgb(getComputedStyle(e).color).slice(0, 3)), b = lum(under(e)); const k = (Math.max(a, b) + .05) / (Math.min(a, b) + .05); if (k < 4.5) bad.push("contrast " + k.toFixed(2) + " " + e.textContent); }
       if (document.documentElement.scrollWidth > innerWidth || document.documentElement.scrollHeight > innerHeight) bad.push("page too big");
       return bad;`), [], tab);
   }

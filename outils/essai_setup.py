@@ -16,7 +16,7 @@ def retire():
     while (connu() or CHEZ.exists()) and c == 0 and time.time() < fin: time.sleep(.2)
     time.sleep(.5); return c
 def meme(a, b):
-    c = filecmp.dircmp(a, b); return c.left_only in ([], ["tests"]) and not (c.right_only or c.diff_files) and all(meme(a / s, b / s) for s in c.common_dirs)
+    c = filecmp.dircmp(a, b); return set(c.left_only) <= {"tests", "textures"} and not (c.right_only or c.diff_files) and all(meme(a / s, b / s) for s in c.common_dirs)
 M = R / "mod/kiffeurs"; P = [F / "packages/kiffeurs", F / "native/packages/kiffeurs"]; D = [F / "scripts/.data/kiffeurs.json", F / "native/scripts/.data/kiffeurs.json"]
 def dit(quoi): print("ok ", quoi, flush=True)
 jeu = None

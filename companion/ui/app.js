@@ -3,12 +3,14 @@ import W from "./words.js";
 import C from "./data/catalogue.js";
 
 const $ = (id) => document.getElementById(id);
-const SLOTS = { toe: C.vernis, ank: C.bijoux, ring: C.bagues, hand: C.mains }, TABS = ["toe", "ank", "ring", "hand", "look"];
+const SLOTS = { toe: C.vernis, ank: C.bijoux, ring: C.bagues, hand: C.mains }, TABS = ["toe", "ank", "ring", "hand", "skin", "look"];
+const SKIN_MODES = ["own", "clean", "glow", "damp", "dust", "dirty", "filthy"];
+const FEET_PACKS = ["stock", "clean", "deep", "sand", "dirty"];
 const VIEWS = ["off", "close", "top", "left", "right", "floor", "back", "hand", "fingers"], ZOOMS = [10, 15, 20];
 const OWN = { toe: "own", ank: "own", ring: "own", hand: "own", shoe: "own" };
 let door, set, link = { live: false, installed: true }, tab = "toe", hover = null;
-let want = { ...OWN }, sending = 0; // what the player asked for, until the game has read it
-let told = null, busy = false;
+let want = { ...OWN }, wantSkin = "own", sending = 0; // what the player asked for, until the game has read it
+let told = null, busy = false, packRestart = false, hoverInfo = null;
 
 const w = (key) => W[key][set.lang === "en" ? 1 : 0];
 const name = (item) => item[set.lang], say = (item) => item["mot_" + set.lang] ?? item["say_" + set.lang];
@@ -21,7 +23,7 @@ async function order(fields) {
   if (!link.live) return;
   sending++; told = null;
   try { await door.call("order", { fields }); }
-  catch { told = w("order_no"); want = { ...OWN, ...link.state?.want }; }
+  catch { told = w("order_no"); want = { ...OWN, ...link.state?.want }; wantSkin = link.state?.skin ?? "own"; }
   sending--;
   draw();
 }
@@ -29,6 +31,22 @@ function pick(change) {
   want = { ...want, ...change };
   if (change.ring && change.ring !== "own") want.shoe = "none"; // the rings only fit bare feet: the mod does the same
   order(change); draw();
+}
+function pickSkin(mode) {
+  wantSkin = mode;
+  order({ skin: mode }); draw();
+}
+async function pickPack(preset) {
+  told = null;
+  try {
+    const res = await door.call("feet_pack", { preset });
+    if (res?.feet) link = { ...link, feet: res.feet };
+    if (res?.restart_needed) packRestart = true;
+    told = w(res?.restart_needed ? "pack_restart" : "pack_ready");
+  } catch {
+    told = w("pack_err");
+  }
+  draw();
 }
 
 // the pictures: photos taken in the game by essai/photos.py ----------------------------------------------------------
@@ -59,7 +77,59 @@ function entries() {
 const wears = (look) => Object.keys(look).length > 0 && Object.entries(look).every(([slot, id]) => want[slot] === id);
 
 let key = "", list = [], shown = "";
+function drawSkinPanel() {
+  const feet = link.feet ?? { installed: "stock", vise_textures: true, available: FEET_PACKS, engines: 1 };
+  const avail = new Set(feet.available ?? FEET_PACKS);
+  const engines = feet.engines ?? 1;
+  const now = JSON.stringify(["skin", set.lang, link.live, want.shoe, wantSkin, feet.installed, feet.vise_textures, engines, packRestart, [...avail]]);
+  if (now === key) return;
+  key = now;
+  const g = $("grid");
+  const held = document.activeElement?.dataset?.skinId;
+  g.className = "skin-panel";
+  const bindHover = (elNode, skinId, info) => {
+    elNode.dataset.skinId = skinId;
+    elNode.onpointerenter = elNode.onfocus = () => { hoverInfo = info; stage(); };
+    elNode.onpointerleave = elNode.onblur = () => { if (hoverInfo === info) { hoverInfo = null; stage(); } };
+    return elNode;
+  };
+  const shoeRow = el("div", { className: "skin-row" },
+    bindHover(button(w("barefoot"), () => pick({ shoe: "none" }), want.shoe === "none"), "shoe:none", { name: w("barefoot"), say: w("barefoot_say"), photo: "skin_" + (feet.installed || "clean") }),
+    bindHover(button(w("shoes_on"), () => pick({ shoe: "own" }), want.shoe !== "none"), "shoe:own", { name: w("shoes_on"), say: w("shoes_on_say"), photo: "toe_own" }),
+  );
+  for (const b of shoeRow.children) b.disabled = !link.live;
+
+  const liveRow = el("div", { className: "skin-row" },
+    ...SKIN_MODES.map((m) => {
+      const b = button(w("skin_" + m), () => pickSkin(m), wantSkin === m);
+      b.disabled = !link.live;
+      const preview = m === "dirty" || m === "filthy" ? "skin_dirty" : m === "dust" ? "skin_sand" : "skin_" + (feet.installed || "clean");
+      return bindHover(b, "mode:" + m, { name: w("skin_" + m), say: w("skin_" + m + "_say"), photo: preview });
+    }),
+  );
+
+  const noEngine = engines === 0;
+  const noteKey = noEngine ? "pack_no_game" : !feet.vise_textures ? "pack_no_plugin" : packRestart ? "pack_restart" : "pack_ready";
+  const note = el("p", { className: "skin-note" + (noEngine || !feet.vise_textures || packRestart ? " warn" : ""), textContent: w(noteKey) });
+  const packGrid = el("div", { className: "skin-packs" },
+    ...FEET_PACKS.map((p) => {
+      const b = el("button", { className: "tile", onclick: () => pickPack(p) }, album(["skin_" + p]), el("span", { textContent: w("pack_" + p) }));
+      b.ariaPressed = String((feet.installed || "stock") === p);
+      b.disabled = noEngine || !avail.has(p);
+      return bindHover(b, "pack:" + p, { name: w("pack_" + p), say: w("pack_" + p + "_say"), photo: "skin_" + p });
+    }),
+  );
+
+  g.replaceChildren(
+    el("div", { className: "skin-sec" }, el("h3", { textContent: w("skin_sec_shoes") }), shoeRow),
+    el("div", { className: "skin-sec" }, el("h3", { textContent: w("skin_sec_live") }), liveRow),
+    el("div", { className: "skin-sec" }, el("h3", { textContent: w("skin_sec_hd") }), note, packGrid),
+  );
+  if (held) g.querySelector(`[data-skin-id="${held}"]`)?.focus();
+}
+
 function grid() {
+  if (tab === "skin") { list = []; drawSkinPanel(); return; }
   list = entries();
   const now = JSON.stringify([tab, set.lang, link.loves, link.looks, link.live]);
   if (now !== key) { // the tiles stay the same elements, so that the keyboard keeps its place
@@ -79,6 +149,13 @@ function grid() {
 }
 
 function stage() {
+  if (tab === "skin") {
+    const activePack = link.feet?.installed || "clean";
+    const info = hoverInfo ?? { name: w("pack_" + activePack), say: w("pack_" + activePack + "_say"), photo: "skin_" + activePack };
+    $("name").textContent = info.name; $("line").textContent = info.say; $("art").ariaLabel = info.name;
+    if (info.photo !== shown) { shown = info.photo; $("art").replaceChildren(...album([info.photo]).children); }
+    return;
+  }
   const at = list.find((e) => e.id === hover) ?? list.find((e) => wears(e.look) && e.id !== "own");
   $("name").textContent = at?.name ?? w("hello"); $("line").textContent = at?.say ?? w("hello_say");
   $("art").ariaLabel = at?.name ?? w("hello");
@@ -97,7 +174,7 @@ function draw() {
   [...$("tabs").children].forEach((b) => { b.textContent = w(b.dataset.tab); b.ariaSelected = String(b.dataset.tab === tab); b.tabIndex = b.dataset.tab === tab ? 0 : -1; });
   grid(); stage();
   fill("acts", [button(w("surprise"), surprise), button(w("barefoot"), () => pick({ shoe: want.shoe === "none" ? "own" : "none", }), want.shoe === "none"),
-    s.toes === false ? null : button(w("tap"), () => order({ act: "wiggle" }), s.wiggle === true), button(w("restore"), () => { want = { ...OWN }; order({ act: "restore" }); })]);
+    s.toes === false ? null : button(w("tap"), () => order({ act: "wiggle" }), s.wiggle === true), button(w("restore"), () => { want = { ...OWN }; wantSkin = "own"; order({ act: "restore" }); })]);
   $("l_view").textContent = w("view"); $("l_photo").textContent = w("photo");
   fill("views", VIEWS.map((v) => button(w(v === "hand" ? "v_hand" : v), () => order({ view: v }), live && (s.view || "off") === v)));
   const nr = button(w("nr"), () => { set.nr = !set.nr; keep(); draw(); }, live && set.nr && link.studio?.nr === true); nr.title = link.studio?.nr ? "" : w("nr_no");
@@ -128,17 +205,22 @@ async function shoot() {
 
 // what the game says, unless an order is still on its way
 function hear(news) {
+  const wasLive = link.live;
   link = news;
+  if (!link.live && wasLive) packRestart = false;
   const s = link.state;
-  if (link.live && s?.want && !sending) want = { ...OWN, ...s.want };
+  if (link.live && s?.want && !sending) {
+    want = { ...OWN, ...s.want };
+    if (typeof s.skin === "string") wantSkin = s.skin;
+  }
   draw();
 }
 
 door = await connect();
 const start = await door.call("boot");
 set = start.settings; if (set.lang !== "en") set.lang = "fr";
-$("tabs").append(...TABS.map((t) => { const b = button("", () => { tab = t; hover = null; draw(); }); b.role = "tab"; b.dataset.tab = t; return b; }));
-$("tabs").onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; tab = TABS[(TABS.indexOf(tab) + d + TABS.length) % TABS.length]; draw(); $("tabs").children[TABS.indexOf(tab)].focus(); };
+$("tabs").append(...TABS.map((t) => { const b = button("", () => { tab = t; hover = null; hoverInfo = null; draw(); }); b.role = "tab"; b.dataset.tab = t; return b; }));
+$("tabs").onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; tab = TABS[(TABS.indexOf(tab) + d + TABS.length) % TABS.length]; hover = null; hoverInfo = null; draw(); $("tabs").children[TABS.indexOf(tab)].focus(); };
 $("lang").onclick = () => { set.lang = set.lang === "fr" ? "en" : "fr"; told = null; keep(); draw(); };
 $("top").onclick = () => { set.on_top = !set.on_top; keep(); draw(); };
 $("shoot").onclick = shoot;
