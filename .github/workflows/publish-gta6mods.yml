@@ -3,6 +3,12 @@ name: Publish to GTA 6 Mods
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish (defaults to latest)"
+        required: false
+        type: string
 
 permissions:
   id-token: write
@@ -10,7 +16,7 @@ permissions:
 
 jobs:
   publish:
-    if: github.repository == 't12lve/Kiffeurs' && !github.event.release.prerelease
+    if: github.repository == 't12lve/Kiffeurs' && (github.event_name == 'workflow_dispatch' || !github.event.release.prerelease)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,9 +24,13 @@ jobs:
       - name: Download Installer zip from release
         env:
           GH_TOKEN: ${{ github.token }}
+          TARGET_TAG: ${{ inputs.tag || github.event.release.tag_name }}
         run: |
           mkdir -p dist
-          gh release download "${{ github.event.release.tag_name }}" \
+          if [ -z "$TARGET_TAG" ]; then
+            TARGET_TAG="$(gh release view --json tagName -q .tagName)"
+          fi
+          gh release download "$TARGET_TAG" \
             -p "Kiffeurs-*-Installer.zip" \
             -D dist
 
