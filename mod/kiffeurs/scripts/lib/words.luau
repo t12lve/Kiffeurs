@@ -2,7 +2,7 @@
 -- Everything the player reads, in French and English.
 local Words = { lang = "fr" }
 local W = {
-    tab_toe = { "Orteils", "Toes" }, tab_ank = { "Cheville", "Ankle" }, tab_ring = { "Bagues", "Rings" }, tab_hand = { "Mains", "Hands" },
+    tab_toe = { "Vernis", "Polish" }, tab_nail = { "Ongles", "Nails" }, tab_ank = { "Cheville", "Ankle" }, tab_ring = { "Bagues", "Rings" }, tab_hand = { "Mains", "Hands" },
     tab_skin = { "Pieds", "Feet" }, tab_look = { "Looks", "Looks" }, tab_room = { "Boudoir", "Boudoir" }, tab_set = { "Réglages", "Settings" },
     skin_own = { "Peau naturelle", "Natural skin" }, say_skin_own = { "Le jeu décide. Rien n'est forcé.", "The game decides. Nothing forced." },
     skin_clean = { "Pieds propres", "Clean feet" }, say_skin_clean = { "Lavés à l'instant. Frais et nets.", "Freshly washed. Clean and soft." },
@@ -28,6 +28,7 @@ local W = {
     car = { "Pas en voiture. Laissez-la descendre.", "Not in the car. Let her step out." },
     absent = { "Lucia n'est pas encore là.", "Lucia isn't here yet." },
     monitor = { "Le bracelet du tribunal reste. Le reste est à vous.", "The court's monitor stays. The rest is yours." },
+    nail_paused = { "Ongles 3D en pause (chaussures fermées).", "3D nails paused (closed shoes)." },
     missing = { "Cette pièce n'est pas disponible ici.", "That piece isn't available here." },
     slow = { "Le jeu n'a pas chargé la pièce. Réessayez.", "The game didn't load the piece. Try again." },
     refused = { "Le jeu a refusé. Rien n'a changé.", "The game refused. Nothing changed." },

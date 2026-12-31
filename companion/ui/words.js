@@ -1,6 +1,10 @@
 // Everything the player reads, [French, English]. The names of the pieces are in data/catalogue.js.
 export default {
-  toe: ["Orteils", "Toes"], ank: ["Cheville", "Ankle"], ring: ["Bagues", "Rings"], hand: ["Mains", "Hands"], skin: ["Pieds", "Feet"], look: ["Looks", "Looks"],
+  toe: ["Vernis", "Polish"], nail: ["Ongles 3D", "3D Nails"], ank: ["Cheville", "Ankle"], ring: ["Bagues", "Rings"], hand: ["Mains", "Hands"], skin: ["Pieds", "Feet"], look: ["Looks", "Looks"],
+  nail_none: ["Ongles naturels", "Natural nails"], nail_none_say: ["Ses ongles d'origine, sans extension 3D.", "Her original nails, no 3D extension."],
+  nail_paused: ["Ongles 3D en pause (chaussures fermées).", "3D nails paused (closed shoes)."],
+  nail_paused_say: ["Retirez ses chaussures fermées pour afficher les ongles longs 3D.", "Take her closed shoes off to display 3D long toenails."],
+  nail_opentoe: ["Pieds nus & chaussures ouvertes — pause auto si fermées.", "Barefoot & open-toe — auto-pauses on closed shoes."],
   skin_sec_shoes: ["Chaussures (en direct)", "Shoes (live)"],
   skin_sec_live: ["Propreté & saleté (en direct)", "Cleanliness & dirt (live)"],
   skin_sec_hd: ["Détail HD des pieds (.dgtex)", "HD foot detail (.dgtex)"],

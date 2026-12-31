@@ -2,7 +2,7 @@
   "schema": "vise.mod.v1",
   "id": "kiffeurs",
   "name": "Kiffeurs",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "entry": "scripts/main.luau",
   "load_order": 50
 }

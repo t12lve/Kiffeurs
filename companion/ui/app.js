@@ -3,11 +3,11 @@ import W from "./words.js";
 import C from "./data/catalogue.js";
 
 const $ = (id) => document.getElementById(id);
-const SLOTS = { toe: C.vernis, ank: C.bijoux, ring: C.bagues, hand: C.mains }, TABS = ["toe", "ank", "ring", "hand", "skin", "look"];
+const SLOTS = { toe: C.vernis, nail: C.ongles ?? [], ank: C.bijoux, ring: C.bagues, hand: C.mains }, TABS = ["toe", "nail", "ank", "ring", "hand", "skin", "look"];
 const SKIN_MODES = ["own", "clean", "glow", "damp", "dust", "dirty", "filthy"];
 const FEET_PACKS = ["stock", "clean", "deep", "sand", "dirty"];
 const VIEWS = ["off", "close", "top", "left", "right", "floor", "back", "hand", "fingers"], ZOOMS = [10, 15, 20];
-const OWN = { toe: "own", ank: "own", ring: "own", hand: "own", shoe: "own" };
+const OWN = { toe: "own", nail: "own", ank: "own", ring: "own", hand: "own", shoe: "own" };
 let door, set, link = { live: false, installed: true }, tab = "toe", hover = null;
 let want = { ...OWN }, wantSkin = "own", sending = 0; // what the player asked for, until the game has read it
 let told = null, busy = false, packRestart = false, hoverInfo = null;
@@ -51,8 +51,8 @@ async function pickPack(preset) {
 
 // the pictures: photos taken in the game by essai/photos.py ----------------------------------------------------------
 // what shows a look: its own photo if it is one of ours, else one photo for each piece she wears
-const same = (a, b) => ["toe", "ank", "ring", "hand"].every((s) => (a[s] ?? "own") === (b[s] ?? "own"));
-const full = (l) => ({ toe: l.toe ?? "own", ank: l.ank ?? "own", ring: !l.ring || l.ring === "none" ? "own" : l.ring, hand: l.hand ?? "own" });
+const same = (a, b) => ["toe", "nail", "ank", "ring", "hand"].every((s) => (a[s] ?? "own") === (b[s] ?? "own"));
+const full = (l) => ({ toe: l.toe ?? "own", nail: l.nail ?? "own", ank: l.ank ?? "own", ring: !l.ring || l.ring === "none" ? "own" : l.ring, hand: l.hand ?? "own" });
 function shots(look) {
   const ours = C.looks.find((l) => same(full(l), look));
   if (ours) return ["look_" + ours.id];
@@ -64,7 +64,7 @@ const album = (names) => el("span", { className: "album" }, ...names.map((n) => 
 // the page ----------------------------------------------------------------------------------------------------------
 function entries() {
   if (tab !== "look") {
-    const special = [tab === "ring" ? ["own", "bare"] : ["own", "own"], ...(tab === "ank" ? [["none", "none"]] : [])];
+    const special = [tab === "ring" ? ["own", "bare"] : tab === "nail" ? ["own", "nail_none"] : ["own", "own"], ...(tab === "ank" ? [["none", "none"]] : [])];
     const loved = (i) => link.loves?.[tab + ":" + i.id] === true, list = SLOTS[tab];
     return [...special.map(([id, key]) => ({ id, name: w(key), say: w(key + "_say"), look: { [tab]: id }, face: album([tab + "_own"]) })),
       ...[...list.filter(loved), ...list.filter((i) => !loved(i))].map((i) => ({ id: i.id, name: name(i), say: say(i), look: { [tab]: i.id }, face: album([tab + "_" + i.id]), love: loved(i) }))];
@@ -172,6 +172,10 @@ function draw() {
   $("link").className = !live ? "" : s.state === "working" ? "work" : "live";
   $("lang").textContent = w("other"); $("top").textContent = w("on_top"); $("top").ariaPressed = String(set.on_top);
   [...$("tabs").children].forEach((b) => { b.textContent = w(b.dataset.tab); b.ariaSelected = String(b.dataset.tab === tab); b.tabIndex = b.dataset.tab === tab ? 0 : -1; });
+  const nailPaused = live && (s.nails_paused === true || s.shoe_kind === "closed");
+  $("nail_note").hidden = tab !== "nail";
+  $("nail_note").className = "skin-note" + (nailPaused ? " warn" : "");
+  $("nail_note").textContent = tab === "nail" ? w(nailPaused ? "nail_paused" : "nail_opentoe") : "";
   grid(); stage();
   fill("acts", [button(w("surprise"), surprise), button(w("barefoot"), () => pick({ shoe: want.shoe === "none" ? "own" : "none", }), want.shoe === "none"),
     s.toes === false ? null : button(w("tap"), () => order({ act: "wiggle" }), s.wiggle === true), button(w("restore"), () => { want = { ...OWN }; wantSkin = "own"; order({ act: "restore" }); })]);
@@ -193,7 +197,7 @@ function fill(id, kids) {
 
 function surprise() {
   const any = (l) => l[Math.floor(Math.random() * l.length)].id;
-  pick({ toe: any(C.vernis), ank: any(C.bijoux), ring: any(C.bagues), hand: any(C.mains) });
+  pick({ toe: any(C.vernis), ...(C.ongles?.length ? { nail: any(C.ongles) } : {}), ank: any(C.bijoux), ring: any(C.bagues), hand: any(C.mains) });
 }
 const keep = () => door.call("settings", { set }).catch(() => {});
 async function shoot() {

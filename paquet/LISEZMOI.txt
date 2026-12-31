@@ -1,10 +1,11 @@
-﻿KIFFEURS v1.1.0
-Vernis, bijoux et pieds nus pour Lucia. GTA VI, solo hors ligne.
+﻿KIFFEURS v1.2.0
+Vernis, ongles 3D, bijoux et pieds nus pour Lucia. GTA VI, solo hors ligne.
 
-NOUVEAUTÉS v1.1.0
-- Nouvel onglet « Pieds » (8 rubriques au total) dans le tiroir F11 et dans Kiffeurs.exe.
-- 4 packs de textures HD .dgtex (Studio Propre, Ultra Détail, Plage Sablée, Pieds Sales) + retour au jeu d'origine via vise-textures.asi (VISE 1.2.0+ recommandé), sur les lanceurs compatibles DirectStorage/Classic (Tequila Classic, LMB, Darner, Anachronic).
-- Les réglages instantanés de l'onglet Pieds (pieds nus, pieds propres, peau satinée, pieds humides) fonctionnent sur tous les lanceurs, y compris Tequila Native.
+NOUVEAUTÉS v1.2.0
+- Nouvel onglet « Ongles 3D » (9 rubriques au total dans le tiroir O, 7 dans Kiffeurs.exe) : 12 styles d'ongles longs 3D (Carrés & Arrondis, French, Perles, Fleurs, Cristaux, Gel brillant) avec reflets vernis miroir.
+- Reflets miroir RT/SSR (.dgtex) sur tous les ongles de mains et d'orteils d'origine (via vise-textures.asi sur lanceurs DirectStorage/Classic).
+- Compatibilité chaussures ouvertes & pause auto sur chaussures fermées : les ongles 3D restent affichés pieds nus et avec les chaussures ouvertes/peep-toe vérifiées, et se mettent en pause uniquement sur chaussures fermées (zéro clipping).
+- 3 nouveaux looks signatures (16 looks au total) et renommage de l'onglet Orteils en « Vernis ».
 
 INSTALLER
 1. Fermez le jeu.
@@ -14,7 +15,7 @@ INSTALLER
 Le guide complet, avec des photos : guide\GUIDE.fr.html
 
 DANS LE JEU
-F11      ouvrir ou fermer le tiroir (touche à changer dans Réglages)
+O        ouvrir ou fermer le tiroir (touche à changer dans Réglages)
 Flèches  se déplacer          Entrée  choisir
 Q et E   changer de rubrique  Espace  changer d'angle
 F        coup de cœur         Retour  fermer

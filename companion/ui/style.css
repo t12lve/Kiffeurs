@@ -40,6 +40,8 @@ main { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 24px; pa
 .skin-row { display: flex; flex-wrap: wrap; gap: var(--gap); }
 .skin-note { font-size: 13px; color: var(--ink2); }
 .skin-note.warn { color: #ff7096; font-weight: 600; }
+#nail_note { padding: 0 3px 8px; }
+#nail_note[hidden] { display: none; }
 .skin-packs { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: var(--gap); }
 .tile { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 0 0 8px; overflow: hidden; font-size: 13px; line-height: 1.2; color: var(--ink2); }
 .tile[aria-pressed="true"], .tile:hover { color: var(--ink); }

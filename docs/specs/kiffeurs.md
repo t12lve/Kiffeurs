@@ -49,7 +49,7 @@ Le ton est joueur et sensuel. Il assume le goût des pieds. Il reste suggestif, 
 - Build 1.0.2.1, VISE 1.0.1 ou plus récent (paquets, ABI 1.1).
 - Les vernis, manucures et chaînes d'origine existent déjà dans le jeu. Le mod les emprunte aux tenues d'autres modèles.
 - Les 29 bijoux sont des objets ajoutés. Leur matière vient d'un objet du jeu, lu avec l'accord de l'utilisateur.
-- Touche d'ouverture : `F11`, modifiable (F5 à F10 sont pris par Tequila). Manette : `LB` + flèche bas.
+- Touche d'ouverture : `O`, modifiable (`NUM1`, `NUM3`, `SUBTRACT` ; zéro conflit avec les touches fonction de Tequila/VISE/ReShade/mods). Manette : `LB` + flèche bas.
 
 ## Risques
 

@@ -226,6 +226,122 @@ export default {
    ]
   }
  ],
+ "ongles": [
+  {
+   "id": "french_carre",
+   "modele": "kiffeurs_ongle_french_carre",
+   "couleur": "#E8B8AE",
+   "couleur2": "#F7F5F2",
+   "fr": "French Carrée",
+   "en": "White French Square",
+   "mot_fr": "Carré net, sourire blanc. Incontournable.",
+   "mot_en": "Crisp square, white tip. Unmistakable."
+  },
+  {
+   "id": "french_ciel",
+   "modele": "kiffeurs_ongle_french_ciel",
+   "couleur": "#E5B7B0",
+   "couleur2": "#8CC4EA",
+   "fr": "French Bleu Ciel",
+   "en": "Baby Blue French",
+   "mot_fr": "Un trait de ciel au bout des pieds.",
+   "mot_en": "A touch of sky at her fingertips — lower."
+  },
+  {
+   "id": "french_royal",
+   "modele": "kiffeurs_ongle_french_royal",
+   "couleur": "#E5B5AE",
+   "couleur2": "#1D4ED8",
+   "fr": "French Bleu Roi",
+   "en": "Royal Blue Crystal",
+   "mot_fr": "Bleu profond et éclats de cristal.",
+   "mot_en": "Deep royal blue with crystal sparkle."
+  },
+  {
+   "id": "fleur_perle",
+   "modele": "kiffeurs_ongle_fleur_perle",
+   "couleur": "#EEC0C6",
+   "couleur2": "#F6F1EA",
+   "fr": "Rose Perlé & Fleur",
+   "en": "Pearl Blossom Square",
+   "mot_fr": "Une fleur en relief, une perle posée là.",
+   "mot_en": "A sculpted blossom and a pearl, right there."
+  },
+  {
+   "id": "bordeaux_carre",
+   "modele": "kiffeurs_ongle_bordeaux_carre",
+   "couleur": "#6E0E22",
+   "fr": "Bordeaux Verni",
+   "en": "Glossy Wine Square",
+   "mot_fr": "Sombre, laqué, prêt pour le soir.",
+   "mot_en": "Dark, lacquered, made for the evening."
+  },
+  {
+   "id": "corail_fleur",
+   "modele": "kiffeurs_ongle_corail_fleur",
+   "couleur": "#EB6A5B",
+   "couleur2": "#FFF6EE",
+   "fr": "Corail Fleuri",
+   "en": "Coral Floral Square",
+   "mot_fr": "Chaud comme Vice Beach, fleuri de près.",
+   "mot_en": "Warm as Vice Beach, floral up close."
+  },
+  {
+   "id": "noir_carre",
+   "modele": "kiffeurs_ongle_noir_carre",
+   "couleur": "#141418",
+   "fr": "Noir Carré",
+   "en": "Glossy Black Square",
+   "mot_fr": "Miroir noir, coupe droite. Sans appel.",
+   "mot_en": "Black mirror, straight edge. Final."
+  },
+  {
+   "id": "nu_carre",
+   "modele": "kiffeurs_ongle_nu_carre",
+   "couleur": "#E3B8A8",
+   "fr": "Nude Carré",
+   "en": "Sheer Nude Square",
+   "mot_fr": "Juste la longueur, l'air de rien.",
+   "mot_en": "Just the length, effortlessly bare."
+  },
+  {
+   "id": "rubis_arrondi",
+   "modele": "kiffeurs_ongle_rubis_arrondi",
+   "couleur": "#9E0F24",
+   "fr": "Rubis Arrondi",
+   "en": "Ruby Gloss Rounded",
+   "mot_fr": "Courbe douce, rouge bijou.",
+   "mot_en": "Soft curve, jewel-like red."
+  },
+  {
+   "id": "french_arrondi",
+   "modele": "kiffeurs_ongle_french_arrondi",
+   "couleur": "#E8B8AE",
+   "couleur2": "#F7F5F2",
+   "fr": "French Arrondie",
+   "en": "French Rounded",
+   "mot_fr": "La French en amande douce.",
+   "mot_en": "Classic French, softly rounded."
+  },
+  {
+   "id": "rose_arrondi",
+   "modele": "kiffeurs_ongle_rose_arrondi",
+   "couleur": "#E8A6BA",
+   "fr": "Rose Doux Arrondi",
+   "en": "Soft Pink Rounded",
+   "mot_fr": "Tendre, brillant, impossible à ignorer.",
+   "mot_en": "Soft, glossy, impossible to ignore."
+  },
+  {
+   "id": "blanc_arrondi",
+   "modele": "kiffeurs_ongle_blanc_arrondi",
+   "couleur": "#F3EFEA",
+   "fr": "Blanc Perle Arrondi",
+   "en": "Pearl White Rounded",
+   "mot_fr": "Nacre pure, du talon jusqu'au bout.",
+   "mot_en": "Pure pearl, all the way to the tip."
+  }
+ ],
  "bijoux": [
   {
    "id": "maille",
@@ -1286,6 +1402,42 @@ export default {
    "ank": "payal",
    "hand": "lait",
    "ring": "grelots"
+  },
+  {
+   "id": "diva_french",
+   "fr": "French Diva",
+   "en": "French Diva",
+   "say_fr": "Longue French carrée, fil d'or et solitaire.",
+   "say_en": "Long square French, gold thread and solitaire.",
+   "toe": "nu",
+   "nail": "french_carre",
+   "ank": "chaine_fine",
+   "hand": "lait",
+   "ring": "solitaire"
+  },
+  {
+   "id": "nuit_royale",
+   "fr": "Nuit Royale",
+   "en": "Royal Night",
+   "say_fr": "Bleu roi, cristal, couronne et cœur à la cheville.",
+   "say_en": "Royal blue, crystal, crown and heart at the ankle.",
+   "toe": "minuit",
+   "nail": "french_royal",
+   "ank": "chaine_coeur",
+   "hand": "crepuscule",
+   "ring": "couronne"
+  },
+  {
+   "id": "perle_boudoir",
+   "fr": "Perle & Fleur",
+   "en": "Pearl Blossom",
+   "say_fr": "Fleurs en relief, rang de perles et bague fleur.",
+   "say_en": "Sculpted blossoms, pearl anklet and blossom ring.",
+   "toe": "timide",
+   "nail": "fleur_perle",
+   "ank": "rang_perles",
+   "hand": "coeurs",
+   "ring": "fleur"
   }
  ]
 };

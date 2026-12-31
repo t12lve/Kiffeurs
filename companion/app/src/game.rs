@@ -241,7 +241,7 @@ fn copy_preset_dir(src: &Path, dst: &Path) -> Result<(), String> {
 }
 
 /// Keeps `<engine>/scripts/.data/kiffeurs.json`'s `skin.pack` in sync when switching packs offline,
-/// so the in-game F11 drawer always displays the true installed `.dgtex` pack on next launch.
+/// so the in-game O drawer always displays the true installed `.dgtex` pack on next launch.
 fn sync_storage_pack(engine: &Path, preset: &str) {
     let path = engine.join(r"scripts\.data\kiffeurs.json");
     let mut root = if path.is_file() {
@@ -375,7 +375,7 @@ impl Game {
 
 /// `{"menu_id":"kiffeurs","k":"seq=12;toe=or;view=close"}`: known names, and plain words only.
 pub fn letter(seq: u64, fields: &Map<String, Value>) -> Result<String, String> {
-    const NAMES: [&str; 10] = ["toe", "ank", "ring", "hand", "shoe", "skin", "pack", "view", "zoom", "act"];
+    const NAMES: [&str; 11] = ["toe", "nail", "ank", "ring", "hand", "shoe", "skin", "pack", "view", "zoom", "act"];
     let mut k = format!("seq={seq}");
     for (name, value) in fields {
         let word = value.as_str().filter(|w| !w.is_empty() && w.len() <= 40 && w.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_'));
@@ -418,8 +418,8 @@ mod tests {
     #[test]
     fn a_letter_holds_only_plain_words() {
         let fields = |v: Value| v.as_object().unwrap().clone();
-        let good = letter(7, &fields(json!({ "toe": "or", "skin": "clean", "pack": "deep", "view": "close" }))).unwrap();
-        assert_eq!(serde_json::from_str::<Value>(&good).unwrap(), json!({ "menu_id": "kiffeurs", "k": "seq=7;pack=deep;skin=clean;toe=or;view=close" }));
+        let good = letter(7, &fields(json!({ "toe": "or", "nail": "carre_rouge", "skin": "clean", "pack": "deep", "view": "close" }))).unwrap();
+        assert_eq!(serde_json::from_str::<Value>(&good).unwrap(), json!({ "menu_id": "kiffeurs", "k": "seq=7;nail=carre_rouge;pack=deep;skin=clean;toe=or;view=close" }));
         for bad in [json!({ "toe": "or;act=restore" }), json!({ "skin": "../etc" }), json!({ "toe": "" }), json!({ "save": "x" }), json!({ "toe": 3 })] {
             assert!(letter(7, &fields(bad)).is_err());
         }

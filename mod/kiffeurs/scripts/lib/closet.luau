@@ -25,10 +25,15 @@ for _, slot in Dress.SLOTS do
     if id ~= "none" and not Catalog.find(slot, id) then Closet.want[slot] = "own" end
     if type(ever[slot]) ~= "table" then ever[slot] = {} end
 end
--- toe rings are not a piece of her outfit: rings.luau puts them on, and "own" means no ring
+-- toe rings and 3D nails are not outfit pieces: rings.luau / nails.luau attach them, and "own" means none
 if not Catalog.find("ring", Closet.want.ring) then Closet.want.ring = "own" end
+if not Catalog.find("nail", Closet.want.nail) then Closet.want.nail = "own" end
 Closet.worn.ring = "own"
+Closet.worn.nail = "own"
 Closet.bare = false -- barefoot now: the rings only fit then
+Closet.shoe_kind = "bare" -- "bare" | "open" | "peep" | "closed"
+Closet.shoe_profile = Dress.shoe_profile("")
+Closet.nails_paused = false -- true when 3D nails are chosen but closed shoes are worn
 Closet.ankle = false -- nothing of her outfit is on her ankles now: there is room for a chain of ours
 local chain = nil -- the chain that rings.luau holds on her ankle
 
@@ -49,6 +54,13 @@ local function ours(slot, pieces) return pieces == put[slot] or (pieces ~= "" an
 local function learn(worn)
     local changed = false
     Closet.bare, Closet.ankle = worn.shoe == "", worn.ank == ""
+    local kind = Dress.shoe_kind(worn.shoe)
+    local prof = Dress.shoe_profile(worn.shoe)
+    local paused = Closet.want.nail ~= "own" and kind == "closed"
+    if Closet.shoe_kind ~= kind or Closet.shoe_profile ~= prof or Closet.nails_paused ~= paused then
+        Closet.shoe_kind, Closet.shoe_profile, Closet.nails_paused = kind, prof, paused
+        changed = true
+    end
     for _, slot in Dress.SLOTS do
         if not ours(slot, worn[slot]) and Closet.own[slot] ~= worn[slot] then Closet.own[slot] = worn[slot]; changed = true end
         local id = if ours(slot, worn[slot]) then (if worn[slot] == "" then "none" else Catalog.of_piece(slot, worn[slot])) else "own"
@@ -63,9 +75,12 @@ end
 -- the pieces to put in each slot, and the outfits to borrow them from
 local function plan(worn)
     local target, sources, blocked = {}, {}, false
+    local nails_active = Closet.want.nail ~= "own" and Closet.nails_ok()
     for _, slot in Dress.SLOTS do
         local id = Closet.want[slot]
-        if slot == "ank" and Dress.monitored(worn) then
+        if slot == "toe" and nails_active then
+            target[slot] = "" -- 3D nails encapsulate the toe; strip native polish while keeping Closet.own.toe
+        elseif slot == "ank" and Dress.monitored(worn) then
             blocked = id ~= "own"
         elseif id == "none" then
             target[slot] = ""
@@ -86,29 +101,45 @@ local function touch() dirty, fails, Closet.state, Closet.why = true, 0, "workin
 
 function Closet.choose(slot, id)
     if id ~= "own" and id ~= "none" and not Catalog.find(slot, id) then return false end
-    if id == "none" and slot == "ring" then id = "own" end
+    if id == "none" and (slot == "ring" or slot == "nail") then id = "own" end
     if id == "none" and slot ~= "ank" and slot ~= "shoe" then return false end
     Closet.want[slot] = id
-    if slot == "ring" and id ~= "own" then Closet.want.shoe = "none" end
+    if slot == "ring" and id ~= "own" then Closet.want.shoe = "none"
+    elseif slot == "nail" and id ~= "own" and Closet.shoe_kind == "closed" then Closet.want.shoe = "none" end
+    Closet.nails_paused = Closet.want.nail ~= "own" and Closet.shoe_kind == "closed"
     touch()
     return true
 end
 
--- a look sets toes, ankle and hands together
+-- a look sets toes, 3D nails, ankle, rings and hands together
 function Closet.choose_all(want)
-    for _, slot in { "toe", "ank", "ring", "hand" } do
+    for _, slot in { "toe", "nail", "ank", "ring", "hand" } do
         local id = want[slot] or "own"
-        if id == "none" and slot == "ring" then id = "own" end
+        if id == "none" and (slot == "ring" or slot == "nail") then id = "own" end
         if id == "own" or (id == "none" and slot == "ank") or Catalog.find(slot, id) then Closet.want[slot] = id end
     end
-    if Closet.want.ring ~= "own" then Closet.want.shoe = "none" end
+    if Closet.want.ring ~= "own" then Closet.want.shoe = "none"
+    elseif Closet.want.nail ~= "own" and Closet.shoe_kind == "closed" then Closet.want.shoe = "none" end
+    Closet.nails_paused = Closet.want.nail ~= "own" and Closet.shoe_kind == "closed"
     touch()
 end
 
 function Closet.restore()
     for _, slot in Dress.SLOTS do Closet.want[slot] = "own" end
     Closet.want.ring = "own"
+    Closet.want.nail = "own"
+    Closet.nails_paused = false
     touch()
+end
+
+function Closet.nails_ok()
+    return Closet.shoe_kind == "bare" or Closet.shoe_kind == "open" or Closet.shoe_kind == "peep"
+end
+
+-- what nails.luau says she wears on her toes
+function Closet.nailed(id)
+    if not id or id == "none" then id = "own" end
+    if Closet.worn.nail ~= id then Closet.worn.nail = id; Closet.rev += 1 end
 end
 
 -- what rings.luau says she wears on her toes
@@ -149,7 +180,12 @@ local function dress_now()
     local ok, why = Dress.put(target, sources)
     if ok then
         dirty, fails = false, 0
-        for _, slot in Dress.SLOTS do if Closet.want[slot] == "own" then put[slot] = nil; ever[slot] = {} end end
+        local nails_active = Closet.want.nail ~= "own" and Closet.nails_ok()
+        for _, slot in Dress.SLOTS do
+            if Closet.want[slot] == "own" and not (slot == "toe" and nails_active) then
+                put[slot] = nil; ever[slot] = {}
+            end
+        end
         local now = Dress.read()
         if now then learn(now) end
         keep()
@@ -178,7 +214,9 @@ function Closet.step()
         if Closet.auto and fails < MAX_FAILS then
             local target = plan(worn)
             for slot, pieces in target do
-                if Closet.want[slot] ~= "own" and pieces ~= worn[slot] then dirty = true end
+                if pieces ~= worn[slot] and (Closet.want[slot] ~= "own" or (slot == "toe" and (pieces == "" or ours("toe", worn[slot])))) then
+                    dirty = true
+                end
             end
         end
     end

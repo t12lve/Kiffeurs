@@ -47,7 +47,7 @@ end
 function Rings.drop() drop(sets.ring); drop(sets.ank) end
 
 local function near(model, x, y, z)
-    local h = call("OBJECT::GET_CLOSEST_OBJECT_OF_TYPE", "v3,f32,u64,u64,b->h", x, y, z, 0.05, model, 0, false)
+    local h = call("OBJECT::GET_CLOSEST_OBJECT_OF_TYPE", "v3,f32,u64,u64,b->h", x, y, z, 0.45, model, 0, false)
     return if h and vise.native.handle_valid(h) then h else nil
 end
 
@@ -86,8 +86,8 @@ local function put(ped, set, pose, i, name)
     local index = if bone then call("ENTITY::GET_ENTITY_BONE_INDEX_BY_NAME", "h,u32->i32", ped, vise.joaat(bone)) else nil
     if not index or index < 0 then return false end
     local model = vise.mm3_64(name or MODEL)
-    -- made inside her body, where nobody sees it before it is pinned; 12 cm apart, so that each one is found
-    local ok, px, py, pz = pcall(N, "ENTITY::GET_OFFSET_FROM_ENTITY_IN_WORLD_COORDS", "h,v3->v3", ped, 0, 0, i * 0.12 - 0.3)
+    -- made inside her torso (z > 0.15, >1.1 m above her feet) so already-attached rings are never matched
+    local ok, px, py, pz = pcall(N, "ENTITY::GET_OFFSET_FROM_ENTITY_IN_WORLD_COORDS", "h,v3->v3", ped, 0, 0, 0.15 + i * 0.12)
     if not ok or call("VISE::_CREATE_OBJECT", "u64,v3,b->i32", model, px, py, pz, false) == nil then return false end
     local o = wait_for(FIND_LIMIT, function() return near(model, px, py, pz) end)
     if not o then

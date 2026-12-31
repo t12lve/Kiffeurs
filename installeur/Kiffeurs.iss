@@ -91,10 +91,14 @@ Type: filesandordirs; Name: "{app}\packages\kiffeurs"; Check: AvecVise('')
 Type: filesandordirs; Name: "{app}\native\packages\kiffeurs"; Check: AvecVise('native')
 Type: filesandordirs; Name: "{app}\mods\textures\kiffeurs_feet"; Check: AvecViseTex('')
 Type: filesandordirs; Name: "{app}\native\mods\textures\kiffeurs_feet"; Check: AvecViseTex('native')
+Type: filesandordirs; Name: "{app}\mods\textures\kiffeurs_ongles"; Check: AvecViseTex('')
+Type: filesandordirs; Name: "{app}\native\mods\textures\kiffeurs_ongles"; Check: AvecViseTex('native')
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}\mods\textures\kiffeurs_feet"
 Type: filesandordirs; Name: "{app}\native\mods\textures\kiffeurs_feet"
+Type: filesandordirs; Name: "{app}\mods\textures\kiffeurs_ongles"
+Type: filesandordirs; Name: "{app}\native\mods\textures\kiffeurs_ongles"
 
 [Files]
 ; le lanceur a deux moteurs : le mod va dans chacun de ceux qui ont VISE
@@ -103,6 +107,9 @@ Source: "..\mod\kiffeurs\*"; Excludes: "\tests,\textures"; DestDir: "{app}\nativ
 ; textures HD par defaut (Studio Propre) si vise-textures.asi est present
 Source: "..\mod\kiffeurs\textures\clean\*"; DestDir: "{app}\mods\textures\kiffeurs_feet"; Components: mod; Check: AvecViseTex(''); Flags: ignoreversion recursesubdirs skipifsourcedoesntexist
 Source: "..\mod\kiffeurs\textures\clean\*"; DestDir: "{app}\native\mods\textures\kiffeurs_feet"; Components: mod; Check: AvecViseTex('native'); Flags: ignoreversion recursesubdirs skipifsourcedoesntexist
+; palette salon 3D ongles longs si vise-textures.asi est present
+Source: "..\mod\kiffeurs\textures\ongles\*"; DestDir: "{app}\mods\textures\kiffeurs_ongles"; Components: mod; Check: AvecViseTex(''); Flags: ignoreversion recursesubdirs skipifsourcedoesntexist
+Source: "..\mod\kiffeurs\textures\ongles\*"; DestDir: "{app}\native\mods\textures\kiffeurs_ongles"; Components: mod; Check: AvecViseTex('native'); Flags: ignoreversion recursesubdirs skipifsourcedoesntexist
 ; bibliotheque complete des packs .dgtex pour l'app compagnon (changement de pack en un clic)
 Source: "..\mod\kiffeurs\textures\*"; DestDir: "{#Chez}\textures"; Components: app; Flags: ignoreversion recursesubdirs skipifsourcedoesntexist
 ; l'anglais choisi ici est aussi celui du mod et de l'app, si le joueur n'a encore rien regle

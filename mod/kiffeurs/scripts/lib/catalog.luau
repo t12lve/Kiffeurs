@@ -24,6 +24,20 @@ Catalog.items = {
         { id = "braise", piece = "A5799AF3", source = { "ie_bkglf_f_00", "7CF5B63F" }, fr = "Orange Braise", en = "Ember Orange", say_fr = "Elle marche sur le feu. Vous brûlez.", say_en = "She walks on fire. You burn.", rgb = { 0.788, 0.278, 0.110 } },
         { id = "aveu", piece = "3817D577", source = { "ie_nkdjn_f_00", "44879BD2" }, fr = "Rose Aveu", en = "Pink Confession", say_fr = "Dites-le : vous avez regardé.", say_en = "Say it: you looked.", rgb = { 0.753, 0.212, 0.439 } },
     },
+    nail = {
+        { id = "french_carre", model = "kiffeurs_ongle_french_carre", fr = "French Carrée", en = "White French Square", say_fr = "Carré net, sourire blanc. Incontournable.", say_en = "Crisp square, white tip. Unmistakable.", rgb = { 0.910, 0.722, 0.682 }, tip = { 0.969, 0.961, 0.949 } },
+        { id = "french_ciel", model = "kiffeurs_ongle_french_ciel", fr = "French Bleu Ciel", en = "Baby Blue French", say_fr = "Un trait de ciel au bout des pieds.", say_en = "A touch of sky at her fingertips — lower.", rgb = { 0.898, 0.718, 0.690 }, tip = { 0.549, 0.769, 0.918 } },
+        { id = "french_royal", model = "kiffeurs_ongle_french_royal", fr = "French Bleu Roi", en = "Royal Blue Crystal", say_fr = "Bleu profond et éclats de cristal.", say_en = "Deep royal blue with crystal sparkle.", rgb = { 0.898, 0.710, 0.682 }, tip = { 0.114, 0.306, 0.847 } },
+        { id = "fleur_perle", model = "kiffeurs_ongle_fleur_perle", fr = "Rose Perlé & Fleur", en = "Pearl Blossom Square", say_fr = "Une fleur en relief, une perle posée là.", say_en = "A sculpted blossom and a pearl, right there.", rgb = { 0.933, 0.753, 0.776 }, tip = { 0.965, 0.945, 0.918 } },
+        { id = "bordeaux_carre", model = "kiffeurs_ongle_bordeaux_carre", fr = "Bordeaux Verni", en = "Glossy Wine Square", say_fr = "Sombre, laqué, prêt pour le soir.", say_en = "Dark, lacquered, made for the evening.", rgb = { 0.431, 0.055, 0.133 } },
+        { id = "corail_fleur", model = "kiffeurs_ongle_corail_fleur", fr = "Corail Fleuri", en = "Coral Floral Square", say_fr = "Chaud comme Vice Beach, fleuri de près.", say_en = "Warm as Vice Beach, floral up close.", rgb = { 0.922, 0.416, 0.357 }, tip = { 1.000, 0.965, 0.933 } },
+        { id = "noir_carre", model = "kiffeurs_ongle_noir_carre", fr = "Noir Carré", en = "Glossy Black Square", say_fr = "Miroir noir, coupe droite. Sans appel.", say_en = "Black mirror, straight edge. Final.", rgb = { 0.078, 0.078, 0.094 } },
+        { id = "nu_carre", model = "kiffeurs_ongle_nu_carre", fr = "Nude Carré", en = "Sheer Nude Square", say_fr = "Juste la longueur, l'air de rien.", say_en = "Just the length, effortlessly bare.", rgb = { 0.890, 0.722, 0.659 } },
+        { id = "rubis_arrondi", model = "kiffeurs_ongle_rubis_arrondi", fr = "Rubis Arrondi", en = "Ruby Gloss Rounded", say_fr = "Courbe douce, rouge bijou.", say_en = "Soft curve, jewel-like red.", rgb = { 0.620, 0.059, 0.141 } },
+        { id = "french_arrondi", model = "kiffeurs_ongle_french_arrondi", fr = "French Arrondie", en = "French Rounded", say_fr = "La French en amande douce.", say_en = "Classic French, softly rounded.", rgb = { 0.910, 0.722, 0.682 }, tip = { 0.969, 0.961, 0.949 } },
+        { id = "rose_arrondi", model = "kiffeurs_ongle_rose_arrondi", fr = "Rose Doux Arrondi", en = "Soft Pink Rounded", say_fr = "Tendre, brillant, impossible à ignorer.", say_en = "Soft, glossy, impossible to ignore.", rgb = { 0.910, 0.651, 0.729 } },
+        { id = "blanc_arrondi", model = "kiffeurs_ongle_blanc_arrondi", fr = "Blanc Perle Arrondi", en = "Pearl White Rounded", say_fr = "Nacre pure, du talon jusqu'au bout.", say_en = "Pure pearl, all the way to the tip.", rgb = { 0.953, 0.937, 0.918 } },
+    },
     ank = {
         { id = "maille", piece = "F0870703", source = { "ag_beu_f_00", "D0EE8BBA", "E86976E4", "9CB066A2", "92831675", "813BAFB9", "7FA83A36", "6A6A8217", "4F0ACB5C", "44EEE219", "3E8215B9", "23292B55" }, fr = "Laisse Légère", en = "Light Leash", say_fr = "Une chaîne fine. Qui tient l'autre bout ?", say_en = "A fine chain. Who holds the other end?", rgb = { 0.788, 0.800, 0.827 } },
         { id = "coeur", piece = "9ECA30EE", source = { "ag_beu_f_00", "D0EE8BBA", "E86976E4", "9CB066A2", "92831675", "813BAFB9", "7FA83A36", "6A6A8217", "4F0ACB5C", "44EEE219", "3E8215B9", "23292B55" }, fr = "Cœur à la Cheville", en = "Heart at the Ankle", say_fr = "Il bat à chaque pas.", say_en = "It beats with every step.", rgb = { 0.843, 0.851, 0.871 } },
@@ -123,6 +137,9 @@ Catalog.looks = {
     { id = "captive", fr = "La Captive", en = "The Captive", say_fr = "Noir, clous, manchette. Qui tient qui ?", say_en = "Black, studs, cuff. Who holds whom?", toe = "latex", ank = "manchette", hand = "chrome", ring = "cage" },
     { id = "boudoir", fr = "Boudoir", en = "Boudoir", say_fr = "Un cœur à l'orteil, un cœur à la cheville.", say_en = "A heart on the toe, a heart at the ankle.", toe = "adoration", ank = "chaine_coeur", hand = "carmin", ring = "coeur_battant" },
     { id = "clochettes", fr = "Clochettes", en = "Jingle", say_fr = "Elle danse. Tout le quartier écoute.", say_en = "She dances. The whole street listens.", toe = "or", ank = "payal", hand = "lait", ring = "grelots" },
+    { id = "diva_french", fr = "French Diva", en = "French Diva", say_fr = "Longue French carrée, fil d'or et solitaire.", say_en = "Long square French, gold thread and solitaire.", toe = "nu", nail = "french_carre", ank = "chaine_fine", hand = "lait", ring = "solitaire" },
+    { id = "nuit_royale", fr = "Nuit Royale", en = "Royal Night", say_fr = "Bleu roi, cristal, couronne et cœur à la cheville.", say_en = "Royal blue, crystal, crown and heart at the ankle.", toe = "minuit", nail = "french_royal", ank = "chaine_coeur", hand = "crepuscule", ring = "couronne" },
+    { id = "perle_boudoir", fr = "Perle & Fleur", en = "Pearl Blossom", say_fr = "Fleurs en relief, rang de perles et bague fleur.", say_en = "Sculpted blossoms, pearl anklet and blossom ring.", toe = "timide", nail = "fleur_perle", ank = "rang_perles", hand = "coeurs", ring = "fleur" },
 }
 
 local by_id, by_piece = {}, {}

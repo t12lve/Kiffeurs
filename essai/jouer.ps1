@@ -1,5 +1,7 @@
 # Appuie sur JOUER dans mon lanceur portable, verifie le profil, attend la fin du jeu, recontrole la vraie sauvegarde.
 Set-Location D:\Kiffeur\essai
+function Get-Version($d){ "Tequila $((Get-Item $d\tequila-launcher.exe).VersionInfo.FileVersion), VISE $((Get-Content $d\native\vise-bundle.json -Raw | ConvertFrom-Json).version)" }
+$ici=Get-Version D:\Kiffeur\runtime; $joueur=Get-Version E:\vodkaGTA\tequila; "sandbox : $ici ; joueur : $joueur"; if($ici -ne $joueur){ "ARRET : sandbox perimee"; exit 1 }
 python -I calme.py; if($LASTEXITCODE){ exit 1 }
 .\garde.ps1; if($LASTEXITCODE){ exit 1 }
 if(Get-Process tequila -ErrorAction SilentlyContinue){ "un jeu tourne deja"; exit 1 }

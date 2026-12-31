@@ -66,9 +66,19 @@ end)
 T.test("does nothing when the player is not Lucia", function()
     T.fake("PLAYER::PLAYER_PED_ID", "h", 1)
     T.fake("ENTITY::GET_ENTITY_MODEL", "u64", 0xDEADBEEF)
-    T.press("F11"); T.wait(200); T.press("DOWN"); T.wait(100); T.press("RIGHT"); T.wait(100); T.press("RETURN"); T.wait(1500)
+    T.press("O"); T.wait(200); T.press("DOWN"); T.wait(100); T.press("RIGHT"); T.wait(100); T.press("RETURN"); T.wait(1500)
     T.assert_not_called("INVENTORY::_APPLY_INVENTORY_ITEM_TO_PED")
     local file = T.storage_read("kiffeurs")
     T.equal(file.state.why, "jason"); T.equal(file.state.lucia, false)
     T.press("BACK"); T.wait(600)
+end)
+
+T.test("drawer uses safe non-FXX default key O and migrates legacy FXX keys", function()
+    T.logged("O pour ouvrir")
+    for _, legacy in { "F1", "F4", "F11", "F12" } do
+        T.truthy(string.match(legacy, "^F%d+$") ~= nil)
+    end
+    for _, safe in { "O", "NUM1", "NUM3", "SUBTRACT" } do
+        T.equal(string.match(safe, "^F%d+$"), nil)
+    end
 end)

@@ -49,7 +49,7 @@ The tone is playful and sensual. It is open about loving feet. It stays suggesti
 - Build 1.0.2.1, VISE 1.0.1 or later (packages, ABI 1.1).
 - The polishes, manicures and original chains already exist in the game. The mod borrows them from the outfits of other models.
 - The 29 jewels are added objects. Their material comes from an object of the game, read with the user's agreement.
-- Key to open: `F11`, can be changed (F5 to F10 belong to Tequila). Controller: `LB` + down arrow.
+- Key to open: `O`, can be changed (`NUM1`, `NUM3`, `SUBTRACT`; zero `F1–F12` conflict with Tequila/VISE/ReShade/mods). Controller: `LB` + down arrow.
 
 ## Risks
 

@@ -103,6 +103,23 @@ await test("a click on a polish asks for that polish only, and marks it", async 
 await test("the favourites of the game come first", async () => {
   assert.equal(await js(`return q("#grid").children[1].dataset.id`), "or");
 });
+await test("3D nails tab orders nail, keeps open-toe shoes, and shows closed-shoe pause note", async () => {
+  await click('[data-tab="nail"]');
+  assert.equal(await js(`return q("#nail_note").hidden`), false);
+  assert.match(await js(`return q("#nail_note").textContent`), /pause auto/);
+  await click('[data-id="french_carre"]');
+  await wait(300);
+  assert.deepEqual(await sent(), { nail: "french_carre" });
+  assert.deepEqual(await pressed(), ["french_carre"]);
+  assert.equal(await js(`return q("#acts").children[1].ariaPressed`), "false");
+  await js(`mock.link.state.nails_paused = true; mock.link.state.shoe_kind = "closed"; mock.tell();`);
+  await wait(100);
+  assert.ok(await js(`return q("#nail_note.warn") !== null`));
+  assert.match(await js(`return q("#nail_note").textContent`), /pause/);
+  await js(`mock.link.state.nails_paused = false; mock.link.state.shoe_kind = "open"; mock.tell();`);
+  await wait(100);
+  await picture("ongles");
+});
 await test("a ring takes the shoes off", async () => {
   await click('[data-tab="ring"]'); await click('[data-id="trio"]'); await wait(300);
   assert.deepEqual(await sent(), { ring: "trio" });
@@ -115,7 +132,7 @@ await test("an ankle chain leaves the shoes alone", async () => {
   assert.deepEqual(await sent(), { ank: "chaine_coeur" });
 });
 await test("every piece and every look shows a photo of the game, and nothing is drawn", async () => {
-  for (const [slot, n] of [["toe", 21], ["ank", 14], ["ring", 32], ["hand", 35], ["look", 14]]) {
+  for (const [slot, n] of [["toe", 21], ["nail", 13], ["ank", 14], ["ring", 32], ["hand", 35], ["look", 17]]) {
     await click(`[data-tab="${slot}"]`);
     assert.equal(await js(`const i = all("#grid .album"); await Promise.all(all("#grid img, #art img").map((x) => { x.loading = "eager"; return x.decode(); })); return i.filter((a) => a.querySelector('img[src^="photos/"]')).length`), n);
     await picture("photos_" + slot);
@@ -124,7 +141,7 @@ await test("every piece and every look shows a photo of the game, and nothing is
 });
 await test("a look dresses everything at once, and hers comes back", async () => {
   await click('[data-tab="look"]'); await click('[data-id="culte"]'); await wait(300);
-  assert.deepEqual(await sent(), { toe: "adoration", ank: "maille", ring: "promesse", hand: "carmin" });
+  assert.deepEqual(await sent(), { toe: "adoration", nail: "own", ank: "maille", ring: "promesse", hand: "carmin" });
   assert.deepEqual(await pressed(), ["culte"]);
   await picture("looks");
   await js(`q("#acts").children[3].click()`); await wait(300);
@@ -188,6 +205,8 @@ await test("feet panel controls shoes, live dirt/cleanliness, HD packs, focus an
 await test("keyboard: tabs with the arrows, a tile with Enter, the focus stays", async () => {
   await load("");
   await js(`q('[data-tab="toe"]').focus()`); await key("ArrowRight");
+  assert.equal(await js(`return document.activeElement.dataset.tab`), "nail");
+  await key("ArrowRight");
   assert.equal(await js(`return document.activeElement.dataset.tab`), "ank");
   await js(`q('[data-id="coeur"]').focus()`); await key("Enter"); await wait(300);
   assert.deepEqual(await sent(), { ank: "coeur" }); assert.equal(await js(`return document.activeElement.dataset.id`), "coeur");
@@ -198,7 +217,7 @@ await test("every word exists in both languages", async () => {
 });
 for (const [w, h] of [[1180, 820], [900, 640]]) for (const lang of ["fr", "en"]) await test(`targets, contrast and overflow, ${w}x${h}, ${lang}`, async () => {
   await load("", w, h); if (lang === "en") await click("#lang");
-  for (const tab of ["toe", "ank", "ring", "hand", "skin", "look"]) {
+  for (const tab of ["toe", "nail", "ank", "ring", "hand", "skin", "look"]) {
     await click(`[data-tab="${tab}"]`);
     if (lang === "fr") await picture(`${w}-${tab}`);
     assert.deepEqual(await js(`

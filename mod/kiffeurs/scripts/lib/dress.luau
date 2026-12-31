@@ -2,6 +2,8 @@
 -- What Lucia wears on her feet and hands. Every change starts from what she wears now and replaces only our slots.
 -- No memory address, no save file: only the game's own outfit functions. Call from vise.on_tick only.
 local Dress = {}
+local ok_sp, ShoeProfiles = pcall(require, "@/shoe_profiles")
+if not ok_sp then ShoeProfiles = require("kiffeurs/shoe_profiles") end
 
 Dress.call = vise.native.call -- the tests put a small wardrobe here
 local function N(...) return Dress.call(...) end
@@ -9,6 +11,8 @@ local NONE = "0x0000000000000000"
 local BASE = "0x44E21C90" -- base variant, taken by every polish and anklet
 local LUCIA = "3F959856"
 local MONITOR = { ["71FA0D78"] = true, ["843B3916"] = true } -- the court's ankle monitor: never replaced
+-- Verified open-toe / peep-toe shoes come from ShoeProfiles; tests can also register temporary overrides here.
+Dress.OPEN_TOE_SHOES = {}
 local LOAD_LIMIT, STEP = 8000, 50 -- ms
 local DRAWS = 24 -- how many times to ask for an outfit before giving up
 
@@ -79,6 +83,33 @@ end
 function Dress.monitored(worn)
     for p in string.gmatch(worn.ank, "[^,]+") do if MONITOR[hash_of(p)] then return true end end
     return false
+end
+
+-- Returns the active foot/shoe nail profile for worn.shoe, or nil when closed/unknown.
+function Dress.shoe_profile(pieces)
+    if not pieces or pieces == "" then return ShoeProfiles.BARE end
+    local found = nil
+    for p in string.gmatch(pieces, "[^,]+") do
+        local h = hash_of(p)
+        local prof = ShoeProfiles.get(h)
+        if not prof then
+            local ov = Dress.OPEN_TOE_SHOES[h]
+            if type(ov) == "table" then
+                prof = ov
+            elseif ov == true then
+                prof = { id = "open_" .. h, kind = "open", toes = ShoeProfiles.BARE.toes, spots = ShoeProfiles.BARE.spots }
+            end
+        end
+        if not prof then return nil end
+        if not found or prof.kind == "peep" then found = prof end
+    end
+    return found or ShoeProfiles.BARE
+end
+
+-- Returns "bare", "open", "peep", or "closed" for worn.shoe. Unknown/unverified shoes default to "closed".
+function Dress.shoe_kind(pieces)
+    local prof = Dress.shoe_profile(pieces)
+    return if prof then prof.kind else "closed"
 end
 
 local function wait_for(req)

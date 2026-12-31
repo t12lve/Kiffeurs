@@ -1,10 +1,11 @@
-﻿KIFFEURS v1.1.0
-Polish, jewels and bare feet for Lucia. GTA VI, offline story mode.
+﻿KIFFEURS v1.2.0
+Polish, 3D nails, jewels and bare feet for Lucia. GTA VI, offline story mode.
 
-WHAT'S NEW IN v1.1.0
-- New "Feet" tab (8 sections total) in the F11 drawer and in Kiffeurs.exe.
-- 4 HD .dgtex foot texture packs (Clean Studio, Ultra Detail, Sandy Beach, Dirty Soles) + Vanilla restore via vise-textures.asi (VISE 1.2.0+ recommended) on DirectStorage/Classic runners (Tequila Classic, LMB, Darner, Anachronic).
-- Live toggles in the Feet tab (barefoot, clean feet, satin sheen, wet feet) work on all runners, including Tequila Native.
+WHAT'S NEW IN v1.2.0
+- New "3D Nails" tab (9 sections total in the O drawer, 7 in Kiffeurs.exe): 12 3D long toenail styles (Square & Rounded profiles, French, Pearls, Flowers, Crystals, Glossy Gel) with mirror-gloss reflections.
+- Mirror-gloss RT/SSR reflections (.dgtex) on all vanilla fingernails and toenails (via vise-textures.asi on DirectStorage/Classic runners).
+- Open-toe & peep-toe support + closed-shoe auto-pause: 3D nails stay active barefoot and in verified open-toe/peep-toe shoes, and auto-pause only on closed shoes (zero clipping).
+- 3 new signature looks (16 looks total) and renamed Toes tab to "Polish".
 
 INSTALL
 1. Close the game.
@@ -14,7 +15,7 @@ INSTALL
 The full guide, with photos: guide\GUIDE.en.html
 
 IN THE GAME
-F11      open or close the drawer (you can change the key in Settings)
+O        open or close the drawer (you can change the key in Settings)
 Arrows   move                 Enter  choose
 Q and E  change section       Space  change the angle
 F        favourite            Backspace  close

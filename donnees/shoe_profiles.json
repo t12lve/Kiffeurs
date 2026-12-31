@@ -1,0 +1,2722 @@
+{
+  "version": "1.2.0",
+  "pivot_convention": {
+    "origin": "nail_bed_surface_center",
+    "axes": "+X along toe length, +Y dorsal normal, +Z lateral"
+  },
+  "templates": {
+    "flat_fb_6mm": {
+      "kind": "open",
+      "toes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "spots": {
+        "l1": {
+          "visible": true,
+          "suffix": "_l1",
+          "bone": "SKEL_L_Toe10",
+          "toe": 1,
+          "side": "L",
+          "scale": 1,
+          "x": 0.0455,
+          "y": 0.023073,
+          "z": 0.00195,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        },
+        "l2": {
+          "visible": true,
+          "suffix": "_l2",
+          "bone": "SKEL_L_Toe20",
+          "toe": 2,
+          "side": "L",
+          "scale": 1,
+          "x": 0.048,
+          "y": 0.022616,
+          "z": 0.0405,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        },
+        "l3": {
+          "visible": true,
+          "suffix": "_l3",
+          "bone": "SKEL_L_Toe20",
+          "toe": 3,
+          "side": "L",
+          "scale": 1,
+          "x": 0.04195,
+          "y": 0.021166,
+          "z": 0.0261,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        },
+        "l4": {
+          "visible": true,
+          "suffix": "_l4",
+          "bone": "SKEL_L_Toe20",
+          "toe": 4,
+          "side": "L",
+          "scale": 1,
+          "x": 0.0326,
+          "y": 0.016616,
+          "z": 0.01028,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        },
+        "l5": {
+          "visible": true,
+          "suffix": "_l5",
+          "bone": "SKEL_L_Toe20",
+          "toe": 5,
+          "side": "L",
+          "scale": 1,
+          "x": 0.02275,
+          "y": 0.010516,
+          "z": -0.0012,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        },
+        "r1": {
+          "visible": true,
+          "suffix": "_r1",
+          "bone": "SKEL_R_Toe10",
+          "toe": 1,
+          "side": "R",
+          "scale": 1,
+          "x": 0.0455,
+          "y": 0.023073,
+          "z": -0.00195,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        },
+        "r2": {
+          "visible": true,
+          "suffix": "_r2",
+          "bone": "SKEL_R_Toe20",
+          "toe": 2,
+          "side": "R",
+          "scale": 1,
+          "x": 0.048,
+          "y": 0.022616,
+          "z": -0.0405,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        },
+        "r3": {
+          "visible": true,
+          "suffix": "_r3",
+          "bone": "SKEL_R_Toe20",
+          "toe": 3,
+          "side": "R",
+          "scale": 1,
+          "x": 0.04195,
+          "y": 0.021166,
+          "z": -0.0261,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        },
+        "r4": {
+          "visible": true,
+          "suffix": "_r4",
+          "bone": "SKEL_R_Toe20",
+          "toe": 4,
+          "side": "R",
+          "scale": 1,
+          "x": 0.0326,
+          "y": 0.016616,
+          "z": -0.01158,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        },
+        "r5": {
+          "visible": true,
+          "suffix": "_r5",
+          "bone": "SKEL_R_Toe20",
+          "toe": 5,
+          "side": "R",
+          "scale": 1,
+          "x": 0.02275,
+          "y": 0.010516,
+          "z": -0.0001,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        }
+      }
+    },
+    "flat_fb_7mm": {
+      "kind": "open",
+      "toes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "spots": {
+        "l1": {
+          "visible": true,
+          "suffix": "_l1",
+          "bone": "SKEL_L_Toe10",
+          "toe": 1,
+          "side": "L",
+          "scale": 1,
+          "x": 0.0457,
+          "y": 0.022773,
+          "z": -0.00085,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -2.0
+        },
+        "l2": {
+          "visible": true,
+          "suffix": "_l2",
+          "bone": "SKEL_L_Toe20",
+          "toe": 2,
+          "side": "L",
+          "scale": 1,
+          "x": 0.0477,
+          "y": 0.022516,
+          "z": 0.0409,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -5.0
+        },
+        "l3": {
+          "visible": true,
+          "suffix": "_l3",
+          "bone": "SKEL_L_Toe20",
+          "toe": 3,
+          "side": "L",
+          "scale": 1,
+          "x": 0.04155,
+          "y": 0.021066,
+          "z": 0.0289,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -2.0
+        },
+        "l4": {
+          "visible": true,
+          "suffix": "_l4",
+          "bone": "SKEL_L_Toe20",
+          "toe": 4,
+          "side": "L",
+          "scale": 1,
+          "x": 0.032,
+          "y": 0.016516,
+          "z": 0.01548,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -5.0
+        },
+        "l5": {
+          "visible": true,
+          "suffix": "_l5",
+          "bone": "SKEL_L_Toe20",
+          "toe": 5,
+          "side": "L",
+          "scale": 1,
+          "x": 0.02205,
+          "y": 0.010616,
+          "z": 0.0061,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        },
+        "r1": {
+          "visible": true,
+          "suffix": "_r1",
+          "bone": "SKEL_R_Toe10",
+          "toe": 1,
+          "side": "R",
+          "scale": 1,
+          "x": 0.0457,
+          "y": 0.022773,
+          "z": 0.00085,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -2.0
+        },
+        "r2": {
+          "visible": true,
+          "suffix": "_r2",
+          "bone": "SKEL_R_Toe20",
+          "toe": 2,
+          "side": "R",
+          "scale": 1,
+          "x": 0.0477,
+          "y": 0.022516,
+          "z": -0.0409,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -5.0
+        },
+        "r3": {
+          "visible": true,
+          "suffix": "_r3",
+          "bone": "SKEL_R_Toe20",
+          "toe": 3,
+          "side": "R",
+          "scale": 1,
+          "x": 0.04155,
+          "y": 0.021066,
+          "z": -0.0289,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -2.0
+        },
+        "r4": {
+          "visible": true,
+          "suffix": "_r4",
+          "bone": "SKEL_R_Toe20",
+          "toe": 4,
+          "side": "R",
+          "scale": 1,
+          "x": 0.032,
+          "y": 0.016516,
+          "z": -0.01678,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -5.0
+        },
+        "r5": {
+          "visible": true,
+          "suffix": "_r5",
+          "bone": "SKEL_R_Toe20",
+          "toe": 5,
+          "side": "R",
+          "scale": 1,
+          "x": 0.02205,
+          "y": 0.010616,
+          "z": -0.0074,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        }
+      }
+    },
+    "flat_fb_10mm": {
+      "kind": "open",
+      "toes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "spots": {
+        "l1": {
+          "visible": true,
+          "suffix": "_l1",
+          "bone": "SKEL_L_Toe10",
+          "toe": 1,
+          "side": "L",
+          "scale": 1,
+          "x": 0.0457,
+          "y": 0.022773,
+          "z": -0.00085,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -2.0
+        },
+        "l2": {
+          "visible": true,
+          "suffix": "_l2",
+          "bone": "SKEL_L_Toe20",
+          "toe": 2,
+          "side": "L",
+          "scale": 1,
+          "x": 0.0477,
+          "y": 0.022516,
+          "z": 0.0409,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -5.0
+        },
+        "l3": {
+          "visible": true,
+          "suffix": "_l3",
+          "bone": "SKEL_L_Toe20",
+          "toe": 3,
+          "side": "L",
+          "scale": 1,
+          "x": 0.04155,
+          "y": 0.021066,
+          "z": 0.0289,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -2.0
+        },
+        "l4": {
+          "visible": true,
+          "suffix": "_l4",
+          "bone": "SKEL_L_Toe20",
+          "toe": 4,
+          "side": "L",
+          "scale": 1,
+          "x": 0.032,
+          "y": 0.016516,
+          "z": 0.01548,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -5.0
+        },
+        "l5": {
+          "visible": true,
+          "suffix": "_l5",
+          "bone": "SKEL_L_Toe20",
+          "toe": 5,
+          "side": "L",
+          "scale": 1,
+          "x": 0.02205,
+          "y": 0.010616,
+          "z": 0.0061,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        },
+        "r1": {
+          "visible": true,
+          "suffix": "_r1",
+          "bone": "SKEL_R_Toe10",
+          "toe": 1,
+          "side": "R",
+          "scale": 1,
+          "x": 0.0457,
+          "y": 0.022773,
+          "z": 0.00085,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -2.0
+        },
+        "r2": {
+          "visible": true,
+          "suffix": "_r2",
+          "bone": "SKEL_R_Toe20",
+          "toe": 2,
+          "side": "R",
+          "scale": 1,
+          "x": 0.0477,
+          "y": 0.022516,
+          "z": -0.0409,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -5.0
+        },
+        "r3": {
+          "visible": true,
+          "suffix": "_r3",
+          "bone": "SKEL_R_Toe20",
+          "toe": 3,
+          "side": "R",
+          "scale": 1,
+          "x": 0.04155,
+          "y": 0.021066,
+          "z": -0.0289,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -2.0
+        },
+        "r4": {
+          "visible": true,
+          "suffix": "_r4",
+          "bone": "SKEL_R_Toe20",
+          "toe": 4,
+          "side": "R",
+          "scale": 1,
+          "x": 0.032,
+          "y": 0.016516,
+          "z": -0.01678,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -5.0
+        },
+        "r5": {
+          "visible": true,
+          "suffix": "_r5",
+          "bone": "SKEL_R_Toe20",
+          "toe": 5,
+          "side": "R",
+          "scale": 1,
+          "x": 0.02205,
+          "y": 0.010616,
+          "z": -0.0074,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        }
+      }
+    },
+    "flat_fb_11mm": {
+      "kind": "open",
+      "toes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "spots": {
+        "l1": {
+          "visible": true,
+          "suffix": "_l1",
+          "bone": "SKEL_L_Toe10",
+          "toe": 1,
+          "side": "L",
+          "scale": 1,
+          "x": 0.0457,
+          "y": 0.022773,
+          "z": -0.00085,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -2.0
+        },
+        "l2": {
+          "visible": true,
+          "suffix": "_l2",
+          "bone": "SKEL_L_Toe20",
+          "toe": 2,
+          "side": "L",
+          "scale": 1,
+          "x": 0.0477,
+          "y": 0.022516,
+          "z": 0.0409,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -5.0
+        },
+        "l3": {
+          "visible": true,
+          "suffix": "_l3",
+          "bone": "SKEL_L_Toe20",
+          "toe": 3,
+          "side": "L",
+          "scale": 1,
+          "x": 0.04155,
+          "y": 0.021066,
+          "z": 0.0289,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -2.0
+        },
+        "l4": {
+          "visible": true,
+          "suffix": "_l4",
+          "bone": "SKEL_L_Toe20",
+          "toe": 4,
+          "side": "L",
+          "scale": 1,
+          "x": 0.032,
+          "y": 0.016516,
+          "z": 0.01548,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -5.0
+        },
+        "l5": {
+          "visible": true,
+          "suffix": "_l5",
+          "bone": "SKEL_L_Toe20",
+          "toe": 5,
+          "side": "L",
+          "scale": 1,
+          "x": 0.02205,
+          "y": 0.010616,
+          "z": 0.0061,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        },
+        "r1": {
+          "visible": true,
+          "suffix": "_r1",
+          "bone": "SKEL_R_Toe10",
+          "toe": 1,
+          "side": "R",
+          "scale": 1,
+          "x": 0.0457,
+          "y": 0.022773,
+          "z": 0.00085,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -2.0
+        },
+        "r2": {
+          "visible": true,
+          "suffix": "_r2",
+          "bone": "SKEL_R_Toe20",
+          "toe": 2,
+          "side": "R",
+          "scale": 1,
+          "x": 0.0477,
+          "y": 0.022516,
+          "z": -0.0409,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -5.0
+        },
+        "r3": {
+          "visible": true,
+          "suffix": "_r3",
+          "bone": "SKEL_R_Toe20",
+          "toe": 3,
+          "side": "R",
+          "scale": 1,
+          "x": 0.04155,
+          "y": 0.021066,
+          "z": -0.0289,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -2.0
+        },
+        "r4": {
+          "visible": true,
+          "suffix": "_r4",
+          "bone": "SKEL_R_Toe20",
+          "toe": 4,
+          "side": "R",
+          "scale": 1,
+          "x": 0.032,
+          "y": 0.016516,
+          "z": -0.01678,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -5.0
+        },
+        "r5": {
+          "visible": true,
+          "suffix": "_r5",
+          "bone": "SKEL_R_Toe20",
+          "toe": 5,
+          "side": "R",
+          "scale": 1,
+          "x": 0.02205,
+          "y": 0.010616,
+          "z": -0.0074,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        }
+      }
+    },
+    "flat_fb_14mm": {
+      "kind": "open",
+      "toes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "spots": {
+        "l1": {
+          "visible": true,
+          "suffix": "_l1",
+          "bone": "SKEL_L_Toe10",
+          "toe": 1,
+          "side": "L",
+          "scale": 1,
+          "x": 0.0457,
+          "y": 0.022773,
+          "z": -0.00085,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -2.0
+        },
+        "l2": {
+          "visible": true,
+          "suffix": "_l2",
+          "bone": "SKEL_L_Toe20",
+          "toe": 2,
+          "side": "L",
+          "scale": 1,
+          "x": 0.0477,
+          "y": 0.022516,
+          "z": 0.0409,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -5.0
+        },
+        "l3": {
+          "visible": true,
+          "suffix": "_l3",
+          "bone": "SKEL_L_Toe20",
+          "toe": 3,
+          "side": "L",
+          "scale": 1,
+          "x": 0.04155,
+          "y": 0.021066,
+          "z": 0.0289,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -2.0
+        },
+        "l4": {
+          "visible": true,
+          "suffix": "_l4",
+          "bone": "SKEL_L_Toe20",
+          "toe": 4,
+          "side": "L",
+          "scale": 1,
+          "x": 0.032,
+          "y": 0.016516,
+          "z": 0.01548,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -5.0
+        },
+        "l5": {
+          "visible": true,
+          "suffix": "_l5",
+          "bone": "SKEL_L_Toe20",
+          "toe": 5,
+          "side": "L",
+          "scale": 1,
+          "x": 0.02205,
+          "y": 0.010616,
+          "z": 0.0061,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        },
+        "r1": {
+          "visible": true,
+          "suffix": "_r1",
+          "bone": "SKEL_R_Toe10",
+          "toe": 1,
+          "side": "R",
+          "scale": 1,
+          "x": 0.0457,
+          "y": 0.022773,
+          "z": 0.00085,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -2.0
+        },
+        "r2": {
+          "visible": true,
+          "suffix": "_r2",
+          "bone": "SKEL_R_Toe20",
+          "toe": 2,
+          "side": "R",
+          "scale": 1,
+          "x": 0.0477,
+          "y": 0.022516,
+          "z": -0.0409,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -5.0
+        },
+        "r3": {
+          "visible": true,
+          "suffix": "_r3",
+          "bone": "SKEL_R_Toe20",
+          "toe": 3,
+          "side": "R",
+          "scale": 1,
+          "x": 0.04155,
+          "y": 0.021066,
+          "z": -0.0289,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -2.0
+        },
+        "r4": {
+          "visible": true,
+          "suffix": "_r4",
+          "bone": "SKEL_R_Toe20",
+          "toe": 4,
+          "side": "R",
+          "scale": 1,
+          "x": 0.032,
+          "y": 0.016516,
+          "z": -0.01678,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -5.0
+        },
+        "r5": {
+          "visible": true,
+          "suffix": "_r5",
+          "bone": "SKEL_R_Toe20",
+          "toe": 5,
+          "side": "R",
+          "scale": 1,
+          "x": 0.02205,
+          "y": 0.010616,
+          "z": -0.0074,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        }
+      }
+    },
+    "flat_fb_15mm": {
+      "kind": "open",
+      "toes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "spots": {
+        "l1": {
+          "visible": true,
+          "suffix": "_l1",
+          "bone": "SKEL_L_Toe10",
+          "toe": 1,
+          "side": "L",
+          "scale": 1,
+          "x": 0.0457,
+          "y": 0.022773,
+          "z": -0.00085,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -2.0
+        },
+        "l2": {
+          "visible": true,
+          "suffix": "_l2",
+          "bone": "SKEL_L_Toe20",
+          "toe": 2,
+          "side": "L",
+          "scale": 1,
+          "x": 0.0477,
+          "y": 0.022516,
+          "z": 0.0409,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -5.0
+        },
+        "l3": {
+          "visible": true,
+          "suffix": "_l3",
+          "bone": "SKEL_L_Toe20",
+          "toe": 3,
+          "side": "L",
+          "scale": 1,
+          "x": 0.04155,
+          "y": 0.021066,
+          "z": 0.0289,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -2.0
+        },
+        "l4": {
+          "visible": true,
+          "suffix": "_l4",
+          "bone": "SKEL_L_Toe20",
+          "toe": 4,
+          "side": "L",
+          "scale": 1,
+          "x": 0.032,
+          "y": 0.016516,
+          "z": 0.01548,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -5.0
+        },
+        "l5": {
+          "visible": true,
+          "suffix": "_l5",
+          "bone": "SKEL_L_Toe20",
+          "toe": 5,
+          "side": "L",
+          "scale": 1,
+          "x": 0.02205,
+          "y": 0.010616,
+          "z": 0.0061,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        },
+        "r1": {
+          "visible": true,
+          "suffix": "_r1",
+          "bone": "SKEL_R_Toe10",
+          "toe": 1,
+          "side": "R",
+          "scale": 1,
+          "x": 0.0457,
+          "y": 0.022773,
+          "z": 0.00085,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -2.0
+        },
+        "r2": {
+          "visible": true,
+          "suffix": "_r2",
+          "bone": "SKEL_R_Toe20",
+          "toe": 2,
+          "side": "R",
+          "scale": 1,
+          "x": 0.0477,
+          "y": 0.022516,
+          "z": -0.0409,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -5.0
+        },
+        "r3": {
+          "visible": true,
+          "suffix": "_r3",
+          "bone": "SKEL_R_Toe20",
+          "toe": 3,
+          "side": "R",
+          "scale": 1,
+          "x": 0.04155,
+          "y": 0.021066,
+          "z": -0.0289,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -2.0
+        },
+        "r4": {
+          "visible": true,
+          "suffix": "_r4",
+          "bone": "SKEL_R_Toe20",
+          "toe": 4,
+          "side": "R",
+          "scale": 1,
+          "x": 0.032,
+          "y": 0.016516,
+          "z": -0.01678,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -5.0
+        },
+        "r5": {
+          "visible": true,
+          "suffix": "_r5",
+          "bone": "SKEL_R_Toe20",
+          "toe": 5,
+          "side": "R",
+          "scale": 1,
+          "x": 0.02205,
+          "y": 0.010616,
+          "z": -0.0074,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        }
+      }
+    },
+    "flat_fb_16mm": {
+      "kind": "open",
+      "toes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "spots": {
+        "l1": {
+          "visible": true,
+          "suffix": "_l1",
+          "bone": "SKEL_L_Toe10",
+          "toe": 1,
+          "side": "L",
+          "scale": 1,
+          "x": 0.0457,
+          "y": 0.022773,
+          "z": -0.00085,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -2.0
+        },
+        "l2": {
+          "visible": true,
+          "suffix": "_l2",
+          "bone": "SKEL_L_Toe20",
+          "toe": 2,
+          "side": "L",
+          "scale": 1,
+          "x": 0.0477,
+          "y": 0.022516,
+          "z": 0.0409,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -5.0
+        },
+        "l3": {
+          "visible": true,
+          "suffix": "_l3",
+          "bone": "SKEL_L_Toe20",
+          "toe": 3,
+          "side": "L",
+          "scale": 1,
+          "x": 0.04155,
+          "y": 0.021066,
+          "z": 0.0289,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -2.0
+        },
+        "l4": {
+          "visible": true,
+          "suffix": "_l4",
+          "bone": "SKEL_L_Toe20",
+          "toe": 4,
+          "side": "L",
+          "scale": 1,
+          "x": 0.032,
+          "y": 0.016516,
+          "z": 0.01548,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -5.0
+        },
+        "l5": {
+          "visible": true,
+          "suffix": "_l5",
+          "bone": "SKEL_L_Toe20",
+          "toe": 5,
+          "side": "L",
+          "scale": 1,
+          "x": 0.02205,
+          "y": 0.010616,
+          "z": 0.0061,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        },
+        "r1": {
+          "visible": true,
+          "suffix": "_r1",
+          "bone": "SKEL_R_Toe10",
+          "toe": 1,
+          "side": "R",
+          "scale": 1,
+          "x": 0.0457,
+          "y": 0.022773,
+          "z": 0.00085,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -2.0
+        },
+        "r2": {
+          "visible": true,
+          "suffix": "_r2",
+          "bone": "SKEL_R_Toe20",
+          "toe": 2,
+          "side": "R",
+          "scale": 1,
+          "x": 0.0477,
+          "y": 0.022516,
+          "z": -0.0409,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -5.0
+        },
+        "r3": {
+          "visible": true,
+          "suffix": "_r3",
+          "bone": "SKEL_R_Toe20",
+          "toe": 3,
+          "side": "R",
+          "scale": 1,
+          "x": 0.04155,
+          "y": 0.021066,
+          "z": -0.0289,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -2.0
+        },
+        "r4": {
+          "visible": true,
+          "suffix": "_r4",
+          "bone": "SKEL_R_Toe20",
+          "toe": 4,
+          "side": "R",
+          "scale": 1,
+          "x": 0.032,
+          "y": 0.016516,
+          "z": -0.01678,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": -5.0
+        },
+        "r5": {
+          "visible": true,
+          "suffix": "_r5",
+          "bone": "SKEL_R_Toe20",
+          "toe": 5,
+          "side": "R",
+          "scale": 1,
+          "x": 0.02205,
+          "y": 0.010616,
+          "z": -0.0074,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        }
+      }
+    },
+    "flat_peep4_5mm": {
+      "kind": "peep",
+      "toes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "spots": {
+        "l1": {
+          "visible": true,
+          "suffix": "_l1",
+          "bone": "SKEL_L_Toe10",
+          "toe": 1,
+          "side": "L",
+          "scale": 1,
+          "x": 0.0455,
+          "y": 0.023073,
+          "z": 0.00195,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        },
+        "l2": {
+          "visible": true,
+          "suffix": "_l2",
+          "bone": "SKEL_L_Toe20",
+          "toe": 2,
+          "side": "L",
+          "scale": 1,
+          "x": 0.048,
+          "y": 0.022616,
+          "z": 0.0405,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        },
+        "l3": {
+          "visible": true,
+          "suffix": "_l3",
+          "bone": "SKEL_L_Toe20",
+          "toe": 3,
+          "side": "L",
+          "scale": 1,
+          "x": 0.04195,
+          "y": 0.021166,
+          "z": 0.0261,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        },
+        "l4": {
+          "visible": true,
+          "suffix": "_l4",
+          "bone": "SKEL_L_Toe20",
+          "toe": 4,
+          "side": "L",
+          "scale": 1,
+          "x": 0.0326,
+          "y": 0.016616,
+          "z": 0.01028,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        },
+        "l5": {
+          "visible": true,
+          "suffix": "_l5c",
+          "bone": "SKEL_L_Toe20",
+          "toe": 5,
+          "side": "L",
+          "scale": 1,
+          "x": 0.02275,
+          "y": 0.010516,
+          "z": -0.0012,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        },
+        "r1": {
+          "visible": true,
+          "suffix": "_r1",
+          "bone": "SKEL_R_Toe10",
+          "toe": 1,
+          "side": "R",
+          "scale": 1,
+          "x": 0.0455,
+          "y": 0.023073,
+          "z": -0.00195,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        },
+        "r2": {
+          "visible": true,
+          "suffix": "_r2",
+          "bone": "SKEL_R_Toe20",
+          "toe": 2,
+          "side": "R",
+          "scale": 1,
+          "x": 0.048,
+          "y": 0.022616,
+          "z": -0.0405,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        },
+        "r3": {
+          "visible": true,
+          "suffix": "_r3",
+          "bone": "SKEL_R_Toe20",
+          "toe": 3,
+          "side": "R",
+          "scale": 1,
+          "x": 0.04195,
+          "y": 0.021166,
+          "z": -0.0261,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        },
+        "r4": {
+          "visible": true,
+          "suffix": "_r4",
+          "bone": "SKEL_R_Toe20",
+          "toe": 4,
+          "side": "R",
+          "scale": 1,
+          "x": 0.0326,
+          "y": 0.016616,
+          "z": -0.01158,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        },
+        "r5": {
+          "visible": true,
+          "suffix": "_r5c",
+          "bone": "SKEL_R_Toe20",
+          "toe": 5,
+          "side": "R",
+          "scale": 1,
+          "x": 0.02275,
+          "y": 0.010516,
+          "z": -0.0001,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0
+        }
+      }
+    },
+    "heel_mule_peep3": {
+      "kind": "peep",
+      "toes": [
+        1,
+        2,
+        3
+      ],
+      "spots": {
+        "l1": {
+          "visible": true,
+          "suffix": "_l1",
+          "bone": "SKEL_L_Foot",
+          "toe": 1,
+          "side": "L",
+          "scale": 1,
+          "x": 0.1961,
+          "y": -0.0551,
+          "z": 0.0175,
+          "rx": 0.0,
+          "ry": 10.0,
+          "rz": 13.3
+        },
+        "l2": {
+          "visible": true,
+          "suffix": "_l2",
+          "bone": "SKEL_L_Foot",
+          "toe": 2,
+          "side": "L",
+          "scale": 1,
+          "x": 0.1959,
+          "y": -0.062,
+          "z": -0.0029,
+          "rx": 0.0,
+          "ry": 6.3,
+          "rz": 13.3
+        },
+        "l3": {
+          "visible": true,
+          "suffix": "_l3",
+          "bone": "SKEL_L_Foot",
+          "toe": 3,
+          "side": "L",
+          "scale": 1,
+          "x": 0.1897,
+          "y": -0.0648,
+          "z": -0.0153,
+          "rx": 0.0,
+          "ry": 6.3,
+          "rz": 13.3
+        },
+        "l4": {
+          "visible": true,
+          "suffix": "_l4c",
+          "bone": "SKEL_L_Foot",
+          "toe": 4,
+          "side": "L",
+          "scale": 1,
+          "x": 0.1801,
+          "y": -0.0721,
+          "z": -0.0285,
+          "rx": 0.0,
+          "ry": 6.3,
+          "rz": 13.3
+        },
+        "l5": {
+          "visible": true,
+          "suffix": "_l5c",
+          "bone": "SKEL_L_Foot",
+          "toe": 5,
+          "side": "L",
+          "scale": 1,
+          "x": 0.1718,
+          "y": -0.0804,
+          "z": -0.0378,
+          "rx": 0.0,
+          "ry": 6.3,
+          "rz": 13.3
+        },
+        "r1": {
+          "visible": true,
+          "suffix": "_r1",
+          "bone": "SKEL_R_Foot",
+          "toe": 1,
+          "side": "R",
+          "scale": 1,
+          "x": 0.1961,
+          "y": -0.0551,
+          "z": -0.0175,
+          "rx": 0.0,
+          "ry": -10.0,
+          "rz": 13.3
+        },
+        "r2": {
+          "visible": true,
+          "suffix": "_r2",
+          "bone": "SKEL_R_Foot",
+          "toe": 2,
+          "side": "R",
+          "scale": 1,
+          "x": 0.1959,
+          "y": -0.062,
+          "z": 0.0029,
+          "rx": 0.0,
+          "ry": -6.3,
+          "rz": 13.3
+        },
+        "r3": {
+          "visible": true,
+          "suffix": "_r3",
+          "bone": "SKEL_R_Foot",
+          "toe": 3,
+          "side": "R",
+          "scale": 1,
+          "x": 0.1897,
+          "y": -0.0648,
+          "z": 0.0153,
+          "rx": 0.0,
+          "ry": -6.3,
+          "rz": 13.3
+        },
+        "r4": {
+          "visible": true,
+          "suffix": "_r4c",
+          "bone": "SKEL_R_Foot",
+          "toe": 4,
+          "side": "R",
+          "scale": 1,
+          "x": 0.1801,
+          "y": -0.0721,
+          "z": 0.0285,
+          "rx": 0.0,
+          "ry": -6.3,
+          "rz": 13.3
+        },
+        "r5": {
+          "visible": true,
+          "suffix": "_r5c",
+          "bone": "SKEL_R_Foot",
+          "toe": 5,
+          "side": "R",
+          "scale": 1,
+          "x": 0.1718,
+          "y": -0.0804,
+          "z": 0.0378,
+          "rx": 0.0,
+          "ry": -6.3,
+          "rz": 13.3
+        }
+      }
+    },
+    "heel_open_neg5": {
+      "kind": "open",
+      "toes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "spots": {
+        "l1": {
+          "visible": true,
+          "suffix": "_l1",
+          "bone": "SKEL_L_Foot",
+          "toe": 1,
+          "side": "L",
+          "scale": 1,
+          "x": 0.1961,
+          "y": -0.0551,
+          "z": 0.0175,
+          "rx": 0.0,
+          "ry": 10.0,
+          "rz": 13.3
+        },
+        "l2": {
+          "visible": true,
+          "suffix": "_l2",
+          "bone": "SKEL_L_Foot",
+          "toe": 2,
+          "side": "L",
+          "scale": 1,
+          "x": 0.1959,
+          "y": -0.062,
+          "z": -0.0029,
+          "rx": 0.0,
+          "ry": 6.3,
+          "rz": 13.3
+        },
+        "l3": {
+          "visible": true,
+          "suffix": "_l3",
+          "bone": "SKEL_L_Foot",
+          "toe": 3,
+          "side": "L",
+          "scale": 1,
+          "x": 0.1897,
+          "y": -0.0648,
+          "z": -0.0153,
+          "rx": 0.0,
+          "ry": 6.3,
+          "rz": 13.3
+        },
+        "l4": {
+          "visible": true,
+          "suffix": "_l4",
+          "bone": "SKEL_L_Foot",
+          "toe": 4,
+          "side": "L",
+          "scale": 1,
+          "x": 0.1801,
+          "y": -0.0721,
+          "z": -0.0285,
+          "rx": 0.0,
+          "ry": 6.3,
+          "rz": 13.3
+        },
+        "l5": {
+          "visible": true,
+          "suffix": "_l5",
+          "bone": "SKEL_L_Foot",
+          "toe": 5,
+          "side": "L",
+          "scale": 1,
+          "x": 0.1718,
+          "y": -0.0804,
+          "z": -0.0378,
+          "rx": 0.0,
+          "ry": 6.3,
+          "rz": 13.3
+        },
+        "r1": {
+          "visible": true,
+          "suffix": "_r1",
+          "bone": "SKEL_R_Foot",
+          "toe": 1,
+          "side": "R",
+          "scale": 1,
+          "x": 0.1961,
+          "y": -0.0551,
+          "z": -0.0175,
+          "rx": 0.0,
+          "ry": -10.0,
+          "rz": 13.3
+        },
+        "r2": {
+          "visible": true,
+          "suffix": "_r2",
+          "bone": "SKEL_R_Foot",
+          "toe": 2,
+          "side": "R",
+          "scale": 1,
+          "x": 0.1959,
+          "y": -0.062,
+          "z": 0.0029,
+          "rx": 0.0,
+          "ry": -6.3,
+          "rz": 13.3
+        },
+        "r3": {
+          "visible": true,
+          "suffix": "_r3",
+          "bone": "SKEL_R_Foot",
+          "toe": 3,
+          "side": "R",
+          "scale": 1,
+          "x": 0.1897,
+          "y": -0.0648,
+          "z": 0.0153,
+          "rx": 0.0,
+          "ry": -6.3,
+          "rz": 13.3
+        },
+        "r4": {
+          "visible": true,
+          "suffix": "_r4",
+          "bone": "SKEL_R_Foot",
+          "toe": 4,
+          "side": "R",
+          "scale": 1,
+          "x": 0.1801,
+          "y": -0.0721,
+          "z": 0.0285,
+          "rx": 0.0,
+          "ry": -6.3,
+          "rz": 13.3
+        },
+        "r5": {
+          "visible": true,
+          "suffix": "_r5",
+          "bone": "SKEL_R_Foot",
+          "toe": 5,
+          "side": "R",
+          "scale": 1,
+          "x": 0.1718,
+          "y": -0.0804,
+          "z": 0.0378,
+          "rx": 0.0,
+          "ry": -6.3,
+          "rz": 13.3
+        }
+      }
+    },
+    "heel_open_neg8": {
+      "kind": "open",
+      "toes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "spots": {
+        "l1": {
+          "visible": true,
+          "suffix": "_l1",
+          "bone": "SKEL_L_Foot",
+          "toe": 1,
+          "side": "L",
+          "scale": 1,
+          "x": 0.1961,
+          "y": -0.0551,
+          "z": 0.0175,
+          "rx": 0.0,
+          "ry": 10.0,
+          "rz": 13.3
+        },
+        "l2": {
+          "visible": true,
+          "suffix": "_l2",
+          "bone": "SKEL_L_Foot",
+          "toe": 2,
+          "side": "L",
+          "scale": 1,
+          "x": 0.1959,
+          "y": -0.062,
+          "z": -0.0029,
+          "rx": 0.0,
+          "ry": 6.3,
+          "rz": 13.3
+        },
+        "l3": {
+          "visible": true,
+          "suffix": "_l3",
+          "bone": "SKEL_L_Foot",
+          "toe": 3,
+          "side": "L",
+          "scale": 1,
+          "x": 0.1897,
+          "y": -0.0648,
+          "z": -0.0153,
+          "rx": 0.0,
+          "ry": 6.3,
+          "rz": 13.3
+        },
+        "l4": {
+          "visible": true,
+          "suffix": "_l4",
+          "bone": "SKEL_L_Foot",
+          "toe": 4,
+          "side": "L",
+          "scale": 1,
+          "x": 0.1801,
+          "y": -0.0721,
+          "z": -0.0285,
+          "rx": 0.0,
+          "ry": 6.3,
+          "rz": 13.3
+        },
+        "l5": {
+          "visible": true,
+          "suffix": "_l5",
+          "bone": "SKEL_L_Foot",
+          "toe": 5,
+          "side": "L",
+          "scale": 1,
+          "x": 0.1718,
+          "y": -0.0804,
+          "z": -0.0378,
+          "rx": 0.0,
+          "ry": 6.3,
+          "rz": 13.3
+        },
+        "r1": {
+          "visible": true,
+          "suffix": "_r1",
+          "bone": "SKEL_R_Foot",
+          "toe": 1,
+          "side": "R",
+          "scale": 1,
+          "x": 0.1961,
+          "y": -0.0551,
+          "z": -0.0175,
+          "rx": 0.0,
+          "ry": -10.0,
+          "rz": 13.3
+        },
+        "r2": {
+          "visible": true,
+          "suffix": "_r2",
+          "bone": "SKEL_R_Foot",
+          "toe": 2,
+          "side": "R",
+          "scale": 1,
+          "x": 0.1959,
+          "y": -0.062,
+          "z": 0.0029,
+          "rx": 0.0,
+          "ry": -6.3,
+          "rz": 13.3
+        },
+        "r3": {
+          "visible": true,
+          "suffix": "_r3",
+          "bone": "SKEL_R_Foot",
+          "toe": 3,
+          "side": "R",
+          "scale": 1,
+          "x": 0.1897,
+          "y": -0.0648,
+          "z": 0.0153,
+          "rx": 0.0,
+          "ry": -6.3,
+          "rz": 13.3
+        },
+        "r4": {
+          "visible": true,
+          "suffix": "_r4",
+          "bone": "SKEL_R_Foot",
+          "toe": 4,
+          "side": "R",
+          "scale": 1,
+          "x": 0.1801,
+          "y": -0.0721,
+          "z": 0.0285,
+          "rx": 0.0,
+          "ry": -6.3,
+          "rz": 13.3
+        },
+        "r5": {
+          "visible": true,
+          "suffix": "_r5",
+          "bone": "SKEL_R_Foot",
+          "toe": 5,
+          "side": "R",
+          "scale": 1,
+          "x": 0.1718,
+          "y": -0.0804,
+          "z": 0.0378,
+          "rx": 0.0,
+          "ry": -6.3,
+          "rz": 13.3
+        }
+      }
+    },
+    "heel_open_pos6": {
+      "kind": "open",
+      "toes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "spots": {
+        "l1": {
+          "visible": true,
+          "suffix": "_l1",
+          "bone": "SKEL_L_Foot",
+          "toe": 1,
+          "side": "L",
+          "scale": 1,
+          "x": 0.1961,
+          "y": -0.0551,
+          "z": 0.0175,
+          "rx": 0.0,
+          "ry": 10.0,
+          "rz": 13.3
+        },
+        "l2": {
+          "visible": true,
+          "suffix": "_l2",
+          "bone": "SKEL_L_Foot",
+          "toe": 2,
+          "side": "L",
+          "scale": 1,
+          "x": 0.1959,
+          "y": -0.062,
+          "z": -0.0029,
+          "rx": 0.0,
+          "ry": 6.3,
+          "rz": 13.3
+        },
+        "l3": {
+          "visible": true,
+          "suffix": "_l3",
+          "bone": "SKEL_L_Foot",
+          "toe": 3,
+          "side": "L",
+          "scale": 1,
+          "x": 0.1897,
+          "y": -0.0648,
+          "z": -0.0153,
+          "rx": 0.0,
+          "ry": 6.3,
+          "rz": 13.3
+        },
+        "l4": {
+          "visible": true,
+          "suffix": "_l4",
+          "bone": "SKEL_L_Foot",
+          "toe": 4,
+          "side": "L",
+          "scale": 1,
+          "x": 0.1801,
+          "y": -0.0721,
+          "z": -0.0285,
+          "rx": 0.0,
+          "ry": 6.3,
+          "rz": 13.3
+        },
+        "l5": {
+          "visible": true,
+          "suffix": "_l5",
+          "bone": "SKEL_L_Foot",
+          "toe": 5,
+          "side": "L",
+          "scale": 1,
+          "x": 0.1718,
+          "y": -0.0804,
+          "z": -0.0378,
+          "rx": 0.0,
+          "ry": 6.3,
+          "rz": 13.3
+        },
+        "r1": {
+          "visible": true,
+          "suffix": "_r1",
+          "bone": "SKEL_R_Foot",
+          "toe": 1,
+          "side": "R",
+          "scale": 1,
+          "x": 0.1961,
+          "y": -0.0551,
+          "z": -0.0175,
+          "rx": 0.0,
+          "ry": -10.0,
+          "rz": 13.3
+        },
+        "r2": {
+          "visible": true,
+          "suffix": "_r2",
+          "bone": "SKEL_R_Foot",
+          "toe": 2,
+          "side": "R",
+          "scale": 1,
+          "x": 0.1959,
+          "y": -0.062,
+          "z": 0.0029,
+          "rx": 0.0,
+          "ry": -6.3,
+          "rz": 13.3
+        },
+        "r3": {
+          "visible": true,
+          "suffix": "_r3",
+          "bone": "SKEL_R_Foot",
+          "toe": 3,
+          "side": "R",
+          "scale": 1,
+          "x": 0.1897,
+          "y": -0.0648,
+          "z": 0.0153,
+          "rx": 0.0,
+          "ry": -6.3,
+          "rz": 13.3
+        },
+        "r4": {
+          "visible": true,
+          "suffix": "_r4",
+          "bone": "SKEL_R_Foot",
+          "toe": 4,
+          "side": "R",
+          "scale": 1,
+          "x": 0.1801,
+          "y": -0.0721,
+          "z": 0.0285,
+          "rx": 0.0,
+          "ry": -6.3,
+          "rz": 13.3
+        },
+        "r5": {
+          "visible": true,
+          "suffix": "_r5",
+          "bone": "SKEL_R_Foot",
+          "toe": 5,
+          "side": "R",
+          "scale": 1,
+          "x": 0.1718,
+          "y": -0.0804,
+          "z": 0.0378,
+          "rx": 0.0,
+          "ry": -6.3,
+          "rz": 13.3
+        }
+      }
+    }
+  },
+  "shoes": {
+    "2BEAB321": {
+      "template": "heel_open_pos6",
+      "drawable": "shoescourts_fr1_002_slider_hh_full",
+      "kind": "open"
+    },
+    "4526856C": {
+      "template": "heel_open_pos6",
+      "drawable": "shoescourts_fr1_002_slider_hh_full",
+      "kind": "open"
+    },
+    "536C21F7": {
+      "template": "heel_open_pos6",
+      "drawable": "shoescourts_fr1_002_slider_hh_full",
+      "kind": "open"
+    },
+    "7010C858": {
+      "template": "heel_open_pos6",
+      "drawable": "shoescourts_fr1_002_slider_hh_full",
+      "kind": "open"
+    },
+    "95B4268A": {
+      "template": "heel_open_pos6",
+      "drawable": "shoescourts_fr1_002_slider_hh_full",
+      "kind": "open"
+    },
+    "AF9B187F": {
+      "template": "heel_open_pos6",
+      "drawable": "shoescourts_fr1_002_slider_hh_full",
+      "kind": "open"
+    },
+    "C1BCFEA0": {
+      "template": "heel_open_pos6",
+      "drawable": "shoescourts_fr1_002_slider_hh_full",
+      "kind": "open"
+    },
+    "E386422D": {
+      "template": "heel_open_pos6",
+      "drawable": "shoescourts_fr1_002_slider_hh_full",
+      "kind": "open"
+    },
+    "6CCD09F2": {
+      "template": "heel_open_neg5",
+      "drawable": "shoescourts_fr1_009_low_hh_full",
+      "kind": "open"
+    },
+    "74F32B48": {
+      "template": "heel_open_neg5",
+      "drawable": "shoescourts_fr1_009_low_hh_full",
+      "kind": "open"
+    },
+    "0780BB38": {
+      "template": "heel_mule_peep3",
+      "drawable": "shoescourts_fr1_010_slider_hh_full",
+      "kind": "peep"
+    },
+    "0BCEB7B2": {
+      "template": "heel_mule_peep3",
+      "drawable": "shoescourts_fr1_010_slider_hh_full",
+      "kind": "peep"
+    },
+    "0E2D08CE": {
+      "template": "heel_mule_peep3",
+      "drawable": "shoescourts_fr1_010_slider_hh_full",
+      "kind": "peep"
+    },
+    "1BF9D808": {
+      "template": "heel_mule_peep3",
+      "drawable": "shoescourts_fr1_010_slider_hh_full",
+      "kind": "peep"
+    },
+    "31B30392": {
+      "template": "heel_mule_peep3",
+      "drawable": "shoescourts_fr1_010_slider_hh_full",
+      "kind": "peep"
+    },
+    "376BB2F7": {
+      "template": "heel_mule_peep3",
+      "drawable": "shoescourts_fr1_010_slider_hh_full",
+      "kind": "peep"
+    },
+    "4368A6FD": {
+      "template": "heel_mule_peep3",
+      "drawable": "shoescourts_fr1_010_slider_hh_full",
+      "kind": "peep"
+    },
+    "45A2CF65": {
+      "template": "heel_mule_peep3",
+      "drawable": "shoescourts_fr1_010_slider_hh_full",
+      "kind": "peep"
+    },
+    "551ECA69": {
+      "template": "heel_mule_peep3",
+      "drawable": "shoescourts_fr1_010_slider_hh_full",
+      "kind": "peep"
+    },
+    "66EB6E02": {
+      "template": "heel_mule_peep3",
+      "drawable": "shoescourts_fr1_010_slider_hh_full",
+      "kind": "peep"
+    },
+    "6DA51F69": {
+      "template": "heel_mule_peep3",
+      "drawable": "shoescourts_fr1_010_slider_hh_full",
+      "kind": "peep"
+    },
+    "8ABA5993": {
+      "template": "heel_mule_peep3",
+      "drawable": "shoescourts_fr1_010_slider_hh_full",
+      "kind": "peep"
+    },
+    "9BEEFBFC": {
+      "template": "heel_mule_peep3",
+      "drawable": "shoescourts_fr1_010_slider_hh_full",
+      "kind": "peep"
+    },
+    "AA248081": {
+      "template": "heel_mule_peep3",
+      "drawable": "shoescourts_fr1_010_slider_hh_full",
+      "kind": "peep"
+    },
+    "C9E049E9": {
+      "template": "heel_mule_peep3",
+      "drawable": "shoescourts_fr1_010_slider_hh_full",
+      "kind": "peep"
+    },
+    "D94DDED3": {
+      "template": "heel_mule_peep3",
+      "drawable": "shoescourts_fr1_010_slider_hh_full",
+      "kind": "peep"
+    },
+    "E742EE9B": {
+      "template": "heel_mule_peep3",
+      "drawable": "shoescourts_fr1_010_slider_hh_full",
+      "kind": "peep"
+    },
+    "F387AB20": {
+      "template": "heel_mule_peep3",
+      "drawable": "shoescourts_fr1_010_slider_hh_full",
+      "kind": "peep"
+    },
+    "F98D132F": {
+      "template": "heel_mule_peep3",
+      "drawable": "shoescourts_fr1_010_slider_hh_full",
+      "kind": "peep"
+    },
+    "0B8DF001": {
+      "template": "heel_open_neg8",
+      "drawable": "shoescourts_fr1_015_low_hh_full",
+      "kind": "open"
+    },
+    "2837B2DA": {
+      "template": "heel_open_neg8",
+      "drawable": "shoescourts_fr1_015_low_hh_full",
+      "kind": "open"
+    },
+    "3AD7936B": {
+      "template": "heel_open_neg8",
+      "drawable": "shoescourts_fr1_015_low_hh_full",
+      "kind": "open"
+    },
+    "40BF0C35": {
+      "template": "heel_open_neg8",
+      "drawable": "shoescourts_fr1_015_low_hh_full",
+      "kind": "open"
+    },
+    "47234921": {
+      "template": "heel_open_neg8",
+      "drawable": "shoescourts_fr1_015_low_hh_full",
+      "kind": "open"
+    },
+    "57091078": {
+      "template": "heel_open_neg8",
+      "drawable": "shoescourts_fr1_015_low_hh_full",
+      "kind": "open"
+    },
+    "6DA1F8FF": {
+      "template": "heel_open_neg8",
+      "drawable": "shoescourts_fr1_015_low_hh_full",
+      "kind": "open"
+    },
+    "92D3D2BD": {
+      "template": "heel_open_neg8",
+      "drawable": "shoescourts_fr1_015_low_hh_full",
+      "kind": "open"
+    },
+    "968FB608": {
+      "template": "heel_open_neg8",
+      "drawable": "shoescourts_fr1_015_low_hh_full",
+      "kind": "open"
+    },
+    "ABDDBA20": {
+      "template": "heel_open_neg8",
+      "drawable": "shoescourts_fr1_015_low_hh_full",
+      "kind": "open"
+    },
+    "B06A4339": {
+      "template": "heel_open_neg8",
+      "drawable": "shoescourts_fr1_015_low_hh_full",
+      "kind": "open"
+    },
+    "C2AEE7C2": {
+      "template": "heel_open_neg8",
+      "drawable": "shoescourts_fr1_015_low_hh_full",
+      "kind": "open"
+    },
+    "D37F096A": {
+      "template": "heel_open_neg8",
+      "drawable": "shoescourts_fr1_015_low_hh_full",
+      "kind": "open"
+    },
+    "DC3F3DC2": {
+      "template": "heel_open_neg8",
+      "drawable": "shoescourts_fr1_015_low_hh_full",
+      "kind": "open"
+    },
+    "E4E0AC2D": {
+      "template": "heel_open_neg8",
+      "drawable": "shoescourts_fr1_015_low_hh_full",
+      "kind": "open"
+    },
+    "FA01D66F": {
+      "template": "heel_open_neg8",
+      "drawable": "shoescourts_fr1_015_low_hh_full",
+      "kind": "open"
+    },
+    "52763997": {
+      "template": "heel_open_pos6",
+      "drawable": "shoescourts_fr1_020_slider_hh_full",
+      "kind": "open"
+    },
+    "801094C7": {
+      "template": "heel_open_pos6",
+      "drawable": "shoescourts_fr1_020_slider_hh_full",
+      "kind": "open"
+    },
+    "8FC8B43F": {
+      "template": "heel_open_pos6",
+      "drawable": "shoescourts_fr1_020_slider_hh_full",
+      "kind": "open"
+    },
+    "A49D5DE0": {
+      "template": "heel_open_pos6",
+      "drawable": "shoescourts_fr1_020_slider_hh_full",
+      "kind": "open"
+    },
+    "AF7B739C": {
+      "template": "heel_open_pos6",
+      "drawable": "shoescourts_fr1_020_slider_hh_full",
+      "kind": "open"
+    },
+    "BB2FDD65": {
+      "template": "heel_open_pos6",
+      "drawable": "shoescourts_fr1_020_slider_hh_full",
+      "kind": "open"
+    },
+    "0184EA77": {
+      "template": "flat_fb_10mm",
+      "drawable": "shoesflipflops_fr1_000_slider_fh_full",
+      "kind": "open"
+    },
+    "0277EB31": {
+      "template": "flat_fb_10mm",
+      "drawable": "shoesflipflops_fr1_000_slider_fh_full",
+      "kind": "open"
+    },
+    "0F4A84D6": {
+      "template": "flat_fb_10mm",
+      "drawable": "shoesflipflops_fr1_000_slider_fh_full",
+      "kind": "open"
+    },
+    "4D1EC808": {
+      "template": "flat_fb_10mm",
+      "drawable": "shoesflipflops_fr1_000_slider_fh_full",
+      "kind": "open"
+    },
+    "57D015E8": {
+      "template": "flat_fb_10mm",
+      "drawable": "shoesflipflops_fr1_000_slider_fh_full",
+      "kind": "open"
+    },
+    "61172876": {
+      "template": "flat_fb_10mm",
+      "drawable": "shoesflipflops_fr1_000_slider_fh_full",
+      "kind": "open"
+    },
+    "768CD489": {
+      "template": "flat_fb_10mm",
+      "drawable": "shoesflipflops_fr1_000_slider_fh_full",
+      "kind": "open"
+    },
+    "93388DE0": {
+      "template": "flat_fb_10mm",
+      "drawable": "shoesflipflops_fr1_000_slider_fh_full",
+      "kind": "open"
+    },
+    "94B88FB4": {
+      "template": "flat_fb_10mm",
+      "drawable": "shoesflipflops_fr1_000_slider_fh_full",
+      "kind": "open"
+    },
+    "9DF6A35C": {
+      "template": "flat_fb_10mm",
+      "drawable": "shoesflipflops_fr1_000_slider_fh_full",
+      "kind": "open"
+    },
+    "9E0BA25A": {
+      "template": "flat_fb_10mm",
+      "drawable": "shoesflipflops_fr1_000_slider_fh_full",
+      "kind": "open"
+    },
+    "AFE8473F": {
+      "template": "flat_fb_10mm",
+      "drawable": "shoesflipflops_fr1_000_slider_fh_full",
+      "kind": "open"
+    },
+    "B04646CF": {
+      "template": "flat_fb_10mm",
+      "drawable": "shoesflipflops_fr1_000_slider_fh_full",
+      "kind": "open"
+    },
+    "B5EDD222": {
+      "template": "flat_fb_10mm",
+      "drawable": "shoesflipflops_fr1_000_slider_fh_full",
+      "kind": "open"
+    },
+    "C58C715F": {
+      "template": "flat_fb_10mm",
+      "drawable": "shoesflipflops_fr1_000_slider_fh_full",
+      "kind": "open"
+    },
+    "CDFC1171": {
+      "template": "flat_fb_10mm",
+      "drawable": "shoesflipflops_fr1_000_slider_fh_full",
+      "kind": "open"
+    },
+    "CE1A039E": {
+      "template": "flat_fb_10mm",
+      "drawable": "shoesflipflops_fr1_000_slider_fh_full",
+      "kind": "open"
+    },
+    "D6C55241": {
+      "template": "flat_fb_10mm",
+      "drawable": "shoesflipflops_fr1_000_slider_fh_full",
+      "kind": "open"
+    },
+    "DB941D6A": {
+      "template": "flat_fb_10mm",
+      "drawable": "shoesflipflops_fr1_000_slider_fh_full",
+      "kind": "open"
+    },
+    "E003A771": {
+      "template": "flat_fb_10mm",
+      "drawable": "shoesflipflops_fr1_000_slider_fh_full",
+      "kind": "open"
+    },
+    "0CC8998D": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "1EBB3D72": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "28425634": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "317C62F4": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "39BA8248": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "3A0882EC": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "431E0637": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "468412B7": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "4BB32641": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "4C58201F": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "4D28A924": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "53BDA776": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "56E9BAC8": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "5845B63A": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "5E504B73": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "656ACAD0": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "7085EFDE": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "7863F0C2": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "7B8B7CC5": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "89EF93D9": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "92FE34D2": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "943EF996": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "A4B71361": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "B729FD29": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "B96D01AF": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "BED2FD9F": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "C616DC84": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "CB5B5E93": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "D6C83341": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "E0B64169": {
+      "template": "flat_fb_15mm",
+      "drawable": "shoesflipflops_fr1_001_slider_fh_full",
+      "kind": "open"
+    },
+    "01732501": {
+      "template": "flat_fb_16mm",
+      "drawable": "shoesflipflops_fr1_002_slider_fh_full",
+      "kind": "open"
+    },
+    "06E4F657": {
+      "template": "flat_fb_16mm",
+      "drawable": "shoesflipflops_fr1_002_slider_fh_full",
+      "kind": "open"
+    },
+    "0ECEBFAC": {
+      "template": "flat_fb_16mm",
+      "drawable": "shoesflipflops_fr1_002_slider_fh_full",
+      "kind": "open"
+    },
+    "251FEC5A": {
+      "template": "flat_fb_16mm",
+      "drawable": "shoesflipflops_fr1_002_slider_fh_full",
+      "kind": "open"
+    },
+    "56AD8962": {
+      "template": "flat_fb_16mm",
+      "drawable": "shoesflipflops_fr1_002_slider_fh_full",
+      "kind": "open"
+    },
+    "5747FD09": {
+      "template": "flat_fb_16mm",
+      "drawable": "shoesflipflops_fr1_002_slider_fh_full",
+      "kind": "open"
+    },
+    "9C42DA8A": {
+      "template": "flat_fb_16mm",
+      "drawable": "shoesflipflops_fr1_002_slider_fh_full",
+      "kind": "open"
+    },
+    "AEB1A8C2": {
+      "template": "flat_fb_16mm",
+      "drawable": "shoesflipflops_fr1_002_slider_fh_full",
+      "kind": "open"
+    },
+    "CFC541A6": {
+      "template": "flat_fb_16mm",
+      "drawable": "shoesflipflops_fr1_002_slider_fh_full",
+      "kind": "open"
+    },
+    "DC93DB37": {
+      "template": "flat_fb_16mm",
+      "drawable": "shoesflipflops_fr1_002_slider_fh_full",
+      "kind": "open"
+    },
+    "F35708C9": {
+      "template": "flat_fb_16mm",
+      "drawable": "shoesflipflops_fr1_002_slider_fh_full",
+      "kind": "open"
+    },
+    "0B0192A2": {
+      "template": "flat_fb_14mm",
+      "drawable": "shoesflipflops_fr1_003_slider_fh_full",
+      "kind": "open"
+    },
+    "19D7304D": {
+      "template": "flat_fb_14mm",
+      "drawable": "shoesflipflops_fr1_003_slider_fh_full",
+      "kind": "open"
+    },
+    "3E5BF956": {
+      "template": "flat_fb_14mm",
+      "drawable": "shoesflipflops_fr1_003_slider_fh_full",
+      "kind": "open"
+    },
+    "64175963": {
+      "template": "flat_fb_14mm",
+      "drawable": "shoesflipflops_fr1_003_slider_fh_full",
+      "kind": "open"
+    },
+    "C22E80F5": {
+      "template": "flat_fb_14mm",
+      "drawable": "shoesflipflops_fr1_003_slider_fh_full",
+      "kind": "open"
+    },
+    "EC9455C8": {
+      "template": "flat_fb_14mm",
+      "drawable": "shoesflipflops_fr1_003_slider_fh_full",
+      "kind": "open"
+    },
+    "F85CED51": {
+      "template": "flat_fb_14mm",
+      "drawable": "shoesflipflops_fr1_003_slider_fh_full",
+      "kind": "open"
+    },
+    "0A01F673": {
+      "template": "flat_fb_7mm",
+      "drawable": "shoesflipflops_fr1_007_low_fh_full",
+      "kind": "open"
+    },
+    "140E8A88": {
+      "template": "flat_fb_7mm",
+      "drawable": "shoesflipflops_fr1_007_low_fh_full",
+      "kind": "open"
+    },
+    "158174AE": {
+      "template": "flat_fb_7mm",
+      "drawable": "shoesflipflops_fr1_007_low_fh_full",
+      "kind": "open"
+    },
+    "1C121A93": {
+      "template": "flat_fb_7mm",
+      "drawable": "shoesflipflops_fr1_007_low_fh_full",
+      "kind": "open"
+    },
+    "2E56BF1C": {
+      "template": "flat_fb_7mm",
+      "drawable": "shoesflipflops_fr1_007_low_fh_full",
+      "kind": "open"
+    },
+    "46AA8C32": {
+      "template": "flat_fb_7mm",
+      "drawable": "shoesflipflops_fr1_007_low_fh_full",
+      "kind": "open"
+    },
+    "4A32F6D0": {
+      "template": "flat_fb_7mm",
+      "drawable": "shoesflipflops_fr1_007_low_fh_full",
+      "kind": "open"
+    },
+    "4ECF2509": {
+      "template": "flat_fb_7mm",
+      "drawable": "shoesflipflops_fr1_007_low_fh_full",
+      "kind": "open"
+    },
+    "8EA27E46": {
+      "template": "flat_fb_7mm",
+      "drawable": "shoesflipflops_fr1_007_low_fh_full",
+      "kind": "open"
+    },
+    "D35A8925": {
+      "template": "flat_fb_7mm",
+      "drawable": "shoesflipflops_fr1_007_low_fh_full",
+      "kind": "open"
+    },
+    "E59D2DAA": {
+      "template": "flat_fb_7mm",
+      "drawable": "shoesflipflops_fr1_007_low_fh_full",
+      "kind": "open"
+    },
+    "3CEF814A": {
+      "template": "flat_fb_11mm",
+      "drawable": "shoesflipflops_fr1_008_slider_fh_full",
+      "kind": "open"
+    },
+    "50B825AA": {
+      "template": "flat_fb_11mm",
+      "drawable": "shoesflipflops_fr1_008_slider_fh_full",
+      "kind": "open"
+    },
+    "5ECAD8CC": {
+      "template": "flat_fb_11mm",
+      "drawable": "shoesflipflops_fr1_008_slider_fh_full",
+      "kind": "open"
+    },
+    "6B5EDAF7": {
+      "template": "flat_fb_11mm",
+      "drawable": "shoesflipflops_fr1_008_slider_fh_full",
+      "kind": "open"
+    },
+    "6E46CE67": {
+      "template": "flat_fb_11mm",
+      "drawable": "shoesflipflops_fr1_008_slider_fh_full",
+      "kind": "open"
+    },
+    "87661305": {
+      "template": "flat_fb_11mm",
+      "drawable": "shoesflipflops_fr1_008_slider_fh_full",
+      "kind": "open"
+    },
+    "A201C83C": {
+      "template": "flat_fb_11mm",
+      "drawable": "shoesflipflops_fr1_008_slider_fh_full",
+      "kind": "open"
+    },
+    "B3F26C1D": {
+      "template": "flat_fb_11mm",
+      "drawable": "shoesflipflops_fr1_008_slider_fh_full",
+      "kind": "open"
+    },
+    "EB355AA2": {
+      "template": "flat_fb_11mm",
+      "drawable": "shoesflipflops_fr1_008_slider_fh_full",
+      "kind": "open"
+    },
+    "86D309E3": {
+      "template": "flat_fb_14mm",
+      "drawable": "shoesflipflops_fr1_010_slider_fh_full",
+      "kind": "open"
+    },
+    "8A6BB258": {
+      "template": "flat_fb_14mm",
+      "drawable": "shoesflipflops_fr1_010_slider_fh_full",
+      "kind": "open"
+    },
+    "B40C6455": {
+      "template": "flat_fb_14mm",
+      "drawable": "shoesflipflops_fr1_010_slider_fh_full",
+      "kind": "open"
+    },
+    "E185BF47": {
+      "template": "flat_fb_14mm",
+      "drawable": "shoesflipflops_fr1_010_slider_fh_full",
+      "kind": "open"
+    },
+    "5159B317": {
+      "template": "flat_fb_14mm",
+      "drawable": "shoesflipflops_fr1_011_slider_fh_full",
+      "kind": "open"
+    },
+    "5751B4AE": {
+      "template": "flat_fb_14mm",
+      "drawable": "shoesflipflops_fr1_011_slider_fh_full",
+      "kind": "open"
+    },
+    "FEF82FBE": {
+      "template": "flat_fb_14mm",
+      "drawable": "shoesflipflops_fr1_011_slider_fh_full",
+      "kind": "open"
+    },
+    "0DCC37C7": {
+      "template": "flat_fb_16mm",
+      "drawable": "shoessandals_fr1_003_low_fh_full",
+      "kind": "open"
+    },
+    "2BF168D8": {
+      "template": "flat_fb_16mm",
+      "drawable": "shoessandals_fr1_003_low_fh_full",
+      "kind": "open"
+    },
+    "56D5AEB6": {
+      "template": "flat_fb_16mm",
+      "drawable": "shoessandals_fr1_003_low_fh_full",
+      "kind": "open"
+    },
+    "7884F214": {
+      "template": "flat_fb_16mm",
+      "drawable": "shoessandals_fr1_003_low_fh_full",
+      "kind": "open"
+    },
+    "ABD158AC": {
+      "template": "flat_fb_16mm",
+      "drawable": "shoessandals_fr1_003_low_fh_full",
+      "kind": "open"
+    },
+    "BD9BFC41": {
+      "template": "flat_fb_16mm",
+      "drawable": "shoessandals_fr1_003_low_fh_full",
+      "kind": "open"
+    },
+    "C33E0785": {
+      "template": "flat_fb_16mm",
+      "drawable": "shoessandals_fr1_003_low_fh_full",
+      "kind": "open"
+    },
+    "D5102B29": {
+      "template": "flat_fb_16mm",
+      "drawable": "shoessandals_fr1_003_low_fh_full",
+      "kind": "open"
+    },
+    "0B451C21": {
+      "template": "flat_fb_6mm",
+      "drawable": "shoessandals_fr1_006_low_fh_full",
+      "kind": "open"
+    },
+    "1955EC51": {
+      "template": "flat_fb_6mm",
+      "drawable": "shoessandals_fr1_006_low_fh_full",
+      "kind": "open"
+    },
+    "3D17FFC6": {
+      "template": "flat_fb_6mm",
+      "drawable": "shoessandals_fr1_006_low_fh_full",
+      "kind": "open"
+    },
+    "4EDCA34F": {
+      "template": "flat_fb_6mm",
+      "drawable": "shoessandals_fr1_006_low_fh_full",
+      "kind": "open"
+    },
+    "67BA550A": {
+      "template": "flat_fb_6mm",
+      "drawable": "shoessandals_fr1_006_low_fh_full",
+      "kind": "open"
+    },
+    "71FD6990": {
+      "template": "flat_fb_6mm",
+      "drawable": "shoessandals_fr1_006_low_fh_full",
+      "kind": "open"
+    },
+    "A0D3C73C": {
+      "template": "flat_fb_6mm",
+      "drawable": "shoessandals_fr1_006_low_fh_full",
+      "kind": "open"
+    },
+    "0108D9C1": {
+      "template": "flat_fb_6mm",
+      "drawable": "shoessandals_fr1_008_slider_fh_full",
+      "kind": "open"
+    },
+    "09013EF0": {
+      "template": "flat_fb_6mm",
+      "drawable": "shoessandals_fr1_008_slider_fh_full",
+      "kind": "open"
+    },
+    "50CF12BD": {
+      "template": "flat_fb_6mm",
+      "drawable": "shoessandals_fr1_008_slider_fh_full",
+      "kind": "open"
+    },
+    "6310B740": {
+      "template": "flat_fb_6mm",
+      "drawable": "shoessandals_fr1_008_slider_fh_full",
+      "kind": "open"
+    },
+    "64F25ADD": {
+      "template": "flat_fb_6mm",
+      "drawable": "shoessandals_fr1_008_slider_fh_full",
+      "kind": "open"
+    },
+    "7641DDA2": {
+      "template": "flat_fb_6mm",
+      "drawable": "shoessandals_fr1_008_slider_fh_full",
+      "kind": "open"
+    },
+    "86907E3F": {
+      "template": "flat_fb_6mm",
+      "drawable": "shoessandals_fr1_008_slider_fh_full",
+      "kind": "open"
+    },
+    "88E482EB": {
+      "template": "flat_fb_6mm",
+      "drawable": "shoessandals_fr1_008_slider_fh_full",
+      "kind": "open"
+    },
+    "9A9A2656": {
+      "template": "flat_fb_6mm",
+      "drawable": "shoessandals_fr1_008_slider_fh_full",
+      "kind": "open"
+    },
+    "01627BEE": {
+      "template": "flat_peep4_5mm",
+      "drawable": "shoessandals_fr1_012_slider_fh_full",
+      "kind": "peep"
+    },
+    "83EFDD5E": {
+      "template": "flat_peep4_5mm",
+      "drawable": "shoessandals_fr1_012_slider_fh_full",
+      "kind": "peep"
+    },
+    "8FA8187B": {
+      "template": "flat_peep4_5mm",
+      "drawable": "shoessandals_fr1_012_slider_fh_full",
+      "kind": "peep"
+    },
+    "944DD63C": {
+      "template": "flat_peep4_5mm",
+      "drawable": "shoessandals_fr1_012_slider_fh_full",
+      "kind": "peep"
+    },
+    "A01CB964": {
+      "template": "flat_peep4_5mm",
+      "drawable": "shoessandals_fr1_012_slider_fh_full",
+      "kind": "peep"
+    },
+    "B22B5D81": {
+      "template": "flat_peep4_5mm",
+      "drawable": "shoessandals_fr1_012_slider_fh_full",
+      "kind": "peep"
+    },
+    "C7DC942B": {
+      "template": "flat_peep4_5mm",
+      "drawable": "shoessandals_fr1_012_slider_fh_full",
+      "kind": "peep"
+    },
+    "DC83B231": {
+      "template": "flat_peep4_5mm",
+      "drawable": "shoessandals_fr1_012_slider_fh_full",
+      "kind": "peep"
+    }
+  }
+}

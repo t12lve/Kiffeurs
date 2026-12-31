@@ -345,6 +345,7 @@ def compute_anatomical_fields(attrs: dict[str, np.ndarray], w: int, h: int) -> d
     nail_box_l = smoothstep(0.080, 0.073, u_grid) * smoothstep(0.944, 0.952, v_grid)
     nail_box_r = smoothstep(0.920, 0.927, u_grid) * smoothstep(0.944, 0.952, v_grid)
     corner_keep = 1.0 - np.clip(nail_box_l + nail_box_r, 0.0, 1.0)
+    toenail_plate_mask = cov * np.clip(nail_box_l + nail_box_r, 0.0, 1.0) * smoothstep(-0.04, -0.06, py)
     foot_mask = cov * smoothstep(-0.855, -0.905, pz) * smoothstep(0.77, 0.815, v_grid) * corner_keep
 
     # Distinct anatomical regions from 3D normal & height
@@ -546,6 +547,7 @@ def compute_anatomical_fields(attrs: dict[str, np.ndarray], w: int, h: int) -> d
         "ball_mask": ball_mask,
         "toe_sole_mask": toe_sole_mask,
         "nail_zone_mask": nail_zone_mask,
+        "toenail_plate_mask": toenail_plate_mask,
         "tendons": tendons,
         "height": height,
         "crease_depth": crease_depth,
@@ -704,6 +706,9 @@ def synthesize_preset(
     det_new_u8 = renormalize_rgb_normal(det_nx_f, det_ny_f, det_nz_f).astype(np.float32)
     # Keep R/G pixel-identical to stock above ankle while keeping Z valid for normal_map mip renormalization
     det_rg = np.clip(np.round(det_u8_stock[:, :, :2] * (1.0 - foot_m[:, :, None]) + det_new_u8[:, :, :2] * foot_m[:, :, None]), 0, 255)
+    # Flatten skin micro-bumps 85% toward neutral (128,128) on vanilla toenail UV islands for crisp mirror ribbons
+    tn5 = f5["toenail_plate_mask"][:, :, None]
+    det_rg = det_rg * (1.0 - 0.85 * tn5) + 128.0 * (0.85 * tn5)
     det_x = det_rg[:, :, 0] / 127.5 - 1.0
     det_y = det_rg[:, :, 1] / 127.5 - 1.0
     det_z = np.round((np.sqrt(np.clip(1.0 - np.clip(det_x * det_x + det_y * det_y, 0.0, 0.92), 0.08, 1.0)) * 0.5 + 0.5) * 255.0)
@@ -747,6 +752,9 @@ def synthesize_preset(
         b_new *= (1.0 - np.clip(f10["dirt_mask"] * 0.22 * cfg["dirt"], 0.0, 0.30))
 
     g_final = np.clip(g_ch * (1.0 - m10) + np.clip(g_new, 0.18, 0.96) * m10, 0.0, 1.0)
+    # Liquid-glass gel roughness (0.032) on vanilla toenail UV islands for crisp RT/SSR reflections (zero skin change)
+    tn10 = f10["toenail_plate_mask"]
+    g_final = np.clip(g_final * (1.0 - tn10) + 0.032 * tn10, 0.025, 1.0)
     b_final = np.clip(b_ch * (1.0 - m10) + np.clip(b_new, 0.30, 1.0) * m10, 0.0, 1.0)
     mat_rgba = np.stack([r_ch, g_final, b_final, a_ch], axis=-1)
     assert np.isfinite(mat_rgba).all(), f"{preset_id}: NaN/Inf in material"

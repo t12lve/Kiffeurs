@@ -7,19 +7,25 @@ local Words = require("@/words")
 local View = require("@/view")
 local Toes = require("@/toes")
 local Rings = require("@/rings")
+local Nails = require("@/nails")
 local Skin = require("@/skin")
 local Panel = require("@/panel")
 local Input = require("ui_kit_input")
 local Game = require("ui_kit_game")
 
 local VERSION = if vise.mod then vise.mod.version else "dev"
-local KEYS = { "F11", "K", "J", "END" } -- F5 to F10 belong to the runner
+local KEYS = { "O", "NUM1", "NUM3", "SUBTRACT" } -- zero-FXX: verified conflict-free vs Tequila/VISE/ReShade/bindings.ini/ShutterSix
 local LOOKS_MAX = 8
 
 local set = vise.storage.get("settings")
 if type(set) ~= "table" then set = {} end
 if set.lang ~= "en" then set.lang = "fr" end
-if not table.find(KEYS, set.key) then set.key = KEYS[1] end
+if type(set.key) == "string" and string.match(set.key, "^F%d+$") then
+    set.key = KEYS[1]
+    vise.storage.set("settings", set)
+elseif not table.find(KEYS, set.key) then
+    set.key = KEYS[1]
+end
 Words.lang = set.lang
 View.lamp = set.lamp ~= false
 local loves = vise.storage.get("loves")
@@ -29,8 +35,8 @@ if type(mine) ~= "table" then mine = {} end
 local function keep_settings() vise.storage.set("settings", set) end
 
 -- pages -------------------------------------------------------------------------------------------------------------
-Panel.tabs = { "toe", "ank", "ring", "hand", "skin", "look", "room", "set" }
-local PARTS = { "toe", "ank", "ring", "hand" }
+Panel.tabs = { "toe", "nail", "ank", "ring", "hand", "skin", "look", "room", "set" }
+local PARTS = { "toe", "nail", "ank", "ring", "hand" }
 local at = {} -- tab -> cursor
 local build -- redraws the page after a change
 
@@ -64,7 +70,7 @@ end
 
 local function keep_look()
     if #mine >= LOOKS_MAX then return end
-    table.insert(mine, 1, { toe = Closet.want.toe, ank = Closet.want.ank, ring = Closet.want.ring, hand = Closet.want.hand })
+    table.insert(mine, 1, { toe = Closet.want.toe, nail = Closet.want.nail, ank = Closet.want.ank, ring = Closet.want.ring, hand = Closet.want.hand })
     vise.storage.set("looks", mine)
 end
 
@@ -74,11 +80,13 @@ local function look_page()
         local swatches = {}
         for _, slot in PARTS do local c = rgb_of(slot, look[slot]); if c then table.insert(swatches, c) end end
         local on = true
-        for _, slot in PARTS do local id = look[slot] or "own"; if slot == "ring" and id == "none" then id = "own" end; if Closet.want[slot] ~= id then on = false end end
+        for _, slot in PARTS do local id = look[slot] or "own"; if (slot == "ring" or slot == "nail") and id == "none" then id = "own" end; if Closet.want[slot] ~= id then on = false end end
         table.insert(items, { name = name, say = say, swatches = swatches, on = on, love = love, fav = fav, look = look, pick = function() Closet.choose_all(look) end })
     end
     for i, look in mine do
-        add(look, string.format("%s %d", if Words.lang == "en" then "My look" else "Mon look", i), name_of("toe", look.toe) .. ", " .. name_of("ank", look.ank),
+        local sub = name_of("toe", look.toe) .. ", " .. name_of("ank", look.ank)
+        if look.nail and look.nail ~= "own" then sub = name_of("nail", look.nail) .. ", " .. sub end
+        add(look, string.format("%s %d", if Words.lang == "en" then "My look" else "Mon look", i), sub,
             function() table.remove(mine, i); vise.storage.set("looks", mine) end, true)
     end
     for _, look in Catalog.looks do add(look, Words.of(look), Words.of(look, "say")) end
@@ -174,7 +182,7 @@ local function preview()
     if Panel.tabs[Panel.tab] == "hand" then return { art = "hand", rgb = of("hand") or { 0.85, 0.66, 0.6 } } end
     local ring = look.ring or Closet.want.ring
     local poses = Catalog.find("ring", ring)
-    return { art = "foot", rgb = of("toe") or { 0.85, 0.66, 0.6 }, chain = of("ank"), rings = poses and poses.poses }
+    return { art = "foot", rgb = of("nail") or of("toe") or { 0.85, 0.66, 0.6 }, chain = of("ank"), rings = poses and poses.poses }
 end
 
 function build()
@@ -185,8 +193,9 @@ function build()
     Panel.preview = preview()
     Panel.status = Words.get(Closet.state)
     Panel.busy = Closet.state ~= "idle"
-    Panel.note = if Closet.why then Words.get(Closet.why) else nil
-    Panel.alert = Closet.why ~= nil and Closet.state == "idle"
+    local note_key = Closet.why or (if Closet.nails_paused then "nail_paused" else nil)
+    Panel.note = if note_key then Words.get(note_key) else nil
+    Panel.alert = note_key ~= nil and Closet.state == "idle"
 end
 
 -- app mailbox -------------------------------------------------------------------------------------------------------
@@ -212,7 +221,7 @@ local function mailbox()
     local f = if ok then fields(raw) else nil
     if not f or f.seq == seen then return end
     seen, ack = f.seq, tonumber(f.seq)
-    for _, slot in { "toe", "ank", "ring", "hand", "shoe" } do if f[slot] then Closet.choose(slot, f[slot]) end end
+    for _, slot in { "toe", "nail", "ank", "ring", "hand", "shoe" } do if f[slot] then Closet.choose(slot, f[slot]) end end
     if f.skin then Skin.choose(f.skin) end
     if f.pack then Skin.choose_pack(f.pack) end
     if f.view then View.show_named(f.view) end
@@ -231,6 +240,7 @@ local function tell()
     if away ~= "jason" and away ~= "absent" then away = nil end
     vise.storage.set("state", {
         v = VERSION, beat = beat, ack = ack, state = Closet.state, why = Closet.why or away or "", want = Closet.want, worn = Closet.worn,
+        nails_paused = Closet.nails_paused, shoe_kind = Closet.shoe_kind,
         skin = Skin.want, skin_on = Skin.applied, pack = Skin.pack,
         auto = Closet.auto, view = if View.at then View.list[View.at].id else "", zoom = View.zoom, lamp = View.lamp, wiggle = Toes.on, toes = Toes.ready(), lucia = away == nil,
     })
@@ -319,6 +329,10 @@ vise.on_tick(function(dt)
         if not ok then ring_pause = 5; vise.log("kiffeurs: rings " .. tostring(id))
         elseif slot == "ring" then Closet.ringed(id) else Closet.chained(id) end
     end
+    local nail_item = if Closet.nails_ok() then Catalog.find("nail", Closet.want.nail) else nil
+    local ok_n, nail_id = pcall(Nails.step, ped, nail_item, Closet.shoe_profile)
+    if not ok_n then ring_pause = 5; vise.log("kiffeurs: nails " .. tostring(nail_id))
+    else Closet.nailed(nail_id) end
 end)
 
 if vise.ui.available() then vise.ui.on_hud(Panel.draw) end
@@ -327,6 +341,7 @@ vise.on_unload(function(reason)
     View.close()
     Toes.stop()
     Rings.drop()
+    Nails.drop()
     -- the borrowed outfits are not released here: she may still wear a piece of them
 end)
 vise.log("kiffeurs " .. VERSION .. ": " .. string.format(Words.get("hello"), set.key))

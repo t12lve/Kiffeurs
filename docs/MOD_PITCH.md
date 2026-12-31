@@ -40,7 +40,7 @@ So instead of half-assing it, I gave it the exact same engineering treatment as 
 ⬇ **Download (`v1.1.0` Windows Installer & Portable ZIP):** https://github.com/t12lve/Kiffeurs/releases/latest
 
 **What's New in `v1.1.0`:**
-- **8th Tab — `Feet` (`Pieds`)** in both the `F11` drawer (now **8 tabs**) and `Kiffeurs.exe` (with **5 smooth 3D preview cards**).
+- **8th Tab — `Feet` (`Pieds`)** in both the `O` drawer (now **8 tabs**) and `Kiffeurs.exe` (with **5 smooth 3D preview cards**).
 - **4 HD `.dgtex` Foot Texture Packs** (*Clean Studio*, *Ultra Detail*, *Sandy Beach*, *Dirty Soles*) + 1-click *Vanilla* reset, targeting Lucia's 4 verified foot keys (`684784BDAAF9DD3C`, `5091E86DE6196BC3`, `9BAF566E90F2368A`, `B7A892D94937FDF0`).
 - **Instant Live Skin Toggles (ALL runners):** *Barefoot* (on/off), *Clean*, *Satin Sheen* (`0.45`), *Wet Feet* (`0.90`), plus *All as before* restore. (Fixed wet skin greying by removing `_SET_PED_VISUAL_WETNESS_RANGE(-2, 2)`.)
 - **Honest limits:** no 3D foot-shape mesh/morph editor; `.dgtex` packs require `vise-textures.asi` (VISE `1.2.0+` recommended) on DirectStorage/file-reading runners (Tequila Classic, LMB, Darner, Anachronic — live modes only on Tequila Native); *Wet Feet* adds a light shoulder sheen; *Dirty Soles* focuses grime underneath soles/heels.
@@ -74,7 +74,7 @@ On est entre adultes, aucun kinkshame ici : tout le monde savait qu'un vrai mod 
 ⬇ **Télécharger (`v1.1.0`, installeur Windows & ZIP portable) :** https://github.com/t12lve/Kiffeurs/releases/latest
 
 **Nouveautés `v1.1.0` :**
-- **8e onglet `Pieds`** dans le tiroir `F11` (**8 onglets**) et dans `Kiffeurs.exe` (**5 cartes d'aperçu 3D fluides**).
+- **8e onglet `Pieds`** dans le tiroir `O` (**8 onglets**) et dans `Kiffeurs.exe` (**5 cartes d'aperçu 3D fluides**).
 - **4 packs de textures HD `.dgtex`** (*Studio Propre*, *Ultra Détail*, *Plage Sablée*, *Pieds Sales*) + retour *Jeu d'origine*, sur les 4 clés vérifiées de Lucia (`684784BDAAF9DD3C`, `5091E86DE6196BC3`, `9BAF566E90F2368A`, `B7A892D94937FDF0`).
 - **Bascules peau instantanées (tous lanceurs) :** *Pieds nus* (on/off), *Pieds propres*, *Peau satinée* (`0.45`), *Pieds humides* (`0.90`) et *Tout comme avant*. (`_SET_PED_VISUAL_WETNESS_RANGE(-2, 2)` retiré après tests en jeu car il grisait la peau.)
 - **Limites assumées :** pas d'éditeur de forme 3D / morph sliders ; packs `.dgtex` via `vise-textures.asi` (VISE `1.2.0+` recommandé) sur lanceurs DirectStorage/lecture fichier (Tequila Classic, LMB, Darner, Anachronic — modes live uniquement sur Tequila Native) ; *Pieds humides* ajoute une légère brillance sur les épaules ; *Pieds Sales* concentre la crasse sous la plante et les talons.

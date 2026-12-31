@@ -30,21 +30,30 @@ try {
     foreach ($la in $places) {
         $moteur = Split-Path (Split-Path $la)
         $pieds = Join-Path $moteur 'mods\textures\kiffeurs_feet'
+        $ongles = Join-Path $moteur 'mods\textures\kiffeurs_ongles'
         if (Test-Path -LiteralPath $la) { Remove-Item -LiteralPath $la -Recurse -Force }
         if ($Retirer) {
             if (Test-Path -LiteralPath $pieds) { Remove-Item -LiteralPath $pieds -Recurse -Force }
+            if (Test-Path -LiteralPath $ongles) { Remove-Item -LiteralPath $ongles -Recurse -Force }
             Dire "Retiré : $la" "Removed: $la"; continue
         }
         New-Item -ItemType Directory -Force (Split-Path $la) | Out-Null
         Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'mod\kiffeurs') $la -Recurse
         $srcPieds = Join-Path $PSScriptRoot 'textures\clean'
         if (-not (Test-Path -LiteralPath $srcPieds)) { $srcPieds = Join-Path $PSScriptRoot 'mod\kiffeurs\textures\clean' }
+        $srcOngles = Join-Path $PSScriptRoot 'textures\ongles'
+        if (-not (Test-Path -LiteralPath $srcOngles)) { $srcOngles = Join-Path $PSScriptRoot 'mod\kiffeurs\textures\ongles' }
         if (Test-Path -LiteralPath (Join-Path $moteur 'plugins\vise-textures.asi')) {
             $moteursTex += $moteur
             if (Test-Path -LiteralPath $srcPieds) {
                 if (Test-Path -LiteralPath $pieds) { Remove-Item -LiteralPath $pieds -Recurse -Force }
                 New-Item -ItemType Directory -Force (Split-Path $pieds) | Out-Null
                 Copy-Item -LiteralPath $srcPieds $pieds -Recurse
+            }
+            if (Test-Path -LiteralPath $srcOngles) {
+                if (Test-Path -LiteralPath $ongles) { Remove-Item -LiteralPath $ongles -Recurse -Force }
+                New-Item -ItemType Directory -Force (Split-Path $ongles) | Out-Null
+                Copy-Item -LiteralPath $srcOngles $ongles -Recurse
             }
         }
         Dire "Installé : $la" "Installed: $la"
@@ -61,5 +70,5 @@ try {
             }
         }
     }
-    if ($Retirer) { Dire "Au prochain lancement, Lucia aura son look d'origine." "Next time you play, Lucia will have her own look back." } else { Dire "C'est prêt. Lancez le jeu avec JOUER, puis F11 en partie, ou ouvrez Kiffeurs.exe." "Ready. Start the game with the PLAY button, then press F11 in game, or open Kiffeurs.exe." }
+    if ($Retirer) { Dire "Au prochain lancement, Lucia aura son look d'origine." "Next time you play, Lucia will have her own look back." } else { Dire "C'est prêt. Lancez le jeu avec JOUER, puis la touche O en partie, ou ouvrez Kiffeurs.exe." "Ready. Start the game with the PLAY button, then press O in game, or open Kiffeurs.exe." }
 } catch { "$($_.Exception.Message)"; exit 1 }

@@ -3,7 +3,7 @@ import json, re, sys
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent
 MOD, APP = R / "mod/kiffeurs/scripts/lib/catalog.luau", R / "companion/ui/data/catalogue.js"
-SLOT = {"vernis": "toe", "bijoux": "ank", "bagues": "ring", "mains": "hand"}
+SLOT = {"vernis": "toe", "ongles": "nail", "bijoux": "ank", "bagues": "ring", "mains": "hand"}
 
 photo = lambda slot, i: "--verifier" not in sys.argv or (R / "companion/ui/photos" / f"{slot}_{i}.jpg").exists() # la photo se prend apres
 
@@ -17,7 +17,11 @@ def controle(c):
             assert all(re.fullmatch(r"#[0-9A-F]{6}", i[k].upper()) for k in ("couleur", "couleur2") if k in i), i["id"]
             for t in ("fr", "en", "mot_fr", "mot_en"): assert i[t].strip(), i["id"] + " " + t
             vus.add(i["id"]); assert photo(slot, i["id"]), "photo a prendre avec essai/photos.py : " + slot + "_" + i["id"]
-            if "modele" in i: assert (R / "modeles/kiffeurs" / (i["modele"] + ".obj")).exists() and (R / "mod/kiffeurs/assets" / (i["modele"] + ".png")).exists(), i["modele"]
+            if "modele" in i:
+                if cle == "ongles":
+                    assert (R / "mod/kiffeurs/assets" / (i["modele"] + ".png")).exists(), i["modele"]
+                else:
+                    assert (R / "modeles/kiffeurs" / (i["modele"] + ".obj")).exists() and (R / "mod/kiffeurs/assets" / (i["modele"] + ".png")).exists(), i["modele"]
             if cle == "bagues": assert i["poses"] and all(re.fullmatch(r"[LR][123]", x) for x in i["poses"]), i["id"]
             if cle == "bagues" or "modele" in i: assert "piece" not in i, i["id"]; continue
             assert re.fullmatch(r"[0-9A-F]{8}", i["piece"]), i["id"]
@@ -27,7 +31,7 @@ def controle(c):
         ids[slot] = vus
     for l in c["looks"]:
         assert photo("look", l["id"]), "photo a prendre avec essai/photos.py : look_" + l["id"]
-        for slot in ("toe", "ank", "ring", "hand"):
+        for slot in ("toe", "nail", "ank", "ring", "hand"):
             assert l.get(slot, "own") in ids[slot] | {"own"} | ({"none"} if slot in ("ank", "ring") else set()), l["id"] + " " + slot
 
 def luau(v):

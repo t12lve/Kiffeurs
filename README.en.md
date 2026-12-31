@@ -2,12 +2,12 @@
 
 # KiFFEURS
 
-**The connoisseur's pedicure, manicure & foot-jewelry suite for Lucia in GTA VI.**  
-20 toe polishes, 29 original Blender-sculpted jewels (23 toe rings & 6 ankle chains), 34 manicures, 13 signature looks, floor-level boudoir cameras, and a second-screen desktop app with 4K ShutterSix DLSS 5 capture — built for offline single-player PC.
+**The connoisseur's pedicure, 3D long toenails, manicure & foot-jewelry suite for Lucia in GTA VI.**  
+12 3D long toenails (Square & Rounded, smart shoe auto-pause), mirror-gloss RT/SSR `.dgtex` reflections on all vanilla nails, 20 toe polishes, 29 original Blender-sculpted jewels (23 toe rings & 6 ankle chains), 34 manicures, 16 signature looks, floor-level boudoir cameras, and a second-screen desktop app with 4K ShutterSix DLSS 5 capture — built for offline single-player PC.
 
 [Français](README.md) · **English** · [3D Showcase Site](https://t12lve.github.io/Kiffeurs/) · [Launch Film (YouTube)](https://youtu.be/mwYJzYPtdhc) · [Technical Specification](docs/specs/kiffeurs.en.md) · [Mod Host Upload Kit](docs/UPLOAD_GTA6MODS.md) · [Social & Reddit Pitches](docs/MOD_PITCH.md) · [Promo & Auto-Watermark Guide](promo/README.md)
 
-`v1.1.0` · `GPL-3.0-or-later` · `GTA VI 1.0.2.1` · `Tequila + VISE 1.2.0+ (.dgtex HD)` · `Tauri 2 Companion App` · `ShutterSix DLSS 5 Ready` · `Zero Save Pollution` · `Zero Judgment`
+`v1.2.0` · `GPL-3.0-or-later` · `GTA VI 1.0.2.1` · `Tequila + VISE 1.2.0+ (.dgtex HD)` · `Tauri 2 Companion App` · `ShutterSix DLSS 5 Ready` · `Zero Save Pollution` · `Zero Judgment`
 
 <p align="center">
   <a href="https://youtu.be/mwYJzYPtdhc">
@@ -26,15 +26,36 @@
 In French street slang, ***kiffer*** means to genuinely savor, relish, and obsess over something without apology.  
 A ***kiffeur***? That's literally an **Enjoyer** — a connoisseur of the finer details. *If you know, you know.* 😉
 
-Look: someone was going to build a proper pedicure and foot-jewelry mod for Lucia eventually. Earlier attempts either hit `"No known kit"` errors, struggled with borrowed outfit pieces disappearing mid-session, or risked corrupting story-mode saves. We decided **fellow enjoyers deserved real engineering** — zero memory patching, zero save-file pollution, 29 custom-sculpted 3D jewels pinned straight to Lucia's toe and ankle bones, a silky `F11` in-game drawer, and a desktop companion app on your second monitor.
+Look: someone was going to build a proper pedicure and foot-jewelry mod for Lucia eventually. Earlier attempts either hit `"No known kit"` errors, struggled with borrowed outfit pieces disappearing mid-session, or risked corrupting story-mode saves. We decided **fellow enjoyers deserved real engineering** — zero memory patching, zero save-file pollution, 29 custom-sculpted 3D jewels pinned straight to Lucia's toe and ankle bones, a silky `O` in-game drawer, and a desktop companion app on your second monitor.
 
 **Zero judgment. Zero telemetry. Pure craftsmanship.**
 
 ---
 
+## What's New in v1.2.0 — "3D Nails" Tab (12 Styles) & Mirror-Gloss `.dgtex`
+
+<p align="center">
+  <a href="https://t12lve.github.io/Kiffeurs/#film-1-2">
+    <img src="promo/v1_2_nuit_plage/apercu.webp" alt="What's new in 1.2.0: a night tour of Lucia's 3D nails" width="720">
+  </a>
+  <br>
+  <em>▶ <a href="https://t12lve.github.io/Kiffeurs/#film-1-2">Watch the 1.2.0 video with sound (0:24)</a></em>
+</p>
+
+**v1.2.0** adds a **9th dedicated `3D Nails` (`Ongles 3D`) tab** to both the in-game `O` drawer (**9 tabs** total, up from 8) and the **`Kiffeurs.exe`** desktop companion app (**7 tabs**, renaming *Toes* to **`Polish`**).
+
+- **12 custom-sculpted 3D long toenail sets** (**Square** & **Rounded** profiles, individually attached to all 10 of Lucia's toes) with mirror-gloss polish reflections:
+  - **Square:** *Classic French*, *Sky Blue French*, *Royal Blue French*, *Flower & Pearls*, *Glossy Wine*, *Coral Flower*, *Glossy Black*, *Nude Natural*.
+  - **Rounded:** *Ruby Gloss*, *Rounded French*, *Soft Pink*, *Pearl White*.
+- **Mirror-gloss RT/SSR reflections (`.dgtex`):** dedicated gloss/normal overrides (`mod/kiffeurs/textures/ongles/`) give all vanilla manicures and pedicures liquid-glass salon reflections (via `vise-textures.asi` on DirectStorage/Classic runners).
+- **Shoes:** 3D nails stay on barefoot and in verified open shoes. In peep-toes, the toes without a long nail wear a short nail in the same color. Picking a style slips closed shoes off, and putting closed shoes back on **pauses** 3D nails (with a clear status note in both the drawer and `Kiffeurs.exe`).
+- **3 new signature looks (`16` total):** *Diva French*, *Nuit Royale*, and *Perle Boudoir*.
+
+---
+
 ## What's New in v1.1.0 — "Feet" Tab & 4 HD `.dgtex` Texture Packs
 
-**v1.1.0** adds an **8th dedicated `Feet` (`Pieds`) tab** to both the in-game `F11` drawer (**8 tabs** total, up from 7) and the **`Kiffeurs.exe`** desktop companion app (with **5 smooth 3D preview cards**).
+**v1.1.0** adds an **8th dedicated `Feet` (`Pieds`) tab** to both the in-game `O` drawer (**8 tabs** total, up from 7) and the **`Kiffeurs.exe`** desktop companion app (with **5 smooth 3D preview cards**).
 
 - **4 live-verified HD `.dgtex` foot texture packs** targeting Lucia's 4 verified foot keys (`684784BDAAF9DD3C` albedo, `5091E86DE6196BC3` normal, `9BAF566E90F2368A` `1024×1024` material/AO/roughness, `B7A892D94937FDF0` BC5 detail normal) + 1-click return to **`Vanilla`** (`stock`):
   1. **Clean Studio** (`clean`) — smooth, natural skin tone with refined nails and cuticles.
@@ -52,7 +73,7 @@ Look: someone was going to build a proper pedicure and foot-jewelry mod for Luci
 | :---: |
 | ![Before / After: Sandy Beach and Dirty Soles](promo/before_after/02_avant_apres_sand_dirty.jpg) |
 
-| Live F11 Modes (`Feet` Tab, 8 Tabs) & Dry vs. Wet Body Comparison |
+| Live O Modes (`Feet` Tab, 8 Tabs) & Dry vs. Wet Body Comparison |
 | :---: |
 | ![Live Modes Feet Tab and In-Game UI](promo/before_after/03_modes_live_et_tiroir.jpg) |
 
@@ -65,16 +86,17 @@ Look: someone was going to build a proper pedicure and foot-jewelry mod for Luci
 
 ## Everything Kiffeurs Does
 
-### 1. The Complete Wardrobe (`110` Curated Entries + `29` Custom 3D Models)
+### 1. The Complete Wardrobe (`125` Curated Entries + `41` Custom 3D Models)
 Driven by a single bilingual source of truth ([`donnees/catalogue.json`](donnees/catalogue.json)), every single item comes with its own cheeky French & English flavour line:
 
 | Category | Count | Highlights |
 | :--- | :---: | :--- |
-| **Toe Polishes** (`Orteils`) | **20** | *Bare Morning*, *Worship Red*, *Burning Brick*, *Fetish Gold*, *Warm Sand*, *Crumpled Sheets*, *Latex Black*, *Midnight*, *Ice Cube*, *Candy Pink*, *Crushed Raspberry*, *Cherry on Toe*, *Forbidden Fuchsia*, *Ember Orange*, *Pink Confession*… |
+| **Toe Polishes** (`Polish`) | **20** | *Bare Morning*, *Worship Red*, *Burning Brick*, *Fetish Gold*, *Warm Sand*, *Crumpled Sheets*, *Latex Black*, *Midnight*, *Ice Cube*, *Candy Pink*, *Crushed Raspberry*, *Cherry on Toe*, *Forbidden Fuchsia*, *Ember Orange*, *Pink Confession*… |
+| **3D Long Toenails** (`3D Nails`) | **12** | 8 **Square** sets (*Classic French*, *Sky Blue French*, *Royal Blue French*, *Flower & Pearls*, *Glossy Wine*, *Coral Flower*, *Glossy Black*, *Nude Natural*) + 4 **Rounded** sets (*Ruby Gloss*, *Rounded French*, *Soft Pink*, *Pearl White*) — auto-pauses with shoes. |
 | **Toe Rings** (`Bagues`) | **31** | 8 multi-toe arrangements (*The Promise*, *The Vow*, *The Whim*, *The Sovereign*, *The Crowns*, *The Duet*, *The Trio*, *The Hoard* — up to 6 rings at once) + **23 original Blender-sculpted rings** fitted to Lucia's 1st, 2nd, and 3rd toes: *Solitaire*, *Beating Heart*, *Two Beads*, *Thin Band*, *Spiral*, *Eternity*, *Blossom*, *Endless*, *Little Bells*, *Laurel*, *Wide Band*, *Braid*, *Three Rubies*, *Constellation*, *Serpent*, *Crown*, *The Cage*, *Studs*, *Rope*, *Prayer Beads*, *Moon*, *Wave*, *Chevron*. |
 | **Ankle Chains & Cuffs** (`Cheville`) | **12** | 6 borrowed Rockstar outfit anklets (*Light Leash*, *Heart at the Ankle*, *Twice Around*, *Night Chain*, *Secret Chain*, *Studded Cuffs*) + **6 original Blender-sculpted anklets** (*Fine Chain*, *Heart Chain*, *String of Pearls*, *Charms*, *22-Bell Payal*, *Studded Ankle Cuff*). |
 | **Manicures** (`Mains`) | **34** | *Gold Star*, *Carmine*, *Red Stiletto*, *Feline Roses*, *Black Rose*, *Panther*, *Tiger French*, *Gothic Letters*, *Lace*, *Black Chrome*, *Pearl Croc*, *Blood Orange*, *Python*, *French Kiss*, *Silver Threads* — because matching hands and toes matters. |
-| **Signature & Saved Looks** (`Looks`) | **13 + ∞** | 13 curated 1-click combinations (*Foot Cult*, *Lady of the House*, *The Barefoot Bride*, *Vice Beach*, *Candy Shop*, *Fuchsia Neon*, *Almost Good*, *Wildcat*, *Ice Queen*, *Crushed Berries*, *The Captive*, *Boudoir*, *Jingle*), a **`Surprise Me`** button, **Favourites** (`F`), and **`Save This Look`** to store your own presets. |
+| **Signature & Saved Looks** (`Looks`) | **16 + ∞** | 16 curated 1-click combinations (*Foot Cult*, *Lady of the House*, *The Barefoot Bride*, *Vice Beach*, *Candy Shop*, *Fuchsia Neon*, *Almost Good*, *Wildcat*, *Ice Queen*, *Crushed Berries*, *The Captive*, *Boudoir*, *Jingle*, *Diva French*, *Nuit Royale*, *Perle Boudoir*), a **`Surprise Me`** button, **Favourites** (`F`), and **`Save This Look`** to store your own presets. |
 
 > **Barefoot Smart Logic:** Toe rings float awkwardly inside high heels — so picking a ring automatically slips Lucia's shoes off, while picking an ankle chain leaves her current footwear untouched. Want her shoes back? One click on **"All as before"** restores every original piece down to the exact hash.
 
@@ -83,8 +105,8 @@ Driven by a single bilingual source of truth ([`donnees/catalogue.json`](donnees
 | ![For Those Who Know](promo/hook/01_for_those_who_know.jpg) | ![29 Custom 3D Jewels](promo/hook/02_custom_3d_jewels.jpg) |
 | **13 Signature Looks & 20 Toe Polishes in One Click** | **Zero Judgment, Zero Save-File Pollution** |
 | ![One Click. 13 Looks.](promo/hook/03_one_click_looks.jpg) | ![Say It. You Looked.](promo/hook/04_say_it_you_looked.jpg) |
-| **22-Bell Payal, Rings & Smart Barefoot Logic** | **In-Game `F11` Drawer (8 Tabs, 8 Boudoir Angles)** |
-| ![Twenty-Two Bells. No Secrets.](promo/hook/05_bells_and_gold.jpg) | ![Press F11. Don't Blink.](promo/hook/06_in_game_drawer.jpg) |
+| **22-Bell Payal, Rings & Smart Barefoot Logic** | **In-Game `O` Drawer (8 Tabs, 8 Boudoir Angles)** |
+| ![Twenty-Two Bells. No Secrets.](promo/hook/05_bells_and_gold.jpg) | ![Press O. Don't Blink.](promo/hook/06_in_game_drawer.jpg) |
 | **Second-Screen Tauri App + 4K ShutterSix DLSS 5** | **34 Matching Manicures** |
 | ![Second Screen. 4K DLSS 5.](promo/hook/07_second_screen_app.jpg) | ![Match The Hands. Obviously.](promo/hook/08_match_the_hands.jpg) |
 | **All 29 Blender 3D Models (`.zdr`/`.ztyp`)** | **Guided Windows Installer + Offline Guide** |
@@ -125,10 +147,10 @@ You didn't put a *Beating Heart* ring on her second toe just to squint at it fro
 
 | Action | Keyboard | Controller (XInput) |
 | :--- | :--- | :--- |
-| **Open / Close Kiffeurs Drawer** | **`F11`** *(rebindable in Settings; clears `F5–F10` used by Tequila)* | **`LB + D-pad Down`** |
+| **Open / Close Kiffeurs Drawer** | **`O`** *(rebindable in Settings: `NUM1`, `NUM3`, `SUBTRACT`; zero `F1–F12` conflict)* | **`LB + D-pad Down`** |
 | Navigate tiles | `Arrow Keys` | `D-pad` |
 | Apply polish / jewel / look | `Enter` | `A` |
-| Previous / Next section (`8` tabs) | `Q` / `E` | `LB` / `RB` |
+| Previous / Next section (`9` tabs) | `Q` / `E` | `LB` / `RB` |
 | Cycle inspection camera angle | `Space` | `X` |
 | Toggle Favourite (`Coup de cœur`) | `F` | `Y` |
 | Close drawer | `Backspace` | `B` |
@@ -140,10 +162,10 @@ You didn't put a *Beating Heart* ring on her second toe just to squint at it fro
 ## Installation
 
 1. **Close GTA VI.** Make sure **VISE (`v1.2.0+` recommended for HD `.dgtex` packs, `v1.0.1+` minimum)** is installed in your **Tequila** launcher (`.dgtex` packs require a DirectStorage / file-reading runner such as **Tequila Classic**, **LMB**, **Darner**, or **Anachronic**; on **Tequila Native**, only the instant live `Feet` tab modes are active).
-2. Download **`Kiffeurs-Setup-v1.1.0.exe`** (or **`Kiffeurs-v1.1.0-Installer.zip`** on mod hosting sites) from the [latest release](https://github.com/t12lve/Kiffeurs/releases/latest) and run it. It finds your launcher, installs the mod and the app, then opens the guide. *(It is not signed: Windows may show a warning; verify via `SHA256SUMS.txt`.)*
+2. Download **`Kiffeurs-Setup-v1.2.0.exe`** (or **`Kiffeurs-v1.2.0-Installer.zip`** on mod hosting sites) from the [latest release](https://github.com/t12lve/Kiffeurs/releases/latest) and run it. It finds your launcher, installs the mod and the app, then opens the guide. *(It is not signed: Windows may show a warning; verify via `SHA256SUMS.txt`.)*
    - *Without the installer:* extract `Kiffeurs.zip` and double-click **`Installer.cmd`**.
 3. Start GTA VI using the launcher's **PLAY** (`JOUER`) button so precompiled shaders load properly. *(Note: because the 29 custom jewels are streamed `.zdr`/`.ztyp` 3D models, the game loads them on startup.)*
-4. Press **`F11`** (or **`LB + D-pad Down`**) as Lucia — or launch **`Kiffeurs.exe`** from your desktop.
+4. Press **`O`** (or **`LB + D-pad Down`**) as Lucia — or launch **`Kiffeurs.exe`** from your desktop.
 
 **To uninstall:** Close the game, then remove **Kiffeurs** from the installed apps in Windows. If you used the zip, double-click **`Uninstall.cmd`** (`Retirer.cmd`). One folder removed, zero trace left behind.
 
