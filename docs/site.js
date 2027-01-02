@@ -3,10 +3,11 @@
 
   const I18N = {
     fr: {
+      navNails: 'Ongles 3D',
       navFilm: 'Film',
       navJewels: 'Bijoux 3D',
       navManicures: 'Manucures',
-      navFeet: 'Pieds v1.1',
+      navFeet: 'Pieds',
       navCollection: 'Collection',
       navStudio: 'Studio 4K',
       navInstall: 'Installer',
@@ -18,17 +19,44 @@
       vaultReset: 'Recentrer',
       vaultKicker: 'VITRINE 3D INTERACTIVE · 29 MODÈLES .GLB',
       inspect3dBtn: 'Inspecter en 3D →',
-      heroTag: 'v1.2.0 · 12 ONGLES LONGS 3D &amp; REFLETS MIROIR .DGTEX · 100 % ARTISANAT',
-      heroLead: "12 ongles longs 3D (Carrés &amp; Arrondis), reflets miroir RT/SSR .dgtex sur tous les ongles, 20 vernis d'orteils, 29 bijoux 3D façonnés dans Blender, 34 manucures, 4 packs de textures HD pour les pieds de Lucia, caméra Boudoir et app compagnon 4K DLSS 5 — zéro trace dans vos sauvegardes.",
+      heroTag: 'v1.2.0 · 12 ONGLES LONGS 3D · 178 CHAUSSURES OUVERTES · TOUCHE O',
+      heroLead: "12 ongles longs 3D (8 carrés &amp; 4 arrondis, un modèle par orteil), compatibles avec 178 chaussures ouvertes vérifiées (ongles courts assortis en peep-toe, pause auto sur fermées), reflets miroir RT/SSR .dgtex, 20 vernis, 29 bijoux 3D Blender, 34 manucures, 16 looks et app compagnon 4K DLSS 5 — zéro trace dans vos sauvegardes.",
       heroCta1: 'Télécharger v1.2.0',
-      heroCtaFeet: 'Nouveautés v1.1',
-      heroCtaFilm: '▶ Voir le film (0:56)',
+      heroCtaFeet: 'Nouveautés v1.2',
+      heroCtaFilm: '▶ Vidéo v1.2 (0:25)',
       heroCta2: 'Explorer les 125 pièces',
       filmBadge: 'FILM OFFICIEL · YOUTUBE · 0:56',
       filmBtn: 'Regarder le film',
       filmCap: 'FILM OFFICIEL DE LANCEMENT · 29 BIJOUX 3D, TIROIR O &amp; APP COMPAGNON 4K DLSS 5',
       filmLink: 'Voir sur YouTube ↗',
-      film12Cap: 'NOUVEAUTÉS v1.2.0 · 12 STYLES D\'ONGLES 3D, PIEDS NUS ET EN CHAUSSURES OUVERTES · 0:24',
+      film12Badge: 'NOUVEAUTÉS v1.2.0 · YOUTUBE · 0:25',
+      film12Btn: 'Voir la mise à jour',
+      film12Cap: "NOUVEAUTÉS v1.2.0 · 12 STYLES D'ONGLES 3D, 178 CHAUSSURES OUVERTES &amp; PEEP-TOE · 0:25",
+      nailsLabel: 'NOUVEAUTÉ v1.2.0 · 9E ONGLET ONGLES 3D · 178 CHAUSSURES OUVERTES',
+      nailsHeading: '12 ongles longs 3D.<br>Pieds nus &amp; talons ouverts.',
+      nailsSub: "Douze styles sculptés sur mesure — 8 carrés nets et 4 arrondis doux (zéro griffes !) — avec un modèle 3D individuel par orteil. Ils restent actifs pieds nus et avec 178 chaussures ouvertes vérifiées, s'adaptent aux bouts peep-toe avec des ongles courts assortis et se mettent en pause automatiquement sur chaussures fermées.",
+      nk1Title: '8 Carrés &amp; 4 Arrondis',
+      nk1Text: 'French Blanc, Bleu Ciel, Bleu Roi Cristal, Rose Perlé &amp; Fleur, Bordeaux Verni, Corail Fleuri, Noir Carré, Nude Carré, Rubis, French, Rose &amp; Blanc Perle Arrondis.',
+      nk2Title: 'Talons, sandales &amp; tongs',
+      nk2Text: "Un modèle 3D par orteil (10 par style) calibré sur les profils réels des 178 chaussures ouvertes vérifiées du jeu. Pause automatique propre sur chaussures fermées.",
+      nk3Title: 'Ongles courts assortis',
+      nk3Text: "Lorsque certains orteils ne peuvent pas porter d'ongle long, un ongle court de la même couleur prend le relais pour éviter tout clipping.",
+      nk4Title: 'Gel miroir &amp; zéro F1–F12',
+      nk4Text: "Textures .dgtex RT/SSR pour un éclat gel sur tous les ongles (3D et d'origine), 3 nouveaux looks (16 au total) et nouvelle touche O sans conflit avec les lanceurs.",
+      nailsLooksK: '3 NOUVEAUX LOOKS SIGNATURES (16 AU TOTAL)',
+      nailsLooksV: 'French Diva (French Carrée + Chaîne Fine + Solitaire) · Nuit Royale (French Bleu Roi + Cœur + Couronne) · Perle &amp; Fleur (Rose Perlé + Rang de Perles + Fleur)',
+      nailsKeyK: 'NOUVELLE TOUCHE TIROIR (9 ONGLETS)',
+      nailsKeyV: 'Touche <code>O</code> par défaut (ou <code>NUM1</code>, <code>NUM3</code>, <code>SUBTRACT</code> dans Réglages) · Manette : <code>LB + Bas</code> · App compagnon <code>Kiffeurs.exe</code> : 7 onglets',
+      ng1Cap: 'TALONS OUVERTS · BLANC PERLE ARRONDI (3D)',
+      ng2Cap: 'SANDALES À TALONS · FRENCH CARRÉE (3D)',
+      ng3Cap: 'STILETTOS LACÉS · BRILLANCE &amp; ALIGNEMENT',
+      ng4Cap: 'ONGLES COURTS ASSORTIS · ZÉRO CLIPPING',
+      ng5Cap: 'SPARTIATES PLATES · ROSE PERLÉ',
+      ng6Cap: 'TONGS · CORAIL',
+      ng7Cap: 'PIEDS NUS · CORAIL FLEURI (GROS ORTEIL DÉCORÉ)',
+      ng8Cap: 'MACRO · NOIR CARRÉ &amp; REFLETS GEL MIROIR',
+      nailsCtaVid: '▶ Voir la vidéo v1.2 sur YouTube',
+      nailsCtaCat: 'Explorer les 12 styles dans le catalogue →',
       plateHeroLeft: 'BOUDOIR · 35MM DIRECT FLASH · CŒUR BATTANT &amp; CHAÎNE AU CŒUR (16:9 INTÉGRAL)',
       dictAside: 'n. m. (argot français) — celui qui savoure sans complexe. En anglais : Enjoyer, Connoisseur.',
       overviewHeading: 'Entre gens de goût.<br>Traité avec rigueur.',
@@ -104,6 +132,7 @@
       catSub: "Alimenté directement par donnees/catalogue.json. Chaque pièce — looks, manucures, vernis et bijoux — affiche sa vraie photographie 1:1 prise en jeu.",
       surpriseBtn: 'Surprenez-moi',
       tabLooks: 'Looks signatures',
+      tabNails: 'Ongles longs 3D',
       tabPolishes: "Vernis d'orteils",
       tabRings: "Bagues d'orteil",
       tabAnklets: 'Chaînes &amp; Manchettes',
@@ -141,6 +170,7 @@
       footerAbout: 'Suite pédicure, 29 bijoux de pied 3D originaux sculptés dans Blender, manucures et application compagnon second écran pour Lucia dans GTA VI solo hors-ligne.',
       fColProj: 'PROJET',
       fReleases: 'Téléchargements',
+      fUpdateFilm: 'Vidéo v1.2.0 (YouTube)',
       fFilm: 'Film de lancement (YouTube)',
       fRepo: 'Dépôt GitHub',
       fSpec: 'Spécification',
@@ -152,19 +182,22 @@
       badgeBlender: 'MODÈLE 3D BLENDER',
       badgeGame: 'PIÈCE DU JEU',
       badgeLook: 'LOOK SIGNATURE',
+      badgeNail: 'ONGLES LONGS 3D',
       badgePolish: "VERNIS D'ORTEIL",
       badgeHand: 'MANUCURE',
       metaToe: 'Orteils',
+      metaNail: 'Ongles 3D',
       metaAnk: 'Cheville',
       metaRing: 'Bagues',
       metaHand: 'Mains',
       metaNone: 'Aucune'
     },
     en: {
+      navNails: '3D Nails',
       navFilm: 'Film',
       navJewels: '3D Jewels',
       navManicures: 'Manicures',
-      navFeet: 'Feet v1.1',
+      navFeet: 'Feet',
       navCollection: 'Collection',
       navStudio: '4K Studio',
       navInstall: 'Install',
@@ -176,17 +209,44 @@
       vaultReset: 'Reset view',
       vaultKicker: 'INTERACTIVE 3D VAULT · 29 .GLB MODELS',
       inspect3dBtn: 'Inspect in 3D →',
-      heroTag: 'v1.2.0 · 12 3D LONG TOENAILS &amp; MIRROR-GLOSS .DGTEX · PURE CRAFTSMANSHIP',
-      heroLead: '12 3D long toenails (Square &amp; Rounded), mirror-gloss RT/SSR .dgtex reflections on all nails, 20 toe polishes, 29 original Blender 3D jewels, 34 manicures, 4 HD foot texture packs for Lucia, floor-level Boudoir camera and 4K DLSS 5 second-screen app — zero save-file pollution.',
+      heroTag: 'v1.2.0 · 12 3D LONG TOENAILS · 178 OPEN SHOES · PRESS O',
+      heroLead: '12 custom 3D long toenails (8 square &amp; 4 rounded, one model per toe), compatible with 178 verified open-toe shoes (matching short nails in peep-toes, auto-pause on closed shoes), mirror-gloss RT/SSR .dgtex reflections, 20 polishes, 29 Blender 3D jewels, 34 manicures, 16 looks and 4K DLSS 5 companion app — zero save-file pollution.',
       heroCta1: 'Download v1.2.0',
-      heroCtaFeet: "What's new in v1.1",
-      heroCtaFilm: '▶ Watch launch film (0:56)',
+      heroCtaFeet: "What's new in v1.2",
+      heroCtaFilm: '▶ v1.2 Video (0:25)',
       heroCta2: 'Explore all 125 pieces',
       filmBadge: 'OFFICIAL FILM · YOUTUBE · 0:56',
       filmBtn: 'Watch the film',
       filmCap: 'OFFICIAL LAUNCH FILM · 29 3D JEWELS, IN-GAME O DRAWER &amp; 4K DLSS 5 COMPANION APP',
       filmLink: 'Watch on YouTube ↗',
-      film12Cap: 'NEW IN v1.2.0 · 12 STYLES OF 3D NAILS, BAREFOOT AND IN OPEN SHOES · 0:24',
+      film12Badge: 'NEW IN v1.2.0 · YOUTUBE · 0:25',
+      film12Btn: 'Watch the update',
+      film12Cap: 'NEW IN v1.2.0 · 12 3D NAIL STYLES, 178 OPEN-TOE SHOES &amp; PEEP-TOE · 0:25',
+      nailsLabel: 'NEW IN v1.2.0 · 9TH TAB: 3D NAILS · 178 OPEN SHOES',
+      nailsHeading: '12 3D long toenails.<br>Barefoot &amp; open-toe heels.',
+      nailsSub: 'Twelve custom-sculpted styles — 8 crisp square ends and 4 softly rounded (no claws!) — built one individual 3D model per toe. They stay active barefoot and across 178 verified open-toe shoes, switch to matching short nails on peep-toe gaps, and auto-pause cleanly on closed shoes.',
+      nk1Title: '8 Square &amp; 4 Rounded',
+      nk1Text: 'White French, Baby Blue French, Royal Blue Crystal, Pearl Blossom, Glossy Wine, Coral Floral, Glossy Black, Sheer Nude, Ruby, French, Soft Pink &amp; Pearl White Rounded.',
+      nk2Title: 'Heels, sandals &amp; flip-flops',
+      nk2Text: 'One 3D model per toe (10 per set) calibrated against real profiles of 178 verified open-toe shoes. Clean auto-pause when putting closed shoes back on.',
+      nk3Title: 'Matching short nails',
+      nk3Text: 'When a toe cannot carry a long 3D nail in an open or peep-toe shoe, a short nail in the exact same color steps in with zero clipping.',
+      nk4Title: 'Mirror gloss &amp; zero F1–F12',
+      nk4Text: 'RT/SSR .dgtex gloss overrides across 3D and vanilla nails, 3 new signature looks (16 total), and a conflict-free O hotkey replacing F11.',
+      nailsLooksK: '3 NEW SIGNATURE LOOKS (16 TOTAL)',
+      nailsLooksV: 'French Diva (White French + Fine Chain + Solitaire) · Royal Night (Royal Blue French + Heart Chain + Crown) · Pearl Blossom (Pearl Blossom + Pearl Anklet + Blossom Ring)',
+      nailsKeyK: 'NEW DRAWER HOTKEY (9 TABS)',
+      nailsKeyV: 'Default key <code>O</code> (rebind to <code>NUM1</code>, <code>NUM3</code>, <code>SUBTRACT</code> in Settings) · Controller: <code>LB + Down</code> · Companion <code>Kiffeurs.exe</code>: 7 tabs',
+      ng1Cap: 'OPEN-TOE HEELS · PEARL WHITE ROUNDED (3D)',
+      ng2Cap: 'STRAPPY HEELS · WHITE FRENCH SQUARE (3D)',
+      ng3Cap: 'LACE-UP STILETTOS · GLOSS &amp; ALIGNMENT',
+      ng4Cap: 'MATCHING SHORT NAILS · ZERO CLIPPING',
+      ng5Cap: 'GLADIATOR SANDALS · PEARL BLOSSOM',
+      ng6Cap: 'FLIP-FLOPS · CORAL',
+      ng7Cap: 'BAREFOOT · CORAL FLORAL (BIG TOE ART)',
+      ng8Cap: 'MACRO · GLOSSY BLACK &amp; MIRROR REFLECTIONS',
+      nailsCtaVid: '▶ Watch v1.2 video on YouTube',
+      nailsCtaCat: 'Browse all 12 styles in the catalogue →',
       plateHeroLeft: 'BOUDOIR · 35MM DIRECT FLASH · BEATING HEART &amp; HEART CHAIN (UNCROPPED 16:9)',
       dictAside: 'n. (French slang) — from kiffer, to savour without apology. Literally an Enjoyer or Connoisseur.',
       overviewHeading: 'For those who know.<br>Built with discipline.',
@@ -262,6 +322,7 @@
       catSub: 'Powered directly by donnees/catalogue.json. Every piece — looks, manicures, toe polishes and jewels — displays its real uncropped 1:1 in-game photograph.',
       surpriseBtn: 'Surprise me',
       tabLooks: 'Signature looks',
+      tabNails: '3D long nails',
       tabPolishes: 'Toe polishes',
       tabRings: 'Toe rings',
       tabAnklets: 'Chains &amp; Cuffs',
@@ -299,6 +360,7 @@
       footerAbout: 'Pedicure suite, 29 original Blender 3D foot jewels, manicures and second-screen desktop companion for Lucia in offline GTA VI single-player.',
       fColProj: 'PROJECT',
       fReleases: 'Downloads',
+      fUpdateFilm: 'v1.2.0 Update Video (YouTube)',
       fFilm: 'Launch Film (YouTube)',
       fRepo: 'GitHub Repository',
       fSpec: 'Specification',
@@ -310,9 +372,11 @@
       badgeBlender: 'BLENDER 3D MODEL',
       badgeGame: 'IN-GAME PIECE',
       badgeLook: 'SIGNATURE LOOK',
+      badgeNail: '3D LONG NAILS',
       badgePolish: 'TOE POLISH',
       badgeHand: 'MANICURE',
       metaToe: 'Toes',
+      metaNail: '3D Nails',
       metaAnk: 'Ankle',
       metaRing: 'Rings',
       metaHand: 'Hands',
@@ -344,13 +408,13 @@
       h: 900,
       fr: {
         title: 'Le tiroir O directement en jeu',
-        tag: '8 ONGLETS · BILINGUE FR / EN · 16:9 INTÉGRAL',
-        desc: "Ouvrez le tiroir avec O (ou LB + Bas à la manette), parcourez les 20 vernis, 31 bagues, 12 chevilles, 34 manucures, le nouvel onglet Pieds (4 packs HD + modes live) et 13 looks en direct à côté de Lucia."
+        tag: '9 ONGLETS · BILINGUE FR / EN · 16:9 INTÉGRAL',
+        desc: "Ouvrez le tiroir avec O (ou LB + Bas à la manette), parcourez les 20 vernis, 12 ongles longs 3D, 31 bagues, 12 chevilles, 34 manucures, l'onglet Pieds (4 packs HD + modes live) et 16 looks en direct à côté de Lucia."
       },
       en: {
         title: 'The O drawer right inside GTA VI',
-        tag: '8 TABS · BILINGUAL EN / FR · UNCROPPED 16:9',
-        desc: 'Open the drawer with O (or LB + D-pad Down), browse 20 polishes, 31 rings, 12 anklets, 34 manicures, the new Feet tab (4 HD packs + live modes) and 13 signature looks live beside Lucia.'
+        tag: '9 TABS · BILINGUAL EN / FR · UNCROPPED 16:9',
+        desc: 'Open the drawer with O (or LB + D-pad Down), browse 20 polishes, 12 3D long nails, 31 rings, 12 anklets, 34 manicures, the Feet tab (4 HD packs + live modes) and 16 signature looks live beside Lucia.'
       }
     },
     hand: {
@@ -507,6 +571,7 @@
 
     let badge = t('badgeLook');
     if (catKey === 'vernis') badge = t('badgePolish');
+    else if (catKey === 'ongles') badge = t('badgeNail');
     else if (catKey === 'mains') badge = t('badgeHand');
     else if (catKey === 'bagues' || catKey === 'bijoux') badge = item.blender ? t('badgeBlender') : t('badgeGame');
 
@@ -551,6 +616,7 @@
       }
       const rows = [
         { label: t('metaToe'), val: lookupName('vernis', item.toe), col: lookupColor('vernis', item.toe) },
+        ...(item.nail ? [{ label: t('metaNail'), val: lookupName('ongles', item.nail), col: lookupColor('ongles', item.nail) }] : []),
         { label: t('metaAnk'), val: lookupName('bijoux', item.ank) },
         { label: t('metaRing'), val: lookupName('bagues', item.ring) },
         { label: t('metaHand'), val: lookupName('mains', item.hand) }
@@ -611,7 +677,7 @@
 
   function renderCatalog() {
     const list = CAT[activeCat];
-    const hasSwatch = activeCat === 'vernis' || activeCat === 'mains';
+    const hasSwatch = activeCat === 'vernis' || activeCat === 'ongles' || activeCat === 'mains';
     els.grid.classList.remove('catalog-grid--swatches');
     els.grid.innerHTML = '';
 

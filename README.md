@@ -5,7 +5,7 @@
 **Vernis, ongles longs 3D, bagues d'orteil, chaînes de cheville, manucures et pieds nus pour Lucia dans GTA VI.**  
 12 ongles longs 3D (Carrés & Arrondis, pause auto avec chaussures), reflets miroir RT/SSR `.dgtex` sur tous les ongles d'origine, 20 vernis d'orteils, 29 bijoux originaux sculptés dans Blender (23 bagues & 6 chaînes de cheville), 34 manucures, 16 looks signatures, caméras boudoir au ras du sol et appli compagnon second écran avec capture 4K ShutterSix DLSS 5 — pensé pour le solo hors-ligne sur PC.
 
-**Français** · [English](README.en.md) · [Site 3D](https://t12lve.github.io/Kiffeurs/) · [Film de lancement (YouTube)](https://youtu.be/mwYJzYPtdhc) · [Spécification technique](docs/specs/kiffeurs.md) · [Formulaire Hébergeurs (GTA6-Mods…)](docs/UPLOAD_GTA6MODS.md) · [Pitchs Reddit / Discord / X](docs/MOD_PITCH.md) · [Visuels Promo & Watermark Auto](promo/README.md)
+**Français** · [English](README.en.md) · [Site 3D](https://t12lve.github.io/Kiffeurs/) · [Vidéo v1.2.0 (YouTube)](https://youtu.be/X6rpZ7iOiJY) · [Film de lancement (YouTube)](https://youtu.be/mwYJzYPtdhc) · [Spécification technique](docs/specs/kiffeurs.md) · [Formulaire Hébergeurs (GTA6-Mods…)](docs/UPLOAD_GTA6MODS.md) · [Pitchs Reddit / Discord / X](docs/MOD_PITCH.md) · [Visuels Promo & Watermark Auto](promo/README.md)
 
 `v1.2.0` · `GPL-3.0-or-later` · `GTA VI 1.0.2.1` · `Tequila + VISE 1.2.0+ (.dgtex HD)` · `App Compagnon Tauri 2` · `Compatible ShutterSix DLSS 5` · `Zéro trace dans les sauvegardes` · `Zéro jugement`
 
@@ -31,24 +31,35 @@ On ne va pas faire semblant : quelqu'un allait finir par faire un vrai mod pédi
 
 ---
 
-## Nouveautés v1.2.0 — Onglet « Ongles 3D » (12 styles) & Reflets Miroir `.dgtex`
+## Nouveautés v1.2.0 — Onglet « Ongles 3D » (12 styles) & 178 Chaussures Ouvertes
 
 <p align="center">
-  <a href="https://t12lve.github.io/Kiffeurs/#film-1-2">
-    <img src="promo/v1_2_nuit_plage/apercu.webp" alt="Nouveautés 1.2.0 : tour des ongles 3D de Lucia, de nuit" width="720">
+  <a href="https://youtu.be/X6rpZ7iOiJY">
+    <img src="promo/miniatures/thumb_v1_2_youtube_16x9.jpg" alt="KiFFEURS v1.2.0 : 12 ongles longs 3D et 178 chaussures ouvertes pour Lucia" width="820">
   </a>
   <br>
-  <em>▶ <a href="https://t12lve.github.io/Kiffeurs/#film-1-2">Voir la vidéo des nouveautés 1.2.0 avec le son (0:24)</a></em>
+  <em>▶ <a href="https://youtu.be/X6rpZ7iOiJY">Regarder la vidéo des nouveautés v1.2.0 sur YouTube (0:25)</a> · <a href="https://t12lve.github.io/Kiffeurs/#ongles">Voir la galerie interactive sur le site 3D</a></em>
 </p>
 
 La **v1.2.0** ajoute un **9e onglet dédié `Ongles 3D`** dans le tiroir `O` en jeu (**9 onglets** au lieu de 8) ainsi que dans l'application compagnon **`Kiffeurs.exe`** (**7 onglets**, avec renommage d'*Orteils* en **`Vernis`**).
 
-- **12 ensembles d'ongles longs 3D** sculptés sur mesure (profils **Carrés** et **Arrondis**, attachés individuellement aux 10 orteils de Lucia) avec reflets vernis miroir :
-  - **Carrés :** *French Blanc*, *French Ciel*, *French Royal*, *Fleur & Perles*, *Bordeaux Brillant*, *Corail Fleur*, *Noir Brillant*, *Nu Naturel*.
-  - **Arrondis :** *Rubis Brillant*, *French Arrondi*, *Rose Doux*, *Blanc Nacré*.
-- **Reflets miroir RT/SSR (`.dgtex`) :** textures de brillance et normales dédiées (`mod/kiffeurs/textures/ongles/`) pour des reflets gel salon sur toutes les manucures et pédicures d'origine (via `vise-textures.asi` sur lanceurs DirectStorage/Classic).
-- **Chaussures :** les ongles 3D restent en place pieds nus et avec les chaussures ouvertes vérifiées. Avec un bout peep-toe, les orteils sans ongle long portent un ongle court de la même couleur. Choisir un style retire les chaussures fermées, et en remettre met les ongles 3D en pause (avec message d'état clair dans le tiroir et dans `Kiffeurs.exe`).
-- **3 nouveaux looks signatures (`16` au total) :** *Diva French*, *Nuit Royale* et *Perle Boudoir*.
+- **12 ensembles d'ongles longs 3D** sculptés sur mesure (8 profils **Carrés** et 4 profils **Arrondis**, un modèle 3D individuel par orteil) avec reflets vernis miroir :
+  - **Carrés :** *French Carrée*, *French Bleu Ciel*, *French Bleu Roi*, *Rose Perlé & Fleur*, *Bordeaux Verni*, *Corail Fleuri*, *Noir Carré*, *Nude Carré*.
+  - **Arrondis :** *Rubis Arrondi*, *French Arrondie*, *Rose Doux Arrondi*, *Blanc Perle Arrondi*.
+- **178 chaussures ouvertes vérifiées :** les ongles 3D restent en place pieds nus et avec 178 chaussures ouvertes (talons, sandales à brides, compensées, claquettes & tongs). Sur bout peep-toe ou orteils contraints, un ongle court de la même couleur évite tout clipping. Choisir un style retire les chaussures fermées, et en remettre met les ongles 3D en pause automatiquement.
+- **Reflets miroir RT/SSR (`.dgtex`) :** textures de brillance et normales dédiées (`mod/kiffeurs/textures/ongles/`) pour des reflets gel salon sur tous les ongles (3D et d'origine).
+- **3 nouveaux looks signatures (`16` au total) :** *French Diva*, *Nuit Royale* et *Perle & Fleur*.
+- **Nouvelle touche sans conflit :** **`O`** par défaut (ou `NUM1`, `NUM3`, `SUBTRACT` dans Réglages) — zéro conflit avec `F1–F12` des lanceurs.
+
+| Talons ouverts — *Blanc Perle Arrondi* | Sandales à talons — *French Carrée* |
+| :---: | :---: |
+| ![Talons ouverts Blanc Perle Arrondi](promo/v1_2_showcase/01_heels_snakeskin_pearl.jpg) | ![Sandales à talons French Carrée](promo/v1_2_showcase/02_heels_black_french.jpg) |
+| **Stilettos lacés — Brillance & alignement** | **Ongles courts assortis — Zéro clipping** |
+| ![Stilettos lacés](promo/v1_2_showcase/03_heels_gold_coral.jpg) | ![Ongles courts assortis](promo/v1_2_showcase/04_sandal_short_matching.jpg) |
+| **Spartiates plates — *Rose Perlé*** | **Tongs — *Corail*** |
+| ![Spartiates plates Rose Perlé](promo/v1_2_showcase/05_sandal_gladiator_pearl.jpg) | ![Tongs Corail](promo/v1_2_showcase/06_flipflops_coral.jpg) |
+| **Pieds nus — *Corail Fleuri*** | **Macro — *Noir Carré* & reflets gel miroir** |
+| ![Pieds nus Corail Fleuri](promo/v1_2_showcase/07_barefoot_coral_floral.jpg) | ![Macro Noir Carré](promo/v1_2_showcase/08_barefoot_black_gloss_macro.jpg) |
 
 ---
 
@@ -91,11 +102,11 @@ Alimenté par une source unique bilingue ([`donnees/catalogue.json`](donnees/cat
 | Rubrique | Nombre | Aperçu de la collection |
 | :--- | :---: | :--- |
 | **Vernis d'orteils** (`Vernis`) | **20** | *Nu au réveil*, *Rouge Adoration*, *Brique Brûlante*, *Or Fétiche*, *Sable Chaud*, *Blanc Draps Froissés*, *Noir Latex*, *Noir Minuit*, *Glaçon*, *Rose Bonbon*, *Framboise Écrasée*, *Cerise sur l'Orteil*, *Fuchsia Interdit*, *Orange Braise*, *Rose Aveu*… |
-| **Ongles longs 3D** (`Ongles 3D`) | **12** | 8 profils **Carrés** (*French Blanc*, *French Ciel*, *French Royal*, *Fleur & Perles*, *Bordeaux Brillant*, *Corail Fleur*, *Noir Brillant*, *Nu Naturel*) + 4 profils **Arrondis** (*Rubis Brillant*, *French Arrondi*, *Rose Doux*, *Blanc Nacré*) — pause auto si chaussures. |
+| **Ongles longs 3D** (`Ongles 3D`) | **12** | 8 profils **Carrés** (*French Carrée*, *French Bleu Ciel*, *French Bleu Roi*, *Rose Perlé & Fleur*, *Bordeaux Verni*, *Corail Fleuri*, *Noir Carré*, *Nude Carré*) + 4 profils **Arrondis** (*Rubis Arrondi*, *French Arrondie*, *Rose Doux Arrondi*, *Blanc Perle Arrondi*) — compatibles 178 chaussures ouvertes, pause auto sur fermées. |
 | **Bagues d'orteil** (`Bagues`) | **31** | 8 compositions multi-orteils (*La Promesse*, *L'Alliance*, *Le Caprice*, *La Souveraine*, *Les Couronnes*, *Le Duo*, *Le Trio*, *Le Trésor* — jusqu'à 6 anneaux) + **23 bagues originales sculptées dans Blender** sur le gros, le 2e et le 3e orteil : *Solitaire*, *Cœur Battant*, *Deux Billes*, *Jonc Fin*, *Spirale*, *Éternité*, *Fleur*, *Sans Fin*, *Grelots*, *Laurier*, *Jonc Large*, *Tresse*, *Trois Rubis*, *Constellation*, *Serpent*, *Couronne*, *La Cage*, *Clous*, *Corde*, *Chapelet*, *Lune*, *Vague*, *Chevron*. |
 | **Chaînes & Manchettes** (`Cheville`) | **12** | 6 chevillères du jeu empruntées à la volée (*Laisse Légère*, *Cœur à la Cheville*, *Double Tour*, *Chaîne de Nuit*, *Chaîne Secrète*, *Bracelets Cloutés*) + **6 créations Blender originales** (*Chaîne Fine*, *Chaîne au Cœur*, *Rang de Perles*, *Breloques*, *Payal à 22 grelots*, *Manchette cloutée*). |
 | **Manucures** (`Mains`) | **34** | *Étoile d'Or*, *Rouge Carmin*, *Stiletto Rouge*, *Félin et Roses*, *Rose Noire*, *Panthère*, *French Tigre*, *Lettres Gothiques*, *Dentelle*, *Chrome Noir*, *Croco Nacré*, *Orange Sanguine*, *Python*, *French Baiser*, *Fils d'Argent* — parce qu'assortir les mains aux orteils, c'est la base. |
-| **Looks signatures & persos** (`Looks`) | **16 + ∞** | 16 looks prêts en un clic (*Culte du Pied*, *Maîtresse de Maison*, *La Mariée Pieds Nus*, *Vice Beach*, *Boutique de Bonbons*, *Néon Fuchsia*, *Presque Sage*, *Fauve*, *Reine des Glaces*, *Fraise Écrasée*, *La Captive*, *Boudoir*, *Clochettes*, *Diva French*, *Nuit Royale*, *Perle Boudoir*), un bouton **`Surprenez-moi`**, vos **Coups de cœur** (`F`) et **`Garder ce look`**. |
+| **Looks signatures & persos** (`Looks`) | **16 + ∞** | 16 looks prêts en un clic (*Culte du Pied*, *Maîtresse de Maison*, *La Mariée Pieds Nus*, *Vice Beach*, *Boutique de Bonbons*, *Néon Fuchsia*, *Presque Sage*, *Fauve*, *Reine des Glaces*, *Fraise Écrasée*, *La Captive*, *Boudoir*, *Clochettes*, *French Diva*, *Nuit Royale*, *Perle & Fleur*), un bouton **`Surprenez-moi`**, vos **Coups de cœur** (`F`) et **`Garder ce look`**. |
 
 > **Logique pieds nus intelligente :** avec des talons, une bague d'orteil flotterait dans le vide — choisir une bague retire donc automatiquement les chaussures de Lucia, tandis qu'une chaîne de cheville laisse ses chaussures tranquilles. Un clic sur **« Tout comme avant »** lui rend instantanément sa tenue d'origine exacte, pièce pour pièce.
 

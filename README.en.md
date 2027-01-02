@@ -5,7 +5,7 @@
 **The connoisseur's pedicure, 3D long toenails, manicure & foot-jewelry suite for Lucia in GTA VI.**  
 12 3D long toenails (Square & Rounded, smart shoe auto-pause), mirror-gloss RT/SSR `.dgtex` reflections on all vanilla nails, 20 toe polishes, 29 original Blender-sculpted jewels (23 toe rings & 6 ankle chains), 34 manicures, 16 signature looks, floor-level boudoir cameras, and a second-screen desktop app with 4K ShutterSix DLSS 5 capture — built for offline single-player PC.
 
-[Français](README.md) · **English** · [3D Showcase Site](https://t12lve.github.io/Kiffeurs/) · [Launch Film (YouTube)](https://youtu.be/mwYJzYPtdhc) · [Technical Specification](docs/specs/kiffeurs.en.md) · [Mod Host Upload Kit](docs/UPLOAD_GTA6MODS.md) · [Social & Reddit Pitches](docs/MOD_PITCH.md) · [Promo & Auto-Watermark Guide](promo/README.md)
+[Français](README.md) · **English** · [3D Showcase Site](https://t12lve.github.io/Kiffeurs/) · [v1.2.0 Video (YouTube)](https://youtu.be/X6rpZ7iOiJY) · [Launch Film (YouTube)](https://youtu.be/mwYJzYPtdhc) · [Technical Specification](docs/specs/kiffeurs.en.md) · [Mod Host Upload Kit](docs/UPLOAD_GTA6MODS.md) · [Social & Reddit Pitches](docs/MOD_PITCH.md) · [Promo & Auto-Watermark Guide](promo/README.md)
 
 `v1.2.0` · `GPL-3.0-or-later` · `GTA VI 1.0.2.1` · `Tequila + VISE 1.2.0+ (.dgtex HD)` · `Tauri 2 Companion App` · `ShutterSix DLSS 5 Ready` · `Zero Save Pollution` · `Zero Judgment`
 
@@ -32,24 +32,35 @@ Look: someone was going to build a proper pedicure and foot-jewelry mod for Luci
 
 ---
 
-## What's New in v1.2.0 — "3D Nails" Tab (12 Styles) & Mirror-Gloss `.dgtex`
+## What's New in v1.2.0 — "3D Nails" Tab (12 Styles) & 178 Open-Toe Shoes
 
 <p align="center">
-  <a href="https://t12lve.github.io/Kiffeurs/#film-1-2">
-    <img src="promo/v1_2_nuit_plage/apercu.webp" alt="What's new in 1.2.0: a night tour of Lucia's 3D nails" width="720">
+  <a href="https://youtu.be/X6rpZ7iOiJY">
+    <img src="promo/miniatures/thumb_v1_2_youtube_16x9.jpg" alt="KiFFEURS v1.2.0: 12 3D long toenails and 178 open-toe shoes for Lucia" width="820">
   </a>
   <br>
-  <em>▶ <a href="https://t12lve.github.io/Kiffeurs/#film-1-2">Watch the 1.2.0 video with sound (0:24)</a></em>
+  <em>▶ <a href="https://youtu.be/X6rpZ7iOiJY">Watch the v1.2.0 update video on YouTube (0:25)</a> · <a href="https://t12lve.github.io/Kiffeurs/#ongles">Explore the interactive gallery on the 3D site</a></em>
 </p>
 
 **v1.2.0** adds a **9th dedicated `3D Nails` (`Ongles 3D`) tab** to both the in-game `O` drawer (**9 tabs** total, up from 8) and the **`Kiffeurs.exe`** desktop companion app (**7 tabs**, renaming *Toes* to **`Polish`**).
 
-- **12 custom-sculpted 3D long toenail sets** (**Square** & **Rounded** profiles, individually attached to all 10 of Lucia's toes) with mirror-gloss polish reflections:
-  - **Square:** *Classic French*, *Sky Blue French*, *Royal Blue French*, *Flower & Pearls*, *Glossy Wine*, *Coral Flower*, *Glossy Black*, *Nude Natural*.
-  - **Rounded:** *Ruby Gloss*, *Rounded French*, *Soft Pink*, *Pearl White*.
-- **Mirror-gloss RT/SSR reflections (`.dgtex`):** dedicated gloss/normal overrides (`mod/kiffeurs/textures/ongles/`) give all vanilla manicures and pedicures liquid-glass salon reflections (via `vise-textures.asi` on DirectStorage/Classic runners).
-- **Shoes:** 3D nails stay on barefoot and in verified open shoes. In peep-toes, the toes without a long nail wear a short nail in the same color. Picking a style slips closed shoes off, and putting closed shoes back on **pauses** 3D nails (with a clear status note in both the drawer and `Kiffeurs.exe`).
-- **3 new signature looks (`16` total):** *Diva French*, *Nuit Royale*, and *Perle Boudoir*.
+- **12 custom-sculpted 3D long toenail sets** (8 **Square** & 4 **Rounded** profiles — no claws! One individual 3D model per toe) with mirror-gloss polish reflections:
+  - **Square:** *White French Square*, *Baby Blue French*, *Royal Blue Crystal*, *Pearl Blossom Square*, *Glossy Wine Square*, *Coral Floral Square*, *Glossy Black Square*, *Sheer Nude Square*.
+  - **Rounded:** *Ruby Gloss Rounded*, *French Rounded*, *Soft Pink Rounded*, *Pearl White Rounded*.
+- **178 verified open-toe shoes:** 3D nails stay on barefoot and across 178 verified open-toe shoes (heels, strappy stilettos, wedges, sandals, slides & flip-flops). On peep-toes or constrained toes, a short nail in the exact same color prevents clipping. Picking a style slips closed shoes off, and putting closed shoes back on auto-pauses 3D nails cleanly.
+- **Mirror-gloss RT/SSR reflections (`.dgtex`):** dedicated gloss/normal overrides (`mod/kiffeurs/textures/ongles/`) give all 3D and vanilla nails liquid-glass salon reflections.
+- **3 new signature looks (`16` total):** *French Diva*, *Royal Night*, and *Pearl Blossom*.
+- **New conflict-free hotkey:** **`O`** by default (rebindable to `NUM1`, `NUM3`, `SUBTRACT`) — zero `F1–F12` launcher conflicts.
+
+| Open-toe heels — *Pearl White Rounded* | Strappy heels — *White French Square* |
+| :---: | :---: |
+| ![Open-toe heels Pearl White Rounded](promo/v1_2_showcase/01_heels_snakeskin_pearl.jpg) | ![Strappy heels White French Square](promo/v1_2_showcase/02_heels_black_french.jpg) |
+| **Lace-up stilettos — Gloss & alignment** | **Matching short nails — Zero clipping** |
+| ![Lace-up stilettos](promo/v1_2_showcase/03_heels_gold_coral.jpg) | ![Matching short nails](promo/v1_2_showcase/04_sandal_short_matching.jpg) |
+| **Gladiator sandals — *Pearl Blossom*** | **Flip-flops — *Coral*** |
+| ![Gladiator sandals Pearl Blossom](promo/v1_2_showcase/05_sandal_gladiator_pearl.jpg) | ![Flip-flops Coral](promo/v1_2_showcase/06_flipflops_coral.jpg) |
+| **Barefoot — *Coral Floral*** | **Macro — *Glossy Black* & mirror reflections** |
+| ![Barefoot Coral Floral](promo/v1_2_showcase/07_barefoot_coral_floral.jpg) | ![Macro Glossy Black](promo/v1_2_showcase/08_barefoot_black_gloss_macro.jpg) |
 
 ---
 
@@ -92,11 +103,11 @@ Driven by a single bilingual source of truth ([`donnees/catalogue.json`](donnees
 | Category | Count | Highlights |
 | :--- | :---: | :--- |
 | **Toe Polishes** (`Polish`) | **20** | *Bare Morning*, *Worship Red*, *Burning Brick*, *Fetish Gold*, *Warm Sand*, *Crumpled Sheets*, *Latex Black*, *Midnight*, *Ice Cube*, *Candy Pink*, *Crushed Raspberry*, *Cherry on Toe*, *Forbidden Fuchsia*, *Ember Orange*, *Pink Confession*… |
-| **3D Long Toenails** (`3D Nails`) | **12** | 8 **Square** sets (*Classic French*, *Sky Blue French*, *Royal Blue French*, *Flower & Pearls*, *Glossy Wine*, *Coral Flower*, *Glossy Black*, *Nude Natural*) + 4 **Rounded** sets (*Ruby Gloss*, *Rounded French*, *Soft Pink*, *Pearl White*) — auto-pauses with shoes. |
+| **3D Long Toenails** (`3D Nails`) | **12** | 8 **Square** sets (*White French Square*, *Baby Blue French*, *Royal Blue Crystal*, *Pearl Blossom Square*, *Glossy Wine Square*, *Coral Floral Square*, *Glossy Black Square*, *Sheer Nude Square*) + 4 **Rounded** sets (*Ruby Gloss Rounded*, *French Rounded*, *Soft Pink Rounded*, *Pearl White Rounded*) — works with 178 open shoes, auto-pauses on closed shoes. |
 | **Toe Rings** (`Bagues`) | **31** | 8 multi-toe arrangements (*The Promise*, *The Vow*, *The Whim*, *The Sovereign*, *The Crowns*, *The Duet*, *The Trio*, *The Hoard* — up to 6 rings at once) + **23 original Blender-sculpted rings** fitted to Lucia's 1st, 2nd, and 3rd toes: *Solitaire*, *Beating Heart*, *Two Beads*, *Thin Band*, *Spiral*, *Eternity*, *Blossom*, *Endless*, *Little Bells*, *Laurel*, *Wide Band*, *Braid*, *Three Rubies*, *Constellation*, *Serpent*, *Crown*, *The Cage*, *Studs*, *Rope*, *Prayer Beads*, *Moon*, *Wave*, *Chevron*. |
 | **Ankle Chains & Cuffs** (`Cheville`) | **12** | 6 borrowed Rockstar outfit anklets (*Light Leash*, *Heart at the Ankle*, *Twice Around*, *Night Chain*, *Secret Chain*, *Studded Cuffs*) + **6 original Blender-sculpted anklets** (*Fine Chain*, *Heart Chain*, *String of Pearls*, *Charms*, *22-Bell Payal*, *Studded Ankle Cuff*). |
 | **Manicures** (`Mains`) | **34** | *Gold Star*, *Carmine*, *Red Stiletto*, *Feline Roses*, *Black Rose*, *Panther*, *Tiger French*, *Gothic Letters*, *Lace*, *Black Chrome*, *Pearl Croc*, *Blood Orange*, *Python*, *French Kiss*, *Silver Threads* — because matching hands and toes matters. |
-| **Signature & Saved Looks** (`Looks`) | **16 + ∞** | 16 curated 1-click combinations (*Foot Cult*, *Lady of the House*, *The Barefoot Bride*, *Vice Beach*, *Candy Shop*, *Fuchsia Neon*, *Almost Good*, *Wildcat*, *Ice Queen*, *Crushed Berries*, *The Captive*, *Boudoir*, *Jingle*, *Diva French*, *Nuit Royale*, *Perle Boudoir*), a **`Surprise Me`** button, **Favourites** (`F`), and **`Save This Look`** to store your own presets. |
+| **Signature & Saved Looks** (`Looks`) | **16 + ∞** | 16 curated 1-click combinations (*Foot Cult*, *Lady of the House*, *The Barefoot Bride*, *Vice Beach*, *Candy Shop*, *Fuchsia Neon*, *Almost Good*, *Wildcat*, *Ice Queen*, *Crushed Berries*, *The Captive*, *Boudoir*, *Jingle*, *French Diva*, *Royal Night*, *Pearl Blossom*), a **`Surprise Me`** button, **Favourites** (`F`), and **`Save This Look`** to store your own presets. |
 
 > **Barefoot Smart Logic:** Toe rings float awkwardly inside high heels — so picking a ring automatically slips Lucia's shoes off, while picking an ankle chain leaves her current footwear untouched. Want her shoes back? One click on **"All as before"** restores every original piece down to the exact hash.
 

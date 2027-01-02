@@ -14,8 +14,9 @@ Modeled after ShutterSix's `docs/MOD_URLS.md` — single source of truth for all
 | Platform | URL | Status / Notes |
 | :--- | :--- | :--- |
 | **GitHub Repo** | https://github.com/t12lve/Kiffeurs | `PUBLIC` · GPL-3.0-or-later · homepage linked to 3D site |
-| **GitHub Release (`v1.1.0`)** | https://github.com/t12lve/Kiffeurs/releases/tag/v1.1.0 | Live (4 verified assets: `Kiffeurs-Setup-v1.1.0.exe`, `Kiffeurs-v1.1.0-Installer.zip`, `Kiffeurs.zip`, `SHA256SUMS.txt` + YouTube link) |
-| **GitHub Pages (3D Site FR/EN)** | https://t12lve.github.io/Kiffeurs/ | Live (`main` / `/docs`, updated to `v1.1.0` via run `52217239800` — `#pieds` showcase + 3 before/after boards + 8 tabs) |
+| **GitHub Release (`v1.2.0`)** | https://github.com/t12lve/Kiffeurs/releases/tag/v1.2.0 | Live (5 verified assets: `Kiffeurs-Setup-v1.2.0.exe`, `Kiffeurs-v1.2.0-Installer.zip`, `Kiffeurs.zip`, `Kiffeurs-v1.2.0-video.mp4`, `SHA256SUMS.txt`) |
+| **GitHub Pages (3D Site FR/EN)** | https://t12lve.github.io/Kiffeurs/ | Live (`main` / `/docs`, updated to `v1.2.0` — `#ongles` showcase + 8 in-game plates + `12` 3D nails & `16` looks catalog + YouTube `X6rpZ7iOiJY`) |
+| **YouTube v1.2.0 Update Video** | https://youtu.be/X6rpZ7iOiJY | Live (`0:25`, full URL: `https://www.youtube.com/watch?v=X6rpZ7iOiJY`, 12 3D nails + 178 open-toe shoes) |
 | **YouTube Launch Film** | https://youtu.be/mwYJzYPtdhc | Live (`0:56`, full URL: `https://www.youtube.com/watch?v=mwYJzYPtdhc`) |
 | **gta6-mods.fr** | https://gta6-mods.fr/kiffeurs-lucia-pedicure-29-custom-3d-toe-rings-anklets-manicures-companion-app/ | `v1.1.0`, **LIVE** (`p=16799`, `Kiffeurs-v1.1.0-Installer.zip`, `13,25 Mo`, 13 images + YouTube = `14`, 10 clickable links, `0` bare URLs) |
 | **gta6mods.site** | https://gta6mods.site/mod/41-kiffeurs-lucia-pedicure-29-custom-3d-toe-rings-anklets-manic | Mod ID `41`, `v1.1.0`, **LIVE** (`Kiffeurs-v1.1.0-Installer.zip`, `13.25 MB`, VirusTotal scanning on v1.1.0 / v1.0.0 `0/68 Clean`, 6/6 `nsfwjs`-verified gallery preserved, OIDC **LINKED & GREEN** run `52218855840` after workflow fix `9f7f8d3`) |
